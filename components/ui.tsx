@@ -1,0 +1,239 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { Role, User } from "@/lib/types";
+import { useStore } from "@/lib/store";
+
+const AVATAR_COLORS = ["#157049", "#a8661a", "#1a4fb4", "#7a3e9d", "#b42318", "#0f6e7a", "#5b6b12"];
+
+export function initials(name: string) {
+  return name
+    .replace(/^(Dr\.|Mr\.|Ms\.|Prof\.)\s*/i, "")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+export function Avatar({ user, size = 40 }: { user?: Pick<User, "id" | "name" | "role">; size?: number }) {
+  if (!user) return null;
+  let h = 0;
+  for (const ch of user.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const bg = AVATAR_COLORS[h % AVATAR_COLORS.length];
+  return (
+    <span
+      className="inline-flex items-center justify-center font-semibold text-white shrink-0"
+      style={{
+        width: size,
+        height: size,
+        background: bg,
+        fontSize: size * 0.38,
+        borderRadius: user.role === "company" ? size * 0.25 : 999,
+      }}
+      aria-hidden
+    >
+      {initials(user.name)}
+    </span>
+  );
+}
+
+export function VerifiedBadge({ verified }: { verified: boolean }) {
+  return verified ? (
+    <span className="chip chip-brand" title="Verified account">
+      <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+        <path d="M10 1.5l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.8 2.6.8 2.6-2.3 1.4-.9 2.6-2.7-.2L10 18.5l-2.2-1.6-2.7.2-.9-2.6-2.3-1.4.8-2.6-.8-2.6 2.3-1.4.9-2.6 2.7.2L10 1.5zm-1.1 11.3l5-5-1.2-1.2-3.8 3.8-1.9-1.9-1.2 1.2 3.1 3.1z" />
+      </svg>
+      Verified
+    </span>
+  ) : (
+    <span className="chip chip-saffron">Unverified</span>
+  );
+}
+
+export function RoleChip({ role }: { role: Role }) {
+  const map: Record<Role, [string, string]> = {
+    student: ["Student", "chip-blue"],
+    faculty: ["Supervisor", "chip-brand"],
+    company: ["Company", "chip-saffron"],
+  };
+  const [label, cls] = map[role];
+  return <span className={`chip ${cls}`}>{label}</span>;
+}
+
+export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) {
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h1 className="text-3xl sm:text-4xl font-bold">{title}</h1>
+        {subtitle && <p className="mt-2 text-[#55625a] max-w-2xl">{subtitle}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`mx-auto w-full max-w-6xl px-4 sm:px-6 ${className}`}>{children}</div>;
+}
+
+export function EmptyState({ title, text, action }: { title: string; text?: string; action?: React.ReactNode }) {
+  return (
+    <div className="card p-10 text-center border-dashed">
+      <p className="font-display text-lg font-semibold">{title}</p>
+      {text && <p className="mt-1 text-sm text-[#66726b]">{text}</p>}
+      {action && <div className="mt-4">{action}</div>}
+    </div>
+  );
+}
+
+export function Spinner() {
+  return (
+    <div className="flex justify-center py-24">
+      <span className="h-7 w-7 rounded-full border-2 border-brand-200 border-t-brand-600 animate-spin" />
+    </div>
+  );
+}
+
+/** Renders children only for a logged-in user (optionally of given roles). */
+export function RequireAuth({ roles, children }: { roles?: Role[]; children: React.ReactNode }) {
+  const { ready, user } = useStore();
+  const router = useRouter();
+  useEffect(() => {
+    if (ready && !user) router.replace("/login");
+  }, [ready, user, router]);
+  if (!ready || !user) return <Spinner />;
+  if (roles && !roles.includes(user.role)) {
+    return (
+      <Container className="py-16">
+        <EmptyState
+          title="This page isn't available for your account type"
+          text={`It's for ${roles.join(" / ")} accounts.`}
+          action={
+            <Link href="/dashboard" className="btn btn-primary">
+              Go to dashboard
+            </Link>
+          }
+        />
+      </Container>
+    );
+  }
+  return <>{children}</>;
+}
+
+export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className="label">{label}</label>
+      {children}
+      {hint && <p className="mt-1 text-xs text-[#7a857e]">{hint}</p>}
+    </div>
+  );
+}
+
+export function TagInput({
+  value,
+  onChange,
+  placeholder,
+  suggestions = [],
+}: {
+  value: string[];
+  onChange: (v: string[]) => void;
+  placeholder?: string;
+  suggestions?: string[];
+}) {
+  const [text, setText] = useState("");
+  const add = (raw: string) => {
+    const t = raw.trim().replace(/,$/, "");
+    if (t && !value.some((v) => v.toLowerCase() === t.toLowerCase())) onChange([...value, t]);
+    setText("");
+  };
+  const remaining = suggestions.filter((s) => !value.includes(s)).slice(0, 8);
+  return (
+    <div>
+      <div className="input flex flex-wrap gap-1.5 items-center !py-1.5 min-h-[42px]">
+        {value.map((v) => (
+          <span key={v} className="chip chip-brand">
+            {v}
+            <button type="button" aria-label={`Remove ${v}`} onClick={() => onChange(value.filter((x) => x !== v))} className="ml-0.5 opacity-60 hover:opacity-100">
+              ×
+            </button>
+          </span>
+        ))}
+        <input
+          className="flex-1 min-w-[120px] outline-none text-sm py-1 bg-transparent"
+          value={text}
+          placeholder={value.length ? "" : placeholder}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === ",") {
+              e.preventDefault();
+              add(text);
+            } else if (e.key === "Backspace" && !text && value.length) {
+              onChange(value.slice(0, -1));
+            }
+          }}
+          onBlur={() => text && add(text)}
+        />
+      </div>
+      {remaining.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {remaining.map((s) => (
+            <button key={s} type="button" className="chip hover:bg-brand-50 hover:text-brand-700" onClick={() => add(s)}>
+              + {s}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative card w-full sm:max-w-lg max-h-[90vh] overflow-y-auto p-6 rounded-b-none sm:rounded-b-[14px]">
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <h2 className="text-xl font-bold">{title}</h2>
+          <button onClick={onClose} className="btn btn-ghost btn-sm" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function Alert({ kind = "error", children }: { kind?: "error" | "success" | "info"; children: React.ReactNode }) {
+  const cls =
+    kind === "error"
+      ? "bg-[#fef3f2] text-[#b42318] border-[#f6cfca]"
+      : kind === "success"
+        ? "bg-brand-50 text-brand-800 border-brand-200"
+        : "bg-[#f3f1ea] text-[#3f4b44] border-[#e3dfd2]";
+  return <div className={`rounded-[10px] border px-3 py-2 text-sm ${cls}`}>{children}</div>;
+}
+
+export function StatusChip({ status }: { status: string }) {
+  const cls: Record<string, string> = {
+    open: "chip-brand",
+    closed: "",
+    submitted: "chip-blue",
+    shortlisted: "chip-saffron",
+    accepted: "chip-brand",
+    rejected: "chip-red",
+    declined: "chip-red",
+    pending: "chip-saffron",
+  };
+  return <span className={`chip ${cls[status] ?? ""} capitalize`}>{status}</span>;
+}

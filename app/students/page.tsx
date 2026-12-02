@@ -1,0 +1,64 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { useStore } from "@/lib/store";
+import { UNIVERSITIES } from "@/lib/constants";
+import { Avatar, Container, EmptyState, PageHeader, VerifiedBadge } from "@/components/ui";
+
+export default function StudentsPage() {
+  const { db, teamsOf } = useStore();
+  const [q, setQ] = useState("");
+  const [uni, setUni] = useState("");
+
+  const list = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    return db.users.filter((u) => {
+      if (u.role !== "student") return false;
+      if (uni && u.university !== uni) return false;
+      if (!term) return true;
+      return [u.name, u.department ?? "", u.program ?? "", ...u.skills, ...u.interests].join(" ").toLowerCase().includes(term);
+    });
+  }, [db.users, q, uni]);
+
+  return (
+    <Container className="py-12">
+      <PageHeader title="Students" subtitle="Discover talented students across Pakistan by university, skills and interests." />
+      <div className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_auto]">
+        <input className="input" placeholder="Search by name, skill (e.g. Flutter) or interest…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select className="select md:w-60" value={uni} onChange={(e) => setUni(e.target.value)} aria-label="University">
+          <option value="">All universities</option>
+          {UNIVERSITIES.map((u) => <option key={u}>{u}</option>)}
+        </select>
+      </div>
+      {list.length === 0 ? (
+        <EmptyState title="No students match" />
+      ) : (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {list.map((u) => {
+            const teams = teamsOf(u.id);
+            return (
+              <Link key={u.id} href={`/u/${u.id}`} className="card p-5 hover:border-brand-500 transition flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <Avatar user={u} size={46} />
+                  <div className="min-w-0">
+                    <p className="font-semibold truncate">{u.name}</p>
+                    <p className="text-xs text-[#7a857e] truncate">{u.university}</p>
+                  </div>
+                </div>
+                <p className="text-sm text-[#5d6a62]">{[u.program || u.department, u.semester ? `Semester ${u.semester}` : null].filter(Boolean).join(" · ")}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {u.skills.slice(0, 5).map((s) => <span key={s} className="chip chip-brand">{s}</span>)}
+                </div>
+                <div className="mt-auto pt-3 border-t border-[#efebe0] flex items-center justify-between text-xs">
+                  <VerifiedBadge verified={u.verified} />
+                  <span className="text-[#5d6a62]">{teams.length ? `In ${teams.length} team${teams.length > 1 ? "s" : ""}` : "Open to teams"}</span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </Container>
+  );
+}
