@@ -1,0 +1,113 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useStore } from "@/lib/store";
+import type { Role } from "@/lib/types";
+import { UNIVERSITIES, isAcademicEmail } from "@/lib/constants";
+import { Alert, Field } from "@/components/ui";
+
+const ROLE_OPTIONS: { role: Role; title: string; text: string }[] = [
+  { role: "student", title: "Student", text: "Find industry FYPs, form teams and request supervisors." },
+  { role: "faculty", title: "Faculty / Supervisor", text: "Supervise teams and connect them with industry." },
+  { role: "company", title: "Company", text: "Post real problems and work with student teams." },
+];
+
+export default function SignupPage() {
+  const { signup } = useStore();
+  const router = useRouter();
+  const [role, setRole] = useState<Role>("student");
+  const [form, setForm] = useState({ name: "", email: "", password: "", university: "", department: "", industry: "", city: "" });
+  const [error, setError] = useState("");
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
+
+  const academic = isAcademicEmail(form.email);
+
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-16">
+      <h1 className="text-3xl font-bold">Create your account</h1>
+      <p className="mt-2 text-[#5d6a62]">Choose how you&apos;ll use ProjectBridge.</p>
+
+      <div className="mt-8 grid sm:grid-cols-3 gap-3">
+        {ROLE_OPTIONS.map((o) => (
+          <button
+            key={o.role}
+            type="button"
+            onClick={() => setRole(o.role)}
+            className={`card p-4 text-left transition ${role === o.role ? "!border-brand-600 ring-2 ring-brand-100" : "hover:border-[#cfc9b6]"}`}
+            aria-pressed={role === o.role}
+          >
+            <p className="font-semibold">{o.title}</p>
+            <p className="text-xs text-[#66726b] mt-1">{o.text}</p>
+          </button>
+        ))}
+      </div>
+
+      <form
+        className="card p-6 mt-4 space-y-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const r = signup({ role, ...form });
+          if (r.ok) router.push("/profile?welcome=1");
+          else setError(r.error);
+        }}
+      >
+        {error && <Alert>{error}</Alert>}
+        <Field label={role === "company" ? "Company name" : "Full name"}>
+          <input className="input" value={form.name} onChange={set("name")} required />
+        </Field>
+        <Field
+          label={role === "company" ? "Work email" : "University email"}
+          hint={role === "company" ? "Company accounts are verified by the ProjectBridge team." : "Use your .edu.pk email to get a verified badge."}
+        >
+          <input className="input" type="email" value={form.email} onChange={set("email")} required />
+          {role !== "company" && form.email.includes("@") && (
+            <p className={`mt-1 text-xs font-semibold ${academic ? "text-brand-700" : "text-saffron-700"}`}>
+              {academic ? "✓ Academic email — you'll be verified automatically" : "Not a .edu.pk address — your account will be unverified"}
+            </p>
+          )}
+        </Field>
+        <Field label="Password" hint="At least 6 characters.">
+          <input className="input" type="password" value={form.password} onChange={set("password")} required minLength={6} />
+        </Field>
+
+        {role !== "company" ? (
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Field label="University">
+              <select className="select" value={form.university} onChange={set("university")} required>
+                <option value="">Select…</option>
+                {UNIVERSITIES.map((u) => (
+                  <option key={u}>{u}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Department">
+              <input className="input" value={form.department} onChange={set("department")} placeholder="e.g. Computer Science" />
+            </Field>
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Field label="Industry">
+              <input className="input" value={form.industry} onChange={set("industry")} placeholder="e.g. Textiles" />
+            </Field>
+            <Field label="City">
+              <input className="input" value={form.city} onChange={set("city")} placeholder="e.g. Lahore" />
+            </Field>
+          </div>
+        )}
+
+        <button className="btn btn-primary w-full !py-3">Create account</button>
+        <p className="text-xs text-center text-[#7a857e]">
+          Demo mode: your account is saved only in this browser.
+        </p>
+        <p className="text-sm text-center text-[#5d6a62]">
+          Already have an account?{" "}
+          <Link href="/login" className="text-brand-700 font-semibold">
+            Log in
+          </Link>
+        </p>
+      </form>
+    </div>
+  );
+}
