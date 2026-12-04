@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { cloneElement, isValidElement, useEffect, useId, useState, type ReactElement } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useId, useState, type ReactElement } from "react";
 import type { Role, User } from "@/lib/types";
 import { useStore } from "@/lib/store";
 
@@ -126,14 +126,25 @@ export function RequireAuth({ roles, children }: { roles?: Role[]; children: Rea
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   const autoId = useId();
-  // Link the label to a single native form control so screen readers (and tests) can find it.
-  const isControl = isValidElement(children) && typeof children.type === "string" && ["input", "select", "textarea"].includes(children.type);
-  const control = isControl ? (children as ReactElement<{ id?: string }>) : null;
-  const id = control ? control.props.id ?? autoId : undefined;
+  // Link the label to the first native form control among the children, for screen readers (and tests).
+  const isControl = (c: React.ReactNode): c is ReactElement<{ id?: string }> =>
+    isValidElement(c) && typeof c.type === "string" && ["input", "select", "textarea"].includes(c.type);
+  const first = Children.toArray(children).find(isControl);
+  const id = first ? first.props.id ?? autoId : undefined;
+  let linked = false;
+  const content = first
+    ? Children.map(children, (c) => {
+        if (!linked && isControl(c)) {
+          linked = true;
+          return cloneElement(c, { id });
+        }
+        return c;
+      })
+    : children;
   return (
     <div>
       <label className="label" htmlFor={id}>{label}</label>
-      {control ? cloneElement(control, { id }) : children}
+      {content}
       {hint && <p className="mt-1 text-xs text-[#7a857e]">{hint}</p>}
     </div>
   );
