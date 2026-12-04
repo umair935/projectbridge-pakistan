@@ -23,11 +23,16 @@ async function as(userId) {
 }
 async function visit(path, expectText) {
   await page.goto(BASE + path);
-  await page.waitForLoadState("networkidle");
+  await settle();
   const body = await page.locator("body").innerText();
+  if (expectText && !body.includes(expectText)) console.log(`   body excerpt: ${body.replace(/\s+/g, " ").slice(0, 400)}`);
   const ok = !body.includes("Application error") && (!expectText || body.includes(expectText));
   log(ok, `${path}${expectText ? ` shows “${expectText}”` : ""}`);
   return ok;
+}
+async function settle() {
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(300);
 }
 async function click(text, opts = {}) {
   await page.getByRole(opts.role ?? "button", { name: text, exact: opts.exact ?? false }).first().click();
@@ -73,7 +78,8 @@ await section("public", async () => {
 
 await section("signup", async () => {
   await page.goto(BASE + "/signup");
-  await click("University");
+  await settle();
+  await click("University Register");
   await page.getByLabel("University name").fill("Test Institute of Technology");
   await page.getByLabel(/Official email/).fill("oric@tit.edu.pk");
   await page.getByLabel("Password").fill("secret123");
