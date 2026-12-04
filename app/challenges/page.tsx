@@ -24,6 +24,7 @@ export default function ChallengesPage() {
     const term = q.trim().toLowerCase();
     const companies = new Map(db.users.map((u) => [u.id, u.name]));
     const out = db.challenges.filter((c) => {
+      if (c.hidden && user?.role !== "admin") return false;
       if (status !== "all" && c.status !== status) return false;
       if (category && c.category !== category) return false;
       if (paidOnly && !c.budget) return false;

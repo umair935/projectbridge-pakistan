@@ -12,6 +12,7 @@ const ROLE_OPTIONS: { role: Role; title: string; text: string }[] = [
   { role: "student", title: "Student", text: "Find industry FYPs, form teams and request supervisors." },
   { role: "faculty", title: "Faculty / Supervisor", text: "Supervise teams and connect them with industry." },
   { role: "company", title: "Company", text: "Post real problems and work with student teams." },
+  { role: "university", title: "University", text: "Register your institution, verify students and track outcomes." },
 ];
 
 export default function SignupPage() {
@@ -29,7 +30,7 @@ export default function SignupPage() {
       <h1 className="text-3xl font-bold">Create your account</h1>
       <p className="mt-2 text-[#5d6a62]">Choose how you&apos;ll use ProjectBridge.</p>
 
-      <div className="mt-8 grid sm:grid-cols-3 gap-3">
+      <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3">
         {ROLE_OPTIONS.map((o) => (
           <button
             key={o.role}
@@ -54,15 +55,15 @@ export default function SignupPage() {
         }}
       >
         {error && <Alert>{error}</Alert>}
-        <Field label={role === "company" ? "Company name" : "Full name"}>
+        <Field label={role === "company" ? "Company name" : role === "university" ? "University name" : "Full name"}>
           <input className="input" value={form.name} onChange={set("name")} required />
         </Field>
         <Field
-          label={role === "company" ? "Work email" : "University email"}
-          hint={role === "company" ? "Company accounts are verified by the ProjectBridge team." : "Use your .edu.pk email to get a verified badge."}
+          label={role === "company" ? "Work email" : role === "university" ? "Official email (e.g. ORIC office)" : "University email"}
+          hint={role === "company" || role === "university" ? "Organisation accounts are verified by the ProjectBridge team." : "Use your .edu.pk email to get a verified badge."}
         >
           <input className="input" type="email" value={form.email} onChange={set("email")} required />
-          {role !== "company" && form.email.includes("@") && (
+          {(role === "student" || role === "faculty") && form.email.includes("@") && (
             <p className={`mt-1 text-xs font-semibold ${academic ? "text-brand-700" : "text-saffron-700"}`}>
               {academic ? "✓ Academic email — you'll be verified automatically" : "Not a .edu.pk address — your account will be unverified"}
             </p>
@@ -72,7 +73,11 @@ export default function SignupPage() {
           <input className="input" type="password" value={form.password} onChange={set("password")} required minLength={6} />
         </Field>
 
-        {role !== "company" ? (
+        {role === "university" ? (
+          <Field label="City">
+            <input className="input" value={form.city} onChange={set("city")} placeholder="e.g. Islamabad" />
+          </Field>
+        ) : role !== "company" ? (
           <div className="grid sm:grid-cols-2 gap-4">
             <Field label="University">
               <select className="select" value={form.university} onChange={set("university")} required>

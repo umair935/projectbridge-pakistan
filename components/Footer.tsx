@@ -11,12 +11,13 @@ export default function Footer() {
         <div>
           <p className="font-display font-semibold text-ink">ProjectBridge Pakistan</p>
           <p className="mt-1 max-w-md">
-            Turning Final Year Projects into real industry solutions. Phase 1 demo — data is stored in your browser only.
+            Turning Final Year Projects into real industry solutions. Demo mode — data is stored in your browser only.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href="/challenges" className="hover:text-ink">Challenges</Link>
-          <Link href="/teams" className="hover:text-ink">Teams</Link>
+          <Link href="/ideas" className="hover:text-ink">Ideas</Link>
+          <Link href="/marketplace" className="hover:text-ink">Marketplace</Link>
           <Link href="/supervisors" className="hover:text-ink">Supervisors</Link>
           <button
             onClick={() => {
