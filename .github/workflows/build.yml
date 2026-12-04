@@ -34,8 +34,9 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium > /dev/null
           (npm start > server.log 2>&1 &)
-          npx wait-on -t 60000 http://localhost:3000 2>/dev/null || sleep 15
-          node tests/smoke.mjs > smoke.log 2>&1; code=$?
+          for i in $(seq 1 30); do curl -sf http://localhost:3000 > /dev/null && break; sleep 2; done
+          code=0
+          node tests/smoke.mjs > smoke.log 2>&1 || code=$?
           cat smoke.log
           grep -E "^FAIL" smoke.log | head -30 | while IFS= read -r line; do echo "::error::$line"; done
           echo "::notice::$(tail -1 smoke.log)"
