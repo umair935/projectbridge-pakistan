@@ -1,0 +1,31 @@
+name: Build check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Type check
+        run: |
+          npx tsc --noEmit -p . > tsc.log 2>&1 || true
+          # surface each TypeScript error as an annotation
+          grep -E "error TS" tsc.log | head -40 | while IFS= read -r line; do
+            file=$(echo "$line" | sed -E 's/^([^(]+)\(([0-9]+),([0-9]+)\).*/\1/')
+            ln=$(echo "$line" | sed -E 's/^([^(]+)\(([0-9]+),([0-9]+)\).*/\2/')
+            echo "::error file=$file,line=$ln::$line"
+          done
+          ! grep -q "error TS" tsc.log
+      - name: Next build
+        run: |
+          npm run build > build.log 2>&1 || {
+            tail -40 build.log | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          }
