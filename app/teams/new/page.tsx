@@ -7,10 +7,11 @@ import { CATEGORIES, TEAM_ROLES } from "@/lib/constants";
 import { Alert, Container, Field, PageHeader, RequireAuth, TagInput } from "@/components/ui";
 
 function NewTeamForm() {
-  const { createTeam, getChallenge } = useStore();
+  const { createTeam, getChallenge, db } = useStore();
   const router = useRouter();
   const [error, setError] = useState("");
   const [challengeId, setChallengeId] = useState<string | null>(null);
+  const [ideaId, setIdeaId] = useState<string | undefined>(undefined);
   const [f, setF] = useState({
     name: "",
     projectTitle: "",
@@ -22,11 +23,17 @@ function NewTeamForm() {
   });
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("challenge");
+    const q = new URLSearchParams(window.location.search);
+    const id = q.get("challenge");
     const ch = id ? getChallenge(id) : undefined;
     if (ch) {
       setChallengeId(ch.id);
       setF((prev) => ({ ...prev, projectTitle: ch.title, category: ch.category, maxSize: Math.max(2, ch.studentsRequired) }));
+    }
+    const idea = db.ideas.find((i) => i.id === q.get("idea"));
+    if (idea) {
+      setIdeaId(idea.id);
+      setF((prev) => ({ ...prev, projectTitle: idea.title, description: idea.description, category: idea.category, maxSize: Math.max(2, idea.teamSize) }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -46,7 +53,7 @@ function NewTeamForm() {
         onSubmit={(e) => {
           e.preventDefault();
           const { myRole, ...team } = f;
-          const r = createTeam(team, myRole);
+          const r = createTeam({ ...team, ideaId }, myRole);
           if (r.ok) router.push(ch ? `/challenges/${ch.id}` : `/teams/${r.id}`);
           else setError(r.error);
         }}

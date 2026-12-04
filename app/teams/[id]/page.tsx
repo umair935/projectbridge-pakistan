@@ -17,6 +17,7 @@ export default function TeamDetail() {
   const [message, setMessage] = useState("");
   const [msg, setMsg] = useState<{ kind: "error" | "success"; text: string } | null>(null);
   const [editingRoles, setEditingRoles] = useState(false);
+  const [wsError, setWsError] = useState("");
 
   if (!ready) return <Spinner />;
   const t = getTeam(id);
@@ -28,6 +29,7 @@ export default function TeamDetail() {
     );
 
   const isLeader = user?.id === t.leaderId;
+  const project = store.projectOfTeam(t.id);
   const isMember = !!user && t.members.some((m) => m.userId === user.id);
   const sup = getUser(t.supervisorId);
   const ch = getChallenge(t.challengeId);
@@ -172,6 +174,37 @@ export default function TeamDetail() {
         </div>
 
         <aside className="space-y-4">
+          <div className="card p-5">
+            <h3 className="font-semibold">FYP workspace</h3>
+            {project ? (
+              <>
+                <p className="mt-1 text-sm text-[#5d6a62]">
+                  <StatusChip status={project.status} /> {project.milestones.filter((m) => m.status === "approved").length}/{project.milestones.length} milestones approved
+                </p>
+                {store.projectAccess(project) && <Link href={`/workspace/${project.id}`} className="btn btn-primary btn-sm w-full mt-3">Open workspace</Link>}
+                {project.listing?.published && <Link href={`/marketplace/${project.id}`} className="btn btn-secondary btn-sm w-full mt-2">Marketplace listing</Link>}
+              </>
+            ) : isLeader ? (
+              <>
+                <p className="mt-1 text-sm text-[#5d6a62]">
+                  {t.supervisorId ? "Your supervisor has approved the team. Activate the workspace to start milestones, tasks and meetings." : "A faculty supervisor must approve your team before the workspace can be activated."}
+                </p>
+                {wsError && <div className="mt-2"><Alert>{wsError}</Alert></div>}
+                <button
+                  className="btn btn-primary btn-sm w-full mt-3"
+                  disabled={!t.supervisorId}
+                  onClick={() => {
+                    const r = store.activateProject(t.id);
+                    if (!r.ok) setWsError(r.error);
+                  }}
+                >
+                  Activate workspace
+                </button>
+              </>
+            ) : (
+              <p className="mt-1 text-sm text-[#7a857e]">Not active yet.</p>
+            )}
+          </div>
           <div className="card p-5">
             <h3 className="font-semibold">Faculty supervisor</h3>
             {sup ? (

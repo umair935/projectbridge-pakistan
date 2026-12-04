@@ -7,8 +7,10 @@ import { useStore } from "@/lib/store";
 import { Avatar } from "./ui";
 
 const LINKS = [
-  { href: "/challenges", label: "Industry Challenges" },
+  { href: "/challenges", label: "Challenges" },
+  { href: "/ideas", label: "Ideas" },
   { href: "/teams", label: "Teams" },
+  { href: "/marketplace", label: "Marketplace" },
   { href: "/students", label: "Students" },
   { href: "/supervisors", label: "Supervisors" },
 ];
@@ -57,12 +59,12 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-[#e6e2d6]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-6">
         <Logo />
-        <nav className="hidden md:flex items-center gap-1 text-sm">
+        <nav className="hidden lg:flex items-center gap-0.5 text-sm">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`px-3 py-2 rounded-lg font-medium transition-colors ${active(l.href) ? "text-brand-700 bg-brand-50" : "text-[#46534b] hover:text-ink hover:bg-[#ece8dc]"}`}
+              className={`px-2.5 py-2 rounded-lg font-medium transition-colors ${active(l.href) ? "text-brand-700 bg-brand-50" : "text-[#46534b] hover:text-ink hover:bg-[#ece8dc]"}`}
             >
               {l.label}
             </Link>
@@ -95,6 +97,7 @@ export default function Navbar() {
                       <p className="text-xs text-[#7a857e] truncate">{user.email}</p>
                     </div>
                     <Link href="/dashboard" className="block px-4 py-2 hover:bg-[#f3f1ea]">Dashboard</Link>
+                    {user.role === "admin" && <Link href="/admin" className="block px-4 py-2 hover:bg-[#f3f1ea]">Admin console</Link>}
                     <Link href={`/u/${user.id}`} className="block px-4 py-2 hover:bg-[#f3f1ea]">View public profile</Link>
                     <Link href="/profile" className="block px-4 py-2 hover:bg-[#f3f1ea]">Edit profile</Link>
                     <button
@@ -116,7 +119,7 @@ export default function Navbar() {
               <Link href="/signup" className="btn btn-primary btn-sm">Get started</Link>
             </>
           )}
-          <button className="md:hidden btn btn-ghost btn-sm !px-2" onClick={() => setMobileOpen((v) => !v)} aria-label="Menu">
+          <button className="lg:hidden btn btn-ghost btn-sm !px-2" onClick={() => setMobileOpen((v) => !v)} aria-label="Menu">
             <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d={mobileOpen ? "M6 6l12 12M6 18L18 6" : "M4 7h16M4 12h16M4 17h16"} strokeLinecap="round" />
             </svg>
@@ -124,7 +127,7 @@ export default function Navbar() {
         </div>
       </div>
       {mobileOpen && (
-        <nav className="md:hidden border-t border-[#e6e2d6] px-4 py-3 flex flex-col gap-1 bg-paper">
+        <nav className="lg:hidden border-t border-[#e6e2d6] px-4 py-3 flex flex-col gap-1 bg-paper">
           {[...(user ? [{ href: "/dashboard", label: "Dashboard" }] : []), ...LINKS].map((l) => (
             <Link key={l.href} href={l.href} className={`px-3 py-2 rounded-lg font-medium ${active(l.href) ? "bg-brand-50 text-brand-700" : ""}`}>
               {l.label}

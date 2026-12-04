@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useStore } from "@/lib/store";
 import type { User } from "@/lib/types";
-import { skillMatch, timeAgo } from "@/lib/constants";
+import { formatPKR, matchScore, timeAgo } from "@/lib/constants";
+import { INQUIRY_LABELS } from "@/lib/store";
+import type { Project } from "@/lib/types";
 import ChallengeCard from "@/components/ChallengeCard";
-import { Avatar, Container, EmptyState, RequireAuth, StatusChip, VerifiedBadge } from "@/components/ui";
+import { Avatar, Container, EmptyState, RequireAuth, RoleChip, StatusChip, VerifiedBadge } from "@/components/ui";
 
 function profileCompleteness(u: User): { pct: number; missing: string[] } {
   const checks: [string, boolean][] =
@@ -13,7 +15,11 @@ function profileCompleteness(u: User): { pct: number; missing: string[] } {
       ? [["bio", !!u.bio], ["university", !!u.university], ["program", !!u.program], ["semester", !!u.semester], ["skills", u.skills.length >= 3], ["interests", u.interests.length > 0], ["GitHub", !!u.github]]
       : u.role === "faculty"
         ? [["bio", !!u.bio], ["designation", !!u.designation], ["qualification", !!u.qualifications], ["research interests", (u.researchInterests ?? []).length > 0]]
-        : [["about", !!u.bio], ["industry", !!u.industry], ["city", !!u.city], ["company size", !!u.companySize], ["website", !!u.website]];
+        : u.role === "company"
+          ? [["about", !!u.bio], ["industry", !!u.industry], ["city", !!u.city], ["company size", !!u.companySize], ["website", !!u.website]]
+          : u.role === "university"
+            ? [["about", !!u.bio], ["city", !!u.city], ["website", !!u.website], ["departments", (u.departments ?? []).length > 0]]
+            : [["name", !!u.name]];
   const done = checks.filter(([, ok]) => ok).length;
   return { pct: Math.round((done / checks.length) * 100), missing: checks.filter(([, ok]) => !ok).map(([k]) => k) };
 }
@@ -32,14 +38,49 @@ function Stat({ label, value, href }: { label: string; value: number | string; h
   );
 }
 
+function WorkspaceList({ projects, title, empty }: { projects: Project[]; title: string; empty?: string }) {
+  const { getTeam } = useStore();
+  if (!projects.length && !empty) return null;
+  return (
+    <section className="mt-8">
+      <h2 className="text-xl font-bold mb-3">{title}</h2>
+      {projects.length === 0 ? (
+        <EmptyState title={empty ?? ""} />
+      ) : (
+        <div className="grid md:grid-cols-2 gap-4">
+          {projects.map((p) => {
+            const approved = p.milestones.filter((m) => m.status === "approved").reduce((s, m) => s + m.weight, 0);
+            const total = p.milestones.reduce((s, m) => s + m.weight, 0) || 1;
+            const pct = Math.round((approved / total) * 100);
+            const review = p.milestones.filter((m) => m.status === "submitted").length;
+            return (
+              <Link key={p.id} href={`/workspace/${p.id}`} className="card p-5 hover:border-brand-500">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-semibold text-lg truncate">{p.title}</p>
+                  <StatusChip status={p.status} />
+                </div>
+                <p className="text-sm text-[#5d6a62]">{getTeam(p.teamId)?.name}</p>
+                <div className="mt-3 h-2 rounded-full bg-[#ece8dc] overflow-hidden"><div className="h-full bg-brand-500" style={{ width: `${pct}%` }} /></div>
+                <p className="mt-1.5 text-xs text-[#7a857e]">{pct}% complete{review ? ` · ${review} milestone(s) awaiting review` : ""}</p>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function StudentDashboard({ u }: { u: User }) {
-  const { db, teamsOf, getTeam, getUser, getChallenge, respondJoin } = useStore();
+  const { db, teamsOf, getTeam, getUser, getChallenge, respondJoin, projectsOf } = useStore();
   const teams = teamsOf(u.id);
+  const myProjectIds = new Set(projectsOf(u.id).map((p) => p.id));
+  const offers = db.inquiries.filter((q) => q.targetUserId === u.id || (!q.targetUserId && myProjectIds.has(q.projectId)));
   const invites = db.joinRequests.filter((r) => r.userId === u.id && r.kind === "invite" && r.status === "pending");
   const proposals = db.proposals.filter((p) => teams.some((t) => t.id === p.teamId));
   const recommended = db.challenges
     .filter((c) => c.status === "open")
-    .map((c) => ({ c, m: skillMatch(u.skills, c.technologies) }))
+    .map((c) => ({ c, m: matchScore(u, c) }))
     .sort((a, b) => b.m - a.m)
     .slice(0, 3);
 
@@ -75,6 +116,25 @@ function StudentDashboard({ u }: { u: User }) {
                 </div>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      <WorkspaceList projects={projectsOf(u.id)} title="My FYP workspaces" />
+
+      {offers.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-bold mb-3">Offers & requests from companies</h2>
+          <div className="card divide-y divide-[#efebe0]">
+            {offers.map((q) => (
+              <Link key={q.id} href={`/marketplace/${q.projectId}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
+                <div className="min-w-0">
+                  <p className="font-medium">{getUser(q.companyId)?.name} · {INQUIRY_LABELS[q.kind]}</p>
+                  <p className="text-xs text-[#7a857e] truncate">{q.message}</p>
+                </div>
+                <StatusChip status={q.agreement?.signedAt ? "signed" : q.status} />
+              </Link>
+            ))}
           </div>
         </section>
       )}
@@ -143,7 +203,7 @@ function StudentDashboard({ u }: { u: User }) {
 
       <section className="mt-8">
         <h2 className="text-xl font-bold mb-1">Recommended for you</h2>
-        <p className="text-sm text-[#66726b] mb-3">Ranked by how well your skills match each challenge&apos;s required technologies.</p>
+        <p className="text-sm text-[#66726b] mb-3">Ranked by how well your skills and interests match each challenge.</p>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {recommended.map(({ c }) => <ChallengeCard key={c.id} c={c} />)}
         </div>
@@ -200,6 +260,8 @@ function FacultyDashboard({ u }: { u: User }) {
         )}
       </section>
 
+      <WorkspaceList projects={db.projects.filter((p) => teams.some((t) => t.id === p.teamId))} title="FYP workspaces" empty="No active workspaces yet" />
+
       <section className="mt-8">
         <h2 className="text-xl font-bold mb-3">Teams I supervise</h2>
         {teams.length === 0 ? (
@@ -227,6 +289,8 @@ function FacultyDashboard({ u }: { u: User }) {
 function CompanyDashboard({ u }: { u: User }) {
   const { db, getTeam, getChallenge } = useStore();
   const mine = db.challenges.filter((c) => c.companyId === u.id);
+  const getTeamChallenge = (teamId: string) => getTeam(teamId)?.challengeId;
+  const myRequests = db.inquiries.filter((q) => q.companyId === u.id);
   const proposals = db.proposals.filter((p) => mine.some((c) => c.id === p.challengeId));
   const toReview = proposals.filter((p) => p.status === "submitted");
 
@@ -242,6 +306,10 @@ function CompanyDashboard({ u }: { u: User }) {
         <Stat label="Open challenges" value={mine.filter((c) => c.status === "open").length} />
         <Stat label="Proposals received" value={proposals.length} />
         <Stat label="Awaiting review" value={toReview.length} />
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link href="/marketplace" className="btn btn-secondary btn-sm">Browse completed solutions</Link>
+        <Link href="/students?talent=1" className="btn btn-secondary btn-sm">Search talent</Link>
       </div>
 
       <section className="mt-8">
@@ -263,6 +331,25 @@ function CompanyDashboard({ u }: { u: User }) {
         )}
       </section>
 
+      <WorkspaceList projects={db.projects.filter((p) => mine.some((c) => c.id === getTeamChallenge(p.teamId)))} title="Industry projects I mentor" />
+
+      {myRequests.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-bold mb-3">My marketplace requests</h2>
+          <div className="card divide-y divide-[#efebe0]">
+            {myRequests.map((q) => (
+              <Link key={q.id} href={`/marketplace/${q.projectId}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
+                <div className="min-w-0">
+                  <p className="font-medium">{db.projects.find((p) => p.id === q.projectId)?.title} · {INQUIRY_LABELS[q.kind]}</p>
+                  <p className="text-xs text-[#7a857e]">{timeAgo(q.createdAt)}{q.agreement && !q.agreement.signedAt ? " · agreement in progress" : ""}</p>
+                </div>
+                <StatusChip status={q.agreement?.signedAt ? "signed" : q.status} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="mt-8">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-xl font-bold">My challenges</h2>
@@ -280,6 +367,96 @@ function CompanyDashboard({ u }: { u: User }) {
   );
 }
 
+function UniversityDashboard({ u }: { u: User }) {
+  const { db, getUser, setUserVerified } = useStore();
+  const people = db.users.filter((x) => (x.role === "student" || x.role === "faculty") && x.university === u.university);
+  const students = people.filter((x) => x.role === "student");
+  const faculty = people.filter((x) => x.role === "faculty");
+  const ids = new Set(students.map((x) => x.id));
+  const teams = db.teams.filter((t) => t.members.some((m) => ids.has(m.userId)));
+  const teamIds = new Set(teams.map((t) => t.id));
+  const projects = db.projects.filter((p) => teamIds.has(p.teamId));
+  const industry = teams.filter((t) => t.challengeId);
+  const crossUni = teams.filter((t) => new Set(t.members.map((m) => getUser(m.userId)?.university)).size > 1);
+  const pending = people.filter((x) => !x.verified);
+  const deals = db.inquiries.filter((q) => q.agreement?.signedAt && projects.some((p) => p.id === q.projectId));
+
+  return (
+    <>
+      {!u.verified && <div className="card p-4 mb-6 bg-saffron-100/50 border-[#f0dcb4] text-sm">Your institution is pending verification by the ProjectBridge team. You can verify your students and faculty once approved.</div>}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Stat label="Students" value={students.length} />
+        <Stat label="Faculty" value={faculty.length} />
+        <Stat label="Industry-sponsored teams" value={industry.length} />
+        <Stat label="Cross-university teams" value={crossUni.length} />
+        <Stat label="Active workspaces" value={projects.filter((p) => p.status === "active").length} />
+        <Stat label="Completed projects" value={projects.filter((p) => p.status === "completed").length} />
+        <Stat label="Commercial deals signed" value={deals.length} />
+        <Stat label="Deal value" value={formatPKR(deals.reduce((s, q) => s + (q.agreement?.amount ?? 0), 0))} />
+      </div>
+
+      <section className="mt-8">
+        <h2 className="text-xl font-bold mb-3">Verification queue</h2>
+        {pending.length === 0 ? (
+          <EmptyState title="No one waiting" text="Students and faculty who sign up without a .edu.pk email appear here." />
+        ) : (
+          <div className="card divide-y divide-[#efebe0]">
+            {pending.map((x) => (
+              <div key={x.id} className="p-4 flex items-center gap-3">
+                <Avatar user={x} size={34} />
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium">{x.name} <RoleChip role={x.role} /></p>
+                  <p className="text-xs text-[#7a857e]">{x.email}</p>
+                </div>
+                <button className="btn btn-primary btn-sm" disabled={!u.verified} onClick={() => setUserVerified(x.id, true)}>Verify</button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-xl font-bold mb-3">Student projects</h2>
+        {teams.length === 0 ? (
+          <EmptyState title="No teams yet" />
+        ) : (
+          <div className="card divide-y divide-[#efebe0]">
+            {teams.map((t) => {
+              const p = projects.find((x) => x.teamId === t.id);
+              return (
+                <Link key={t.id} href={p ? `/workspace/${p.id}` : `/teams/${t.id}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
+                  <div className="min-w-0">
+                    <p className="font-medium">{t.name} — {t.projectTitle}</p>
+                    <p className="text-xs text-[#7a857e]">Supervisor: {getUser(t.supervisorId)?.name ?? "none"}{t.challengeId ? ` · Industry: ${getUser(db.challenges.find((c) => c.id === t.challengeId)?.companyId)?.name}` : ""}</p>
+                  </div>
+                  {p ? <StatusChip status={p.status} /> : <span className="chip">Forming</span>}
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
+
+function AdminDashboard() {
+  const { db } = useStore();
+  const unverified = db.users.filter((u) => !u.verified && u.role !== "admin").length;
+  const reports = db.reports.filter((r) => r.status === "open").length;
+  return (
+    <>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Stat label="Users" value={db.users.length} href="/admin?tab=users" />
+        <Stat label="Awaiting verification" value={unverified} href="/admin?tab=verification" />
+        <Stat label="Open reports" value={reports} href="/admin?tab=reports" />
+        <Stat label="Projects" value={db.projects.length} href="/admin" />
+      </div>
+      <Link href="/admin" className="btn btn-primary mt-6">Open admin console</Link>
+    </>
+  );
+}
+
 function Dashboard() {
   const { user } = useStore();
   if (!user) return null;
@@ -293,10 +470,10 @@ function Dashboard() {
           <Avatar user={user} size={60} />
           <div>
             <h1 className="text-3xl font-bold">
-              {user.role === "company" ? user.name : `Salaam, ${first}`}
+              {user.role === "student" || user.role === "faculty" ? `Salaam, ${first}` : user.name}
             </h1>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#5d6a62]">
-              <span>{user.role === "company" ? user.industry : user.university}</span>
+              <span>{user.role === "company" ? user.industry : user.role === "admin" ? "Platform administrator" : user.university}</span>
               <VerifiedBadge verified={user.verified} />
             </div>
           </div>
@@ -317,6 +494,8 @@ function Dashboard() {
       {user.role === "student" && <StudentDashboard u={user} />}
       {user.role === "faculty" && <FacultyDashboard u={user} />}
       {user.role === "company" && <CompanyDashboard u={user} />}
+      {user.role === "university" && <UniversityDashboard u={user} />}
+      {user.role === "admin" && <AdminDashboard />}
     </Container>
   );
 }

@@ -58,10 +58,10 @@ function ProfileForm() {
           <VerifiedBadge verified={user.verified} />
         </div>
 
-        <Field label={user.role === "company" ? "Company name" : "Full name"}>
+        <Field label={user.role === "company" ? "Company name" : user.role === "university" ? "Institution name" : "Full name"}>
           <input className="input" {...text("name")} required />
         </Field>
-        <Field label={user.role === "company" ? "About the company" : "Short bio"}>
+        <Field label={user.role === "company" ? "About the company" : user.role === "university" ? "About the institution" : "Short bio"}>
           <textarea className="textarea" {...text("bio")} placeholder="A couple of lines about you or your work" />
         </Field>
 
@@ -92,7 +92,10 @@ function ProfileForm() {
             <Field label="Interests">
               <TagInput value={form.interests} onChange={(v) => set("interests", v)} placeholder="e.g. AI/ML" suggestions={CATEGORIES} />
             </Field>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-3 gap-4">
+              <Field label="Portfolio website">
+                <input className="input" {...text("portfolioUrl")} placeholder="https://" />
+              </Field>
               <Field label="GitHub">
                 <input className="input" {...text("github")} placeholder="https://github.com/username" />
               </Field>
@@ -100,6 +103,26 @@ function ProfileForm() {
                 <input className="input" {...text("linkedin")} placeholder="https://linkedin.com/in/username" />
               </Field>
             </div>
+            <Field label="Certifications">
+              <div className="space-y-2">
+                {(form.certifications ?? []).map((c, i) => (
+                  <div key={i} className="grid grid-cols-[1fr_1fr_90px_auto] gap-2">
+                    <input className="input" placeholder="Certificate" value={c.name} onChange={(e) => set("certifications", (form.certifications ?? []).map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
+                    <input className="input" placeholder="Issuer" value={c.issuer} onChange={(e) => set("certifications", (form.certifications ?? []).map((x, j) => (j === i ? { ...x, issuer: e.target.value } : x)))} />
+                    <input className="input" placeholder="Year" value={c.year} onChange={(e) => set("certifications", (form.certifications ?? []).map((x, j) => (j === i ? { ...x, year: e.target.value } : x)))} />
+                    <button type="button" className="btn btn-ghost btn-sm" aria-label="Remove certification" onClick={() => set("certifications", (form.certifications ?? []).filter((_, j) => j !== i))}>✕</button>
+                  </div>
+                ))}
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => set("certifications", [...(form.certifications ?? []), { name: "", issuer: "", year: "" }])}>+ Add certification</button>
+              </div>
+            </Field>
+            <Field label="Achievements" hint="Awards, competitions, scholarships. Press Enter after each.">
+              <TagInput value={form.achievements ?? []} onChange={(v) => set("achievements", v)} />
+            </Field>
+            <label className="flex items-center gap-2 text-sm font-medium">
+              <input type="checkbox" className="h-4 w-4 accent-[#157049]" checked={!!form.openToWork} onChange={(e) => set("openToWork", e.target.checked)} />
+              Open to internships and jobs (companies can find you in talent search)
+            </label>
           </>
         )}
 
@@ -161,7 +184,17 @@ function ProfileForm() {
           </div>
         )}
 
-        {user.role !== "company" && (
+        {user.role === "university" && (
+          <>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Field label="Website"><input className="input" {...text("website")} placeholder="https://" /></Field>
+              <Field label="HEC recognition code"><input className="input" {...text("hecCode")} placeholder="Optional" /></Field>
+            </div>
+            <Field label="Departments"><TagInput value={form.departments ?? []} onChange={(v) => set("departments", v)} placeholder="e.g. Computer Science" /></Field>
+          </>
+        )}
+
+        {user.role !== "company" && user.role !== "admin" && (
           <Field label="City">
             <input className="input" {...text("city")} />
           </Field>
