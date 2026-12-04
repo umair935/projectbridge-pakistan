@@ -12,6 +12,7 @@ const log = (ok, msg) => {
 const browser = await chromium.launch();
 const ctx = await browser.newContext();
 const page = await ctx.newPage();
+page.setDefaultTimeout(8000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(`${page.url()} :: ${e.message}`));
 page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && errors.push(`${page.url()} :: console: ${m.text()}`));
@@ -37,7 +38,15 @@ async function has(text, label) {
   log(ok, label ?? `sees “${text}”`);
 }
 
-try {
+async function section(name, fn) {
+  try {
+    await fn();
+  } catch (e) {
+    log(false, `[${name}] at ${page.url()}: ${e.message.split("\n")[0]}`);
+  }
+}
+
+await section("public", async () => {
   // fresh state
   await page.goto(BASE + "/");
   await page.evaluate(() => localStorage.clear());
@@ -60,8 +69,9 @@ try {
     ["/login", "Welcome back"],
     ["/signup", "Create your account"],
   ]) await visit(p, t);
+});
 
-  // signup flow (university role)
+await section("signup", async () => {
   await page.goto(BASE + "/signup");
   await click("University");
   await page.getByLabel("University name").fill("Test Institute of Technology");
@@ -70,8 +80,9 @@ try {
   await click("Create account");
   await page.waitForURL(/profile/);
   log(true, "university signup redirects to profile");
+});
 
-  // student: workspace
+await section("student", async () => {
   await as("u_ali");
   await visit("/dashboard", "My FYP workspaces");
   await visit("/workspace/pr_vision", "Real-time fabric defect detection");
@@ -89,8 +100,9 @@ try {
   await click("Send", { exact: true });
   await has("Hello from the smoke test", "message posted");
   await visit("/ideas", "Suggested for you");
+});
 
-  // supervisor: review milestone
+await section("supervisor", async () => {
   await as("f_sana");
   await visit("/workspace/pr_vision?tab=milestones", "Dataset collection");
   await click("Review submission");
@@ -99,8 +111,9 @@ try {
   await page.waitForTimeout(300);
   const approved = await page.locator("text=Looks good").first().isVisible().catch(() => false);
   log(approved, "supervisor approved milestone");
+});
 
-  // company: marketplace request + agreement
+await section("marketplace", async () => {
   await as("c_ravi");
   await visit("/marketplace/pr_agri", "AgriLens");
   await click("License ·");
@@ -116,8 +129,9 @@ try {
   await visit("/marketplace/pr_agri", "Commercial agreement");
   await click("Accept & sign");
   await has("Signed", "agreement signed by both");
+});
 
-  // company dashboard + challenge proposals
+await section("company/university/admin", async () => {
   await as("c_indus");
   await visit("/dashboard", "Industry projects I mentor");
   await visit("/challenges/new", "Post an industry challenge");
@@ -133,9 +147,7 @@ try {
   }
   log(true, "all admin tabs open");
   await visit("/notifications", "Notifications");
-} catch (e) {
-  log(false, `exception: ${e.message.split("\n")[0]}`);
-}
+});
 
 for (const e of errors) log(false, `runtime error: ${e.slice(0, 300)}`);
 await browser.close();
