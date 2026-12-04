@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { cloneElement, isValidElement, useEffect, useId, useState, type ReactElement } from "react";
 import type { Role, User } from "@/lib/types";
 import { useStore } from "@/lib/store";
 
@@ -125,10 +125,15 @@ export function RequireAuth({ roles, children }: { roles?: Role[]; children: Rea
 }
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  const autoId = useId();
+  // Link the label to a single native form control so screen readers (and tests) can find it.
+  const isControl = isValidElement(children) && typeof children.type === "string" && ["input", "select", "textarea"].includes(children.type);
+  const control = isControl ? (children as ReactElement<{ id?: string }>) : null;
+  const id = control ? control.props.id ?? autoId : undefined;
   return (
     <div>
-      <label className="label">{label}</label>
-      {children}
+      <label className="label" htmlFor={id}>{label}</label>
+      {control ? cloneElement(control, { id }) : children}
       {hint && <p className="mt-1 text-xs text-[#7a857e]">{hint}</p>}
     </div>
   );
