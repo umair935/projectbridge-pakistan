@@ -19,6 +19,8 @@ page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") 
 
 async function as(userId) {
   await page.goto(BASE + "/");
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(300);
   await page.evaluate((id) => localStorage.setItem("projectbridge:session", id), userId);
 }
 async function visit(path, expectText) {
@@ -47,7 +49,9 @@ async function section(name, fn) {
   try {
     await fn();
   } catch (e) {
-    log(false, `[${name}] at ${page.url()}: ${e.message.split("\n")[0]}`);
+    log(false, `[${name}] at ${page.url()}: ${e.message.split("\n").slice(0, 3).join(" | ")}`);
+    const body = await page.locator("body").innerText().catch(() => "");
+    console.log(`   body excerpt: ${body.replace(/\s+/g, " ").slice(0, 600)}`);
   }
 }
 
