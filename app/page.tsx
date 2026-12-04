@@ -9,10 +9,19 @@ import ChallengeCard from "@/components/ChallengeCard";
 import { Container } from "@/components/ui";
 
 const STEPS = [
-  { n: "01", title: "Companies post real problems", text: "Pakistani companies publish technical challenges with budgets, deliverables and clear IP terms." },
-  { n: "02", title: "Students form teams", text: "Verified students team up across universities, matching skills to roles like AI, Flutter or backend." },
-  { n: "03", title: "Supervisors approve", text: "Faculty review and take on teams, so every project still counts as an academic FYP." },
-  { n: "04", title: "Solutions get adopted", text: "Companies shortlist proposals, work with the team, and can license or buy the finished product." },
+  { n: "01", title: "Find a real problem", text: "Companies post technical challenges with budgets and IP terms; faculty and students share ideas in the Idea Hub." },
+  { n: "02", title: "Form a team", text: "Verified students team up across universities, matching skills to roles like AI, Flutter or backend." },
+  { n: "03", title: "Get approved", text: "A faculty supervisor approves the team, and the company accepts the proposal for industry projects." },
+  { n: "04", title: "Build in a workspace", text: "Milestones, tasks, files, meetings and feedback from both the supervisor and the industry mentor." },
+  { n: "05", title: "Evaluate", text: "The company rates the solution, then the university completes the academic evaluation." },
+  { n: "06", title: "Commercialise", text: "Finished projects go to the marketplace to be bought, licensed, sponsored — or the team gets hired." },
+];
+
+const ROLES_EXTRA = [
+  {
+    title: "For universities",
+    points: ["Verify your students and faculty", "Track industry collaborations", "See project outcomes and deals", "Measure industry relevance"],
+  },
 ];
 
 const ROLES = [
@@ -33,7 +42,7 @@ const ROLES = [
 export default function Home() {
   const { db, loginAs, user } = useStore();
   const router = useRouter();
-  const open = db.challenges.filter((c) => c.status === "open");
+  const open = db.challenges.filter((c) => c.status === "open" && !c.hidden);
   const universities = new Set(db.users.filter((u) => u.university).map((u) => u.university));
   const totalBudget = open.reduce((s, c) => s + c.budget, 0);
 
@@ -50,7 +59,7 @@ export default function Home() {
       <section className="hero-grid border-b border-[#e6e2d6]">
         <Container className="py-16 sm:py-24 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
           <div>
-            <span className="chip chip-saffron mb-5">Phase 1 · Live demo</span>
+            <span className="chip chip-saffron mb-5">Live demo · all modules</span>
             <h1 className="text-4xl sm:text-6xl font-bold leading-[1.02]">
               Final Year Projects that solve <span className="text-brand-600">real Pakistani</span> industry problems.
             </h1>
@@ -108,7 +117,7 @@ export default function Home() {
       {/* How it works */}
       <Container className="py-20">
         <h2 className="text-3xl font-bold">How it works</h2>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {STEPS.map((s) => (
             <div key={s.n} className="card p-6">
               <p className="font-display text-saffron-500 font-bold">{s.n}</p>
@@ -139,6 +148,31 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Marketplace */}
+      <Container className="pt-20">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-bold">From FYP to product</h2>
+            <p className="mt-2 text-[#5d6a62]">Completed projects on the marketplace, ready to license, buy or sponsor.</p>
+          </div>
+          <Link href="/marketplace" className="hidden sm:inline-flex btn btn-secondary">Marketplace</Link>
+        </div>
+        <div className="mt-8 grid md:grid-cols-2 gap-4">
+          {db.projects
+            .filter((p) => p.listing?.published)
+            .slice(0, 2)
+            .map((p) => (
+              <Link key={p.id} href={`/marketplace/${p.id}`} className="card overflow-hidden hover:border-brand-500">
+                <div className="bg-gradient-to-br from-brand-700 to-brand-900 px-6 py-5 text-white flex justify-between items-end">
+                  <span className="font-display text-2xl font-bold">{p.title}</span>
+                  {p.evaluation.academic && <span className="chip !bg-white/15 !text-white">Grade {p.evaluation.academic.grade}</span>}
+                </div>
+                <p className="p-6 text-[#36443c]">{p.listing?.tagline}</p>
+              </Link>
+            ))}
+        </div>
+      </Container>
+
       {/* Categories */}
       <Container className="py-20">
         <h2 className="text-3xl font-bold">Browse by field</h2>
@@ -153,8 +187,8 @@ export default function Home() {
 
       {/* Roles */}
       <Container className="pb-8">
-        <div className="grid md:grid-cols-3 gap-4">
-          {ROLES.map((r) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[...ROLES, ...ROLES_EXTRA].map((r) => (
             <div key={r.title} className="card p-6">
               <h3 className="text-xl font-bold">{r.title}</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#4d5a52]">

@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { IP_LABELS, formatDate, formatPKR, skillMatch, timeAgo } from "@/lib/constants";
-import { Alert, Avatar, Container, EmptyState, Field, Modal, Spinner, StatusChip, VerifiedBadge } from "@/components/ui";
+import { Alert, Avatar, Container, EmptyState, Field, Modal, ReportButton, Spinner, StatusChip, VerifiedBadge } from "@/components/ui";
 
 export default function ChallengeDetail() {
   const { id } = useParams<{ id: string }>();
@@ -16,7 +16,7 @@ export default function ChallengeDetail() {
 
   if (!ready) return <Spinner />;
   const c = getChallenge(id);
-  if (!c)
+  if (!c || (c.hidden && user?.role !== "admin" && user?.id !== c.companyId))
     return (
       <Container className="py-16">
         <EmptyState title="Challenge not found" action={<Link href="/challenges" className="btn btn-primary">All challenges</Link>} />
@@ -29,7 +29,7 @@ export default function ChallengeDetail() {
   const myTeams = user ? db.teams.filter((t) => t.members.some((m) => m.userId === user.id)) : [];
   const myLedTeams = myTeams.filter((t) => t.leaderId === user?.id);
   const myProposals = proposals.filter((p) => myTeams.some((t) => t.id === p.teamId));
-  const eligibleTeams = myLedTeams.filter((t) => !proposals.some((p) => p.teamId === t.id));
+  const eligibleTeams = myLedTeams.filter((t) => !t.challengeId && !proposals.some((p) => p.teamId === t.id));
   const match = user?.role === "student" ? skillMatch(user.skills, c.technologies) : null;
   const mySkills = new Set((user?.skills ?? []).map((s) => s.toLowerCase()));
 
@@ -100,6 +100,7 @@ export default function ChallengeDetail() {
               <h2 className="font-bold">IP & commercialisation: {IP_LABELS[c.ipTerms]}</h2>
               <p className="mt-1 text-sm text-[#5b4a2c]">{c.ipNotes || "No additional notes."}</p>
             </div>
+            <div className="flex justify-end"><ReportButton targetType="challenge" targetId={c.id} /></div>
           </section>
 
           {/* Proposals — company view */}

@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PwaRegister from "@/components/PwaRegister";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -11,7 +12,13 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap
 export const metadata: Metadata = {
   title: "ProjectBridge Pakistan — Industry-driven Final Year Projects",
   description:
-    "Connecting Pakistani students, supervisors and companies to turn Final Year Projects into real industry solutions.",
+    "Connecting Pakistani students, supervisors, universities and companies to turn Final Year Projects into real industry solutions.",
+  appleWebApp: { capable: true, title: "ProjectBridge", statusBarStyle: "default" },
+  icons: { apple: "/apple-touch-icon.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#157049",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -22,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <PwaRegister />
         </StoreProvider>
       </body>
     </html>
