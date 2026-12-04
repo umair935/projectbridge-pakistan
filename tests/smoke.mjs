@@ -1,0 +1,143 @@
+// End-to-end smoke test: walks the main flow for every role against a running server.
+// Usage: BASE_URL=http://localhost:3000 node tests/smoke.mjs
+import { chromium } from "playwright";
+
+const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+const failures = [];
+const log = (ok, msg) => {
+  console.log(`${ok ? "PASS" : "FAIL"} ${msg}`);
+  if (!ok) failures.push(msg);
+};
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext();
+const page = await ctx.newPage();
+const errors = [];
+page.on("pageerror", (e) => errors.push(`${page.url()} :: ${e.message}`));
+page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && errors.push(`${page.url()} :: console: ${m.text()}`));
+
+async function as(userId) {
+  await page.goto(BASE + "/");
+  await page.evaluate((id) => localStorage.setItem("projectbridge:session", id), userId);
+}
+async function visit(path, expectText) {
+  await page.goto(BASE + path);
+  await page.waitForLoadState("networkidle");
+  const body = await page.locator("body").innerText();
+  const ok = !body.includes("Application error") && (!expectText || body.includes(expectText));
+  log(ok, `${path}${expectText ? ` shows “${expectText}”` : ""}`);
+  return ok;
+}
+async function click(text, opts = {}) {
+  await page.getByRole(opts.role ?? "button", { name: text, exact: opts.exact ?? false }).first().click();
+  await page.waitForTimeout(250);
+}
+async function has(text, label) {
+  const ok = await page.getByText(text, { exact: false }).first().isVisible().catch(() => false);
+  log(ok, label ?? `sees “${text}”`);
+}
+
+try {
+  // fresh state
+  await page.goto(BASE + "/");
+  await page.evaluate(() => localStorage.clear());
+
+  // public pages
+  for (const [p, t] of [
+    ["/", "Final Year Projects"],
+    ["/challenges", "Industry challenges"],
+    ["/challenges/ch_fabric", "fabric defect"],
+    ["/ideas", "Project Idea Hub"],
+    ["/ideas/i_urdu_ocr", "Nastaliq"],
+    ["/teams", "Project teams"],
+    ["/teams/t_vision", "VisionLoom"],
+    ["/marketplace", "Project marketplace"],
+    ["/marketplace/pr_agri", "AgriLens"],
+    ["/students", "Students"],
+    ["/supervisors", "Supervisors"],
+    ["/u/u_hamza", "Completed projects"],
+    ["/u/uni_nust", "At a glance"],
+    ["/login", "Welcome back"],
+    ["/signup", "Create your account"],
+  ]) await visit(p, t);
+
+  // signup flow (university role)
+  await page.goto(BASE + "/signup");
+  await click("University");
+  await page.getByLabel("University name").fill("Test Institute of Technology");
+  await page.getByLabel(/Official email/).fill("oric@tit.edu.pk");
+  await page.getByLabel("Password").fill("secret123");
+  await click("Create account");
+  await page.waitForURL(/profile/);
+  log(true, "university signup redirects to profile");
+
+  // student: workspace
+  await as("u_ali");
+  await visit("/dashboard", "My FYP workspaces");
+  await visit("/workspace/pr_vision", "Real-time fabric defect detection");
+  for (const tab of ["Milestones", "Tasks", "Files", "Discussion", "Meetings", "Feedback", "Evaluation", "Overview"]) {
+    await page.getByRole("button", { name: new RegExp(`^${tab}`) }).first().click();
+    await page.waitForTimeout(150);
+  }
+  log(true, "all workspace tabs open");
+  await page.getByRole("button", { name: /^Tasks/ }).first().click();
+  await page.getByLabel("New task").fill("Smoke test task");
+  await click("Add", { exact: true });
+  await has("Smoke test task", "task created");
+  await page.getByRole("button", { name: /^Discussion/ }).first().click();
+  await page.getByPlaceholder("Write a message…").fill("Hello from the smoke test");
+  await click("Send", { exact: true });
+  await has("Hello from the smoke test", "message posted");
+  await visit("/ideas", "Suggested for you");
+
+  // supervisor: review milestone
+  await as("f_sana");
+  await visit("/workspace/pr_vision?tab=milestones", "Dataset collection");
+  await click("Review submission");
+  await page.getByLabel("Feedback for the team").fill("Looks good");
+  await click("Approve");
+  await page.waitForTimeout(300);
+  const approved = await page.locator("text=Looks good").first().isVisible().catch(() => false);
+  log(approved, "supervisor approved milestone");
+
+  // company: marketplace request + agreement
+  await as("c_ravi");
+  await visit("/marketplace/pr_agri", "AgriLens");
+  await click("License ·");
+  await click("Send", { exact: true });
+  await has("Sent!", "company sent licence request");
+  await as("u_hamza");
+  await visit("/marketplace/pr_agri", "Requests from companies");
+  await click("Accept", { exact: true });
+  await click("Draft agreement");
+  await click("Propose terms");
+  await has("Awaiting signatures", "team proposed agreement");
+  await as("c_ravi");
+  await visit("/marketplace/pr_agri", "Commercial agreement");
+  await click("Accept & sign");
+  await has("Signed", "agreement signed by both");
+
+  // company dashboard + challenge proposals
+  await as("c_indus");
+  await visit("/dashboard", "Industry projects I mentor");
+  await visit("/challenges/new", "Post an industry challenge");
+
+  // university + admin
+  await as("uni_nust");
+  await visit("/dashboard", "Verification queue");
+  await as("admin_pb");
+  await visit("/admin", "Admin console");
+  for (const tab of ["Verification", "Users", "Content", "Reports", "Analytics"]) {
+    await page.getByRole("button", { name: new RegExp(`^${tab}`) }).first().click();
+    await page.waitForTimeout(150);
+  }
+  log(true, "all admin tabs open");
+  await visit("/notifications", "Notifications");
+} catch (e) {
+  log(false, `exception: ${e.message.split("\n")[0]}`);
+}
+
+for (const e of errors) log(false, `runtime error: ${e.slice(0, 300)}`);
+await browser.close();
+console.log(`\n${failures.length ? `${failures.length} failure(s)` : "All checks passed"}`);
+process.exit(failures.length ? 1 : 0);
