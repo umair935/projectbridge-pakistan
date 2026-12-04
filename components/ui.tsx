@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useId, useState, type ReactElement } from "react";
 import type { Role, User } from "@/lib/types";
 import { useStore } from "@/lib/store";
 
@@ -30,7 +30,7 @@ export function Avatar({ user, size = 40 }: { user?: Pick<User, "id" | "name" | 
         height: size,
         background: bg,
         fontSize: size * 0.38,
-        borderRadius: user.role === "company" ? size * 0.25 : 999,
+        borderRadius: user.role === "company" || user.role === "university" || user.role === "admin" ? size * 0.25 : 999,
       }}
       aria-hidden
     >
@@ -57,6 +57,8 @@ export function RoleChip({ role }: { role: Role }) {
     student: ["Student", "chip-blue"],
     faculty: ["Supervisor", "chip-brand"],
     company: ["Company", "chip-saffron"],
+    university: ["University", "chip-brand"],
+    admin: ["Admin", "chip-red"],
   };
   const [label, cls] = map[role];
   return <span className={`chip ${cls}`}>{label}</span>;
@@ -123,10 +125,26 @@ export function RequireAuth({ roles, children }: { roles?: Role[]; children: Rea
 }
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  const autoId = useId();
+  // Link the label to the first native form control among the children, for screen readers (and tests).
+  const isControl = (c: React.ReactNode): c is ReactElement<{ id?: string }> =>
+    isValidElement(c) && typeof c.type === "string" && ["input", "select", "textarea"].includes(c.type);
+  const first = Children.toArray(children).find(isControl);
+  const id = first ? first.props.id ?? autoId : undefined;
+  let linked = false;
+  const content = first
+    ? Children.map(children, (c) => {
+        if (!linked && isControl(c)) {
+          linked = true;
+          return cloneElement(c, { id });
+        }
+        return c;
+      })
+    : children;
   return (
     <div>
-      <label className="label">{label}</label>
-      {children}
+      <label className="label" htmlFor={id}>{label}</label>
+      {content}
       {hint && <p className="mt-1 text-xs text-[#7a857e]">{hint}</p>}
     </div>
   );
@@ -234,6 +252,79 @@ export function StatusChip({ status }: { status: string }) {
     rejected: "chip-red",
     declined: "chip-red",
     pending: "chip-saffron",
+    approved: "chip-brand",
+    changes: "chip-red",
+    active: "chip-blue",
+    completed: "chip-brand",
+    resolved: "chip-brand",
+    dismissed: "",
+    signed: "chip-brand",
   };
   return <span className={`chip ${cls[status] ?? ""} capitalize`}>{status}</span>;
+}
+
+export function ReportButton({ targetType, targetId }: { targetType: "challenge" | "idea" | "user" | "project" | "inquiry"; targetId: string }) {
+  const { user, report } = useStore();
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [msg, setMsg] = useState<{ kind: "error" | "success"; text: string } | null>(null);
+  if (!user || user.role === "admin") return null;
+  return (
+    <>
+      <button
+        type="button"
+        className="text-xs text-[#7a857e] hover:text-[#b42318] underline underline-offset-2"
+        onClick={() => {
+          setReason("");
+          setMsg(null);
+          setOpen(true);
+        }}
+      >
+        Report
+      </button>
+      <Modal open={open} onClose={() => setOpen(false)} title={`Report this ${targetType}`}>
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const r = report(targetType, targetId, reason);
+            setMsg(r.ok ? { kind: "success", text: "Thanks — a moderator will review it." } : { kind: "error", text: r.error });
+          }}
+        >
+          {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
+          <Field label="What's wrong?">
+            <textarea className="textarea" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Spam, misleading terms, inappropriate content, a dispute…" />
+          </Field>
+          <button className="btn btn-primary w-full" disabled={msg?.kind === "success"}>Send report</button>
+        </form>
+      </Modal>
+    </>
+  );
+}
+
+export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: T; label: string; count?: number }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <div className="flex gap-1 overflow-x-auto border-b border-[#e6e2d6] mb-6 -mx-1 px-1">
+      {tabs.map((t) => (
+        <button
+          key={t.id}
+          type="button"
+          onClick={() => onChange(t.id)}
+          className={`px-3 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 -mb-px transition-colors ${value === t.id ? "border-brand-600 text-brand-700" : "border-transparent text-[#5d6a62] hover:text-ink"}`}
+        >
+          {t.label}
+          {t.count !== undefined && t.count > 0 && <span className="ml-1.5 chip !py-0 !px-1.5 !text-[10px]">{t.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Stars({ value }: { value: number }) {
+  return (
+    <span className="text-saffron-500 tracking-tight" aria-label={`${value} out of 5`}>
+      {"★★★★★".slice(0, value)}
+      <span className="text-[#d9d4c4]">{"★★★★★".slice(value)}</span>
+    </span>
+  );
 }

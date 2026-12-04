@@ -1,32 +1,68 @@
 # ProjectBridge Pakistan
 
-A national university–industry collaboration platform that turns Final Year Projects (FYPs) into real industry solutions. Pakistani companies post real problems, students form cross-university teams, faculty supervise, and companies review and accept proposals.
+A national university–industry collaboration platform that turns Final Year Projects (FYPs) into real industry solutions. Companies post real problems, students form cross-university teams, faculty supervise, and finished projects can be bought, licensed or sponsored.
 
-**Phase 1 (this repo):** a working demo of the core flow.
+**Live demo:** https://projectbridge-pakistan.vercel.app
 
-## Features (Phase 1)
+## Demo accounts
 
-- **Landing page** with live stats, featured challenges and one-click demo login
-- **Accounts for 3 roles:** Student, Faculty / Supervisor, Company
-  - Students and faculty get a *Verified* badge automatically when they sign up with a `.edu.pk` email
-- **Profiles:** skills, interests, university, program and links for students; research interests and supervision capacity for faculty; industry and size for companies
-- **Industry Challenges:** companies post problems with budget, duration, deliverables, required tech and IP/commercialisation terms; search, filter and sort
-- **Skill matching:** students see a match % between their skills and each challenge's required technologies, plus recommendations on the dashboard
-- **Proposals:** team leads submit proposals; companies shortlist, accept or decline
-- **Team formation:** create teams, set open roles, request to join, invite students from any university, accept/decline, cross-university badge
-- **Supervision:** team leads request a supervisor; faculty accept or decline within their capacity
-- **Notifications** for every request, invite and decision
-- **Role-based dashboards** for each account type
+All demo accounts use the password `demo1234`, or log in with one click from the home page.
+
+| Role | Account | Try this |
+| --- | --- | --- |
+| Student | ali.raza@nust.edu.pk | Open the *VisionLoom* workspace, move tasks, submit a milestone |
+| Supervisor | sana.malik@nust.edu.pk | Review the submitted milestone, give feedback |
+| Company | innovation@indusweave.pk | Review proposals, post a challenge, browse the marketplace |
+| University | oric@nust.edu.pk | Verify students, see institutional outcomes |
+| Admin | admin@projectbridge.pk | Verification queue, moderation, reports, analytics |
+
+## Features
+
+**Accounts & verification**
+- Five roles: Student, Faculty/Supervisor, Company, University, Admin
+- `.edu.pk` emails are verified automatically; universities verify their own students and faculty; admins verify companies and universities
+
+**Module 1 — Networking & team formation**
+- Student search by university, skills and interests; talent search for companies (open to work, completed projects)
+- Cross-university teams with roles, open positions, join requests and invites
+
+**Module 2 — Project Idea Hub**
+- Ideas from faculty and students with complexity, skills, stack, timeline and team size
+- Upvotes, discussion threads, similar ideas and completed projects
+- Suggestions ranked against your skills and interests; start a team from any idea
+
+**Module 3 — Industry challenges & sponsored FYPs**
+- Challenges with budget, deliverables, duration, disciplines and IP/commercialisation terms
+- Skill-match score, proposals, shortlisting and acceptance
+
+**Module 4 — FYP management workspace**
+- Activated once a supervisor (and, for industry projects, the company) approves the team
+- Weighted milestones with submission and supervisor review, Kanban tasks, file sharing (links or small uploads), discussion, meetings with notes, supervisor and industry feedback
+- Industry evaluation (rating) followed by academic evaluation (grade), which completes the project
+
+**Module 5 — Marketplace & commercialisation**
+- Completed projects listed with sale price, licence price, sponsorship and hiring availability
+- Companies request demos, buy, license, sponsor, or send job/internship offers to individual members
+- Written agreements on ownership, licensing, revenue share and amount, signed by both sides before commercial work begins
+
+**Module 6 — Portfolio & careers**
+- Profiles with skills, certifications, achievements, links and completed projects with contribution and grade
+
+**Platform**
+- University dashboard: verification queue, teams, industry collaborations, deals
+- Admin console: analytics, verification, user suspension, content moderation, reports and disputes
+- Notifications for every request, decision and update; live sync between open tabs
+- Installable as a mobile app (PWA) with offline app shell
 
 ## Demo mode
 
-Phase 1 runs entirely in the browser: data is saved in `localStorage` and seeded with fictional demo data. Use the demo accounts on the login page (password `demo1234`), or create your own account. *Reset demo data* in the footer restores the seed.
+All data lives in the browser (`localStorage`), seeded with fictional demo data, so anyone can try every role without signing up. *Reset demo data* in the footer restores the seed. `supabase/schema.sql` contains the database schema for moving to a shared backend.
 
 ## Tech stack
 
 - Next.js (App Router) + React + TypeScript
 - Tailwind CSS v4
-- Deployed on Vercel
+- Vercel hosting; GitHub Actions build check on every push
 
 ## Run locally
 
@@ -35,23 +71,18 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
-
 ## Project structure
 
 ```
-app/                 routes (landing, auth, dashboard, challenges, teams, students, supervisors, profile)
-components/          Navbar, Footer, ChallengeCard, shared UI
-lib/types.ts         data model
-lib/store.tsx        app state + all actions (the "backend" in demo mode)
-lib/seed.ts          fictional demo data
-supabase/schema.sql  database schema for moving to a real backend
+app/                  routes: landing, auth, dashboard, challenges, ideas, teams, workspace,
+                      marketplace, students, supervisors, profile, admin, notifications
+components/           Navbar, Footer, ChallengeCard, PWA registration, shared UI
+lib/types.ts          data model
+lib/store.tsx         app state and every action (the "backend" in demo mode)
+lib/seed.ts           fictional demo data (+ seed-extra.ts)
+lib/constants.ts      matching, idea suggestions, agreement templates, formatting
+supabase/schema.sql   database schema for a shared backend
 ```
-
-## Roadmap
-
-- **Phase 2:** real backend (Supabase: Postgres, Auth, Storage, Realtime) and the FYP workspace (milestones, tasks, files, supervisor and industry feedback)
-- **Phase 3:** project marketplace and commercialisation, student portfolios, AI-powered matching, admin panel, mobile app
 
 ---
 

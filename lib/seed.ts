@@ -1,5 +1,6 @@
 import type { DB, User } from "./types";
 import { DEMO_PASSWORD } from "./constants";
+import { alumni, comments, ideas, inquiries, orgAccounts, pastTeams, projects, reports } from "./seed-extra";
 
 // All seed people and companies are fictional demo data.
 
@@ -249,8 +250,8 @@ const companies: User[] = [
 ];
 
 export const seedDB: DB = {
-  version: 1,
-  users: [...students, ...faculty, ...companies],
+  version: 2,
+  users: [...students, ...alumni, ...faculty, ...companies, ...orgAccounts],
   challenges: [
     {
       id: "ch_fabric",
@@ -425,6 +426,7 @@ export const seedDB: DB = {
       maxSize: 3,
       createdAt: "2026-11-16T09:00:00Z",
     },
+    ...pastTeams,
   ],
   proposals: [
     {
@@ -436,7 +438,7 @@ export const seedDB: DB = {
       approach:
         "Collect and label 5,000 images in weeks 1–6, train a YOLO model, optimise with TensorRT, then integrate a dashboard and alerting.",
       timeline: "Months 1–2 data, 3–5 model, 6–7 integration, 8 field trial.",
-      status: "shortlisted",
+      status: "accepted",
       createdAt: "2026-11-20T12:00:00Z",
     },
     {
@@ -477,7 +479,7 @@ export const seedDB: DB = {
     {
       id: "n_1",
       userId: "u_ali",
-      text: "Indus Weave Textiles shortlisted your proposal for “AI-based fabric defect detection”.",
+      text: "Indus Weave Textiles accepted your proposal for “AI-based fabric defect detection”.",
       href: "/challenges/ch_fabric",
       read: false,
       createdAt: "2026-11-24T12:00:00Z",
@@ -507,10 +509,17 @@ export const seedDB: DB = {
       createdAt: "2026-11-22T12:00:00Z",
     },
   ],
+  projects,
+  ideas,
+  comments,
+  inquiries,
+  reports,
 };
 
 export const DEMO_ACCOUNTS = [
   { id: "u_ali", label: "Student", hint: "Ali · NUST, team lead" },
   { id: "f_sana", label: "Supervisor", hint: "Dr. Sana · NUST" },
   { id: "c_indus", label: "Company", hint: "Indus Weave Textiles" },
+  { id: "uni_nust", label: "University", hint: "NUST ORIC office" },
+  { id: "admin_pb", label: "Admin", hint: "Platform administrator" },
 ];
