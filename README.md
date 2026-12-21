@@ -4,6 +4,16 @@ A national university–industry collaboration platform that turns Final Year Pr
 
 **Live demo:** https://projectbridge-pakistan.vercel.app
 
+<p align="center"><img src="docs/images/poster.jpg" alt="ProjectBridge Pakistan overview" width="460"></p>
+
+## Screenshots
+
+<p>
+  <img src="docs/images/01-real-problems-from-real-companies.jpg" alt="Real problems from real companies" width="49%">
+  <img src="docs/images/02-one-workspace-for-the-whole-fyp.jpg" alt="One workspace for the whole FYP" width="49%">
+  <img src="docs/images/03-finished-projects-become-products.jpg" alt="Finished projects become products" width="49%">
+</p>
+
 ## Demo accounts
 
 All demo accounts use the password `demo1234`, or log in with one click from the home page.
