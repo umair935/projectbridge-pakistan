@@ -5,6 +5,8 @@ import { StoreProvider } from "@/lib/store";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PwaRegister from "@/components/PwaRegister";
+import CommandPalette from "@/components/CommandPalette";
+import { Toaster } from "@/components/ui";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -30,6 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
           <Footer />
           <PwaRegister />
+          <CommandPalette />
+          <Toaster />
         </StoreProvider>
       </body>
     </html>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Challenge } from "@/lib/types";
 import { useStore } from "@/lib/store";
 import { formatDate, formatPKR, skillMatch } from "@/lib/constants";
-import { Avatar, StatusChip } from "./ui";
+import { Avatar, SaveButton, StatusChip } from "./ui";
 
 export default function ChallengeCard({ c }: { c: Challenge }) {
   const { getUser, user, db } = useStore();
@@ -13,7 +13,7 @@ export default function ChallengeCard({ c }: { c: Challenge }) {
   const match = user?.role === "student" ? skillMatch(user.skills, c.technologies) : null;
 
   return (
-    <Link href={`/challenges/${c.id}`} className="card p-5 flex flex-col gap-3 hover:border-brand-500 hover:shadow-sm transition group">
+    <Link href={`/challenges/${c.id}`} className="card card-hover p-5 flex flex-col gap-3 group">
       <div className="flex items-center gap-3">
         <Avatar user={company} size={36} />
         <div className="min-w-0 flex-1">
@@ -23,6 +23,7 @@ export default function ChallengeCard({ c }: { c: Challenge }) {
           </p>
         </div>
         <StatusChip status={c.status} />
+        <SaveButton kind="challenge" targetId={c.id} compact />
       </div>
       <h3 className="text-lg font-semibold leading-snug group-hover:text-brand-700">{c.title}</h3>
       <p className="text-sm text-[#55625a] line-clamp-2">{c.description}</p>

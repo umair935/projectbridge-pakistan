@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { IP_LABELS, formatDate, formatPKR, skillMatch, timeAgo } from "@/lib/constants";
-import { Alert, Avatar, Container, EmptyState, Field, Modal, ReportButton, Spinner, StatusChip, VerifiedBadge } from "@/components/ui";
+import { Alert, Avatar, Container, EmptyState, Field, Modal, ReportButton, SaveButton, Spinner, StatusChip, VerifiedBadge } from "@/components/ui";
 
 export default function ChallengeDetail() {
   const { id } = useParams<{ id: string }>();
@@ -59,6 +59,7 @@ export default function ChallengeDetail() {
               <span className="chip chip-brand">{c.category}</span>
               <StatusChip status={c.status} />
               <span className="text-xs text-[#7a857e]">Posted {timeAgo(c.createdAt)}</span>
+              <span className="ml-auto"><SaveButton kind="challenge" targetId={c.id} /></span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold leading-tight">{c.title}</h1>
             <Link href={`/u/${company?.id}`} className="mt-5 flex items-center gap-3 group w-fit">

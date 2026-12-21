@@ -76,6 +76,8 @@ await section("public", async () => {
     ["/u/u_hamza", "Completed projects"],
     ["/u/uni_nust", "At a glance"],
     ["/login", "Welcome back"],
+    ["/insights", "University leaderboard"],
+    ["/certificate/pr_agri?u=u_hamza", "Certificate of completion"],
     ["/signup", "Create your account"],
   ]) await visit(p, t);
 });
@@ -110,6 +112,27 @@ await section("student", async () => {
   await click("Send", { exact: true });
   await has("Hello from the smoke test", "message posted");
   await visit("/ideas", "Suggested for you");
+});
+
+await section("messages, saved, search", async () => {
+  await as("u_ali");
+  await visit("/messages", "Messages");
+  await has("Indus Weave Textiles", "inbox lists conversations");
+  await visit("/messages?to=u_hira", "Say hello");
+  await page.getByPlaceholder(/Message Hira/).fill("Hi Hira, want to team up?");
+  await click("Send", { exact: true });
+  await has("Hi Hira, want to team up?", "direct message sent");
+  await visit("/saved", "Saved");
+  await has("IoT production monitoring", "saved challenge listed");
+  await visit("/challenges/ch_route", "route optimisation");
+  await click("Save for later");
+  await has("Saved", "challenge saved");
+  await page.keyboard.press("Control+k");
+  await page.getByLabel("Search").last().fill("agrilens");
+  await page.waitForTimeout(200);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/marketplace\/pr_agri/);
+  log(true, "command palette search opens result");
 });
 
 await section("supervisor", async () => {

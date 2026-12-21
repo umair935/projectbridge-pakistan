@@ -638,7 +638,10 @@ function EvaluationTab({ p, access }: { p: Project; access: ProjectAccess }) {
           <p className="text-sm text-brand-800 mt-1">
             {p.listing?.published ? "It's live on the marketplace." : "The team lead can now publish it to the commercialisation marketplace."}
           </p>
-          {p.listing?.published && <Link href={`/marketplace/${p.id}`} className="btn btn-primary mt-3">View marketplace listing</Link>}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {p.listing?.published && <Link href={`/marketplace/${p.id}`} className="btn btn-primary">View marketplace listing</Link>}
+            <Link href={`/certificate/${p.id}`} className="btn btn-secondary">Completion certificates</Link>
+          </div>
         </div>
       )}
     </div>

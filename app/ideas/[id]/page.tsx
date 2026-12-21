@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { matchScore, overlap, timeAgo } from "@/lib/constants";
-import { Avatar, Container, EmptyState, ReportButton, RoleChip, Spinner } from "@/components/ui";
+import { Avatar, Container, EmptyState, ReportButton, RoleChip, SaveButton, Spinner } from "@/components/ui";
 
 export default function IdeaDetail() {
   const { id } = useParams<{ id: string }>();
@@ -53,6 +53,7 @@ export default function IdeaDetail() {
               <span className="chip chip-brand">{idea.category}</span>
               <span className="chip">{idea.complexity}</span>
               {idea.forSupervision && <span className="chip chip-saffron">Supervisor available</span>}
+              <span className="ml-auto"><SaveButton kind="idea" targetId={idea.id} /></span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold leading-tight">{idea.title}</h1>
             <Link href={`/u/${author?.id}`} className="mt-4 flex items-center gap-2 w-fit group">

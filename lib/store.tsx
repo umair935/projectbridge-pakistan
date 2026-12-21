@@ -22,6 +22,7 @@ import type {
   TaskStatus,
   Team,
   User,
+  BookmarkKind,
 } from "./types";
 import { seedDB } from "./seed";
 import { isAcademicEmail } from "./constants";
@@ -138,6 +139,13 @@ interface Store {
   setUserSuspended: (userId: string, suspended: boolean) => void;
   setChallengeHidden: (id: string, hidden: boolean) => void;
   setIdeaHidden: (id: string, hidden: boolean) => void;
+  // messaging & saved
+  conversationsOf: (userId: string) => DB["conversations"];
+  unreadConversations: number;
+  sendDirectMessage: (toUserId: string, text: string) => Result;
+  markConversationRead: (conversationId: string) => void;
+  isBookmarked: (kind: BookmarkKind, targetId: string) => boolean;
+  toggleBookmark: (kind: BookmarkKind, targetId: string) => void;
   // misc
   markAllRead: () => void;
   resetDemo: () => void;
@@ -826,6 +834,63 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
 
       /* ---------- misc ---------- */
+      /* ---------- messaging & saved ---------- */
+      conversationsOf(userId) {
+        return db.conversations
+          .filter((c) => c.participantIds.includes(userId))
+          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      },
+      unreadConversations: user
+        ? db.conversations.filter((c) => {
+            if (!c.participantIds.includes(user.id)) return false;
+            const last = c.messages[c.messages.length - 1];
+            return !!last && last.authorId !== user.id && last.createdAt > (c.lastReadAt[user.id] ?? "");
+          }).length
+        : 0,
+      sendDirectMessage(toUserId, text) {
+        if (!user) return fail("Please log in to send messages.");
+        if (toUserId === user.id) return fail("You can't message yourself.");
+        const to = getUser(toUserId);
+        if (!to) return fail("User not found.");
+        if (!text.trim()) return fail("Message is empty.");
+        const existing = db.conversations.find((c) => c.participantIds.includes(user.id) && c.participantIds.includes(toUserId));
+        const id = existing?.id ?? uid("dm");
+        mutate((d) => {
+          let c = d.conversations.find((x) => x.id === id);
+          if (!c) {
+            c = { id, participantIds: [user.id, toUserId], messages: [], lastReadAt: {}, updatedAt: now() };
+            d.conversations.unshift(c);
+          }
+          const at = now();
+          c.messages.push({ id: uid("d"), authorId: user.id, text: text.trim(), createdAt: at });
+          c.updatedAt = at;
+          c.lastReadAt[user.id] = at;
+          notify(d, toUserId, `New message from ${user.name}: ${text.trim().slice(0, 70)}`, `/messages?c=${id}`);
+        });
+        return { ok: true, id };
+      },
+      markConversationRead(conversationId) {
+        if (!user) return;
+        const c = db.conversations.find((x) => x.id === conversationId);
+        const last = c?.messages[c.messages.length - 1];
+        if (!c || !last || (c.lastReadAt[user.id] ?? "") >= last.createdAt) return;
+        mutate((d) => {
+          const dc = d.conversations.find((x) => x.id === conversationId);
+          if (dc) dc.lastReadAt[user.id] = now();
+        });
+      },
+      isBookmarked(kind, targetId) {
+        return !!user && db.bookmarks.some((b) => b.userId === user.id && b.kind === kind && b.targetId === targetId);
+      },
+      toggleBookmark(kind, targetId) {
+        if (!user) return;
+        mutate((d) => {
+          const i = d.bookmarks.findIndex((b) => b.userId === user.id && b.kind === kind && b.targetId === targetId);
+          if (i >= 0) d.bookmarks.splice(i, 1);
+          else d.bookmarks.unshift({ userId: user.id, kind, targetId, createdAt: now() });
+        });
+      },
+
       markAllRead() {
         if (!user) return;
         mutate((d) => {

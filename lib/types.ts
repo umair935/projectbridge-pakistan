@@ -303,6 +303,32 @@ export interface Report {
   createdAt: string;
 }
 
+/* ---------------- Messaging & saved items ---------------- */
+
+export interface DirectMessage {
+  id: string;
+  authorId: string;
+  text: string;
+  createdAt: string;
+}
+
+export interface Conversation {
+  id: string;
+  participantIds: [string, string];
+  messages: DirectMessage[];
+  lastReadAt: Record<string, string>;
+  updatedAt: string;
+}
+
+export type BookmarkKind = "challenge" | "idea" | "project";
+
+export interface Bookmark {
+  userId: string;
+  kind: BookmarkKind;
+  targetId: string;
+  createdAt: string;
+}
+
 export interface DB {
   version: number;
   users: User[];
@@ -317,4 +343,6 @@ export interface DB {
   comments: Comment[];
   inquiries: Inquiry[];
   reports: Report[];
+  conversations: Conversation[];
+  bookmarks: Bookmark[];
 }

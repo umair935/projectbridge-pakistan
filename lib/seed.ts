@@ -1,6 +1,6 @@
 import type { DB, User } from "./types";
 import { DEMO_PASSWORD } from "./constants";
-import { alumni, comments, ideas, inquiries, orgAccounts, pastTeams, projects, reports } from "./seed-extra";
+import { alumni, bookmarks, comments, conversations, ideas, inquiries, orgAccounts, pastTeams, projects, reports } from "./seed-extra";
 
 // All seed people and companies are fictional demo data.
 
@@ -250,7 +250,7 @@ const companies: User[] = [
 ];
 
 export const seedDB: DB = {
-  version: 2,
+  version: 3,
   users: [...students, ...alumni, ...faculty, ...companies, ...orgAccounts],
   challenges: [
     {
@@ -514,6 +514,8 @@ export const seedDB: DB = {
   comments,
   inquiries,
   reports,
+  conversations,
+  bookmarks,
 };
 
 export const DEMO_ACCOUNTS = [

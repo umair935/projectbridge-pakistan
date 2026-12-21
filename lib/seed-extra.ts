@@ -1,4 +1,4 @@
-import type { Comment, Idea, Inquiry, Project, Report, Team, User } from "./types";
+import type { Bookmark, Comment, Conversation, Idea, Inquiry, Project, Report, Team, User } from "./types";
 import { DEMO_PASSWORD } from "./constants";
 
 // Fictional demo data for Phase 2 and Phase 3 features.
@@ -380,4 +380,33 @@ export const reports: Report[] = [
     status: "open",
     createdAt: "2026-11-30T10:00:00Z",
   },
+];
+
+export const conversations: Conversation[] = [
+  {
+    id: "dm_1",
+    participantIds: ["c_indus", "u_ali"],
+    updatedAt: "2026-12-04T09:30:00Z",
+    lastReadAt: { c_indus: "2026-12-04T09:30:00Z", u_ali: "2026-12-03T00:00:00Z" },
+    messages: [
+      { id: "d1", authorId: "u_ali", text: "Assalam o Alaikum! Thanks for shortlisting VisionLoom. Could we visit the weaving floor next week?", createdAt: "2026-12-03T10:00:00Z" },
+      { id: "d2", authorId: "c_indus", text: "Walaikum Assalam, Ali. Yes — Tuesday at 10am works. Please bring a laptop for the camera calibration.", createdAt: "2026-12-04T09:30:00Z" },
+    ],
+  },
+  {
+    id: "dm_2",
+    participantIds: ["f_sana", "u_ali"],
+    updatedAt: "2026-12-02T15:00:00Z",
+    lastReadAt: { f_sana: "2026-12-02T15:00:00Z", u_ali: "2026-12-02T15:00:00Z" },
+    messages: [
+      { id: "d1", authorId: "f_sana", text: "Please share the labelling protocol before our review on the 15th.", createdAt: "2026-12-02T14:00:00Z" },
+      { id: "d2", authorId: "u_ali", text: "Will do, Dr. Sana. Uploading it to the workspace files tonight.", createdAt: "2026-12-02T15:00:00Z" },
+    ],
+  },
+];
+
+export const bookmarks: Bookmark[] = [
+  { userId: "u_ali", kind: "challenge", targetId: "ch_iot", createdAt: "2026-12-01T10:00:00Z" },
+  { userId: "u_ali", kind: "idea", targetId: "i_urdu_ocr", createdAt: "2026-12-01T10:00:00Z" },
+  { userId: "c_ravi", kind: "project", targetId: "pr_grid", createdAt: "2026-11-27T10:00:00Z" },
 ];

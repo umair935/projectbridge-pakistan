@@ -71,6 +71,12 @@ export default function PublicProfile() {
                 {u.acceptingSupervision ? "Request supervision" : "Not accepting teams"}
               </button>
             )}
+            {me && me.id !== u.id && u.role !== "admin" && (
+              <Link href={`/messages?to=${u.id}`} className="btn btn-secondary btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M4 5h16v11H8l-4 4V5Z" strokeLinejoin="round" /></svg>
+                Message
+              </Link>
+            )}
             {me?.id === u.id && <Link href="/profile" className="btn btn-secondary btn-sm">Edit profile</Link>}
           </div>
           {me && me.id !== u.id && <div className="mt-3"><ReportButton targetType="user" targetId={u.id} /></div>}
@@ -154,7 +160,10 @@ export default function PublicProfile() {
                       {role && <>Contribution: <b className="text-brand-700">{role}</b> · </>}
                       {ch ? `Industry partner: ${getUser(ch.companyId)?.name}` : "Academic project"}
                     </p>
-                    {p.listing?.published && <Link href={`/marketplace/${p.id}`} className="btn btn-secondary btn-sm mt-3">View on marketplace</Link>}
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {p.listing?.published && <Link href={`/marketplace/${p.id}`} className="btn btn-secondary btn-sm">View on marketplace</Link>}
+                      <Link href={`/certificate/${p.id}?u=${u.id}`} className="btn btn-ghost btn-sm">Certificate →</Link>
+                    </div>
                   </div>
                 );
               })}

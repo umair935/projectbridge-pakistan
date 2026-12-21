@@ -48,6 +48,14 @@ All demo accounts use the password `demo1234`, or log in with one click from the
 **Module 6 — Portfolio & careers**
 - Profiles with skills, certifications, achievements, links and completed projects with contribution and grade
 
+**Collaboration & productivity**
+- Global search (Ctrl/⌘ + K) across challenges, ideas, teams, projects and people
+- Direct messages between any two users, with unread counts
+- Save challenges, ideas and marketplace projects for later
+- "Coming up" on the dashboard: milestone due dates, meetings and application deadlines
+- Public, printable completion certificates with a verification link
+- Insights page: university leaderboard, demand by field, most requested skills
+
 **Platform**
 - University dashboard: verification queue, teams, industry collaborations, deals
 - Admin console: analytics, verification, user suspension, content moderation, reports and disputes

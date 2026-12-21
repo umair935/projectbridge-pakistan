@@ -166,3 +166,38 @@ h3,
     linear-gradient(90deg, rgb(15 90 58 / 0.06) 1px, transparent 1px);
   background-size: 36px 36px;
 }
+
+/* ---------- refinements ---------- */
+.toast { animation: toast-in .25s cubic-bezier(.2, .7, .1, 1) both; background: var(--color-ink); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+.save-icon {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  color: #8a948d; border: 1px solid transparent; transition: color .15s, background-color .15s, border-color .15s;
+}
+.save-icon:hover { color: var(--color-brand-700); background: var(--color-brand-50); }
+.save-icon.is-saved { color: var(--color-brand-600); }
+
+.bar-grow { animation: bar-grow .8s cubic-bezier(.2, .7, .1, 1) both; transform-origin: left; }
+@keyframes bar-grow { from { transform: scaleX(0); } }
+
+.kbd {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 .35rem; border-radius: 5px;
+  border: 1px solid #ddd8c8; background: #fff; font-size: .7rem; font-weight: 600; color: #6b766f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.card-hover { transition: border-color .2s, box-shadow .2s, transform .2s cubic-bezier(.2, .7, .1, 1); }
+.card-hover:hover { border-color: var(--color-brand-500); box-shadow: 0 14px 34px -22px rgba(15, 90, 58, .45); transform: translateY(-2px); }
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  html, body { background: #fff !important; }
+  main { padding: 0 !important; }
+  .print-page { box-shadow: none !important; margin: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast, .bar-grow { animation: none; }
+  .card-hover:hover { transform: none; }
+}
