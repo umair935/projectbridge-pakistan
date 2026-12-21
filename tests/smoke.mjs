@@ -77,7 +77,7 @@ await section("public", async () => {
     ["/u/uni_nust", "At a glance"],
     ["/login", "Welcome back"],
     ["/insights", "University leaderboard"],
-    ["/certificate/pr_agri?u=u_hamza", "Certificate of completion"],
+    ["/certificate/pr_agri?u=u_hamza", "This certifies that"],
     ["/signup", "Create your account"],
   ]) await visit(p, t);
 });
