@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import PeopleTabs from "@/components/PeopleTabs";
 import { UNIVERSITIES } from "@/lib/constants";
 import { Avatar, Container, EmptyState, PageHeader, VerifiedBadge } from "@/components/ui";
 
@@ -34,7 +35,7 @@ export default function StudentsPage() {
 
   return (
     <Container className="py-12">
-      <PageHeader title="Students & talent" subtitle="Discover students across Pakistan by university, skills and real project experience." />
+      <PageHeader title="Students & talent" subtitle="Discover students across Pakistan by university, skills and real project experience." action={<PeopleTabs current="students" />} />
       <div className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_auto]">
         <input className="input" placeholder="Search by name, skill (e.g. Flutter) or interest…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="select md:w-60" value={uni} onChange={(e) => setUni(e.target.value)} aria-label="University">

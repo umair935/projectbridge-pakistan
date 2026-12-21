@@ -18,6 +18,7 @@ export default function Footer() {
           <Link href="/challenges" className="hover:text-ink">Challenges</Link>
           <Link href="/ideas" className="hover:text-ink">Ideas</Link>
           <Link href="/marketplace" className="hover:text-ink">Marketplace</Link>
+          <Link href="/insights" className="hover:text-ink">Insights</Link>
           <Link href="/supervisors" className="hover:text-ink">Supervisors</Link>
           <button
             onClick={() => {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import PeopleTabs from "@/components/PeopleTabs";
 import { Avatar, Container, EmptyState, PageHeader } from "@/components/ui";
 
 export default function SupervisorsPage() {
@@ -22,7 +23,7 @@ export default function SupervisorsPage() {
 
   return (
     <Container className="py-12">
-      <PageHeader title="Supervisors" subtitle="Find faculty whose research matches your project. Team leads can request supervision from a profile or team page." />
+      <PageHeader title="Supervisors" subtitle="Find faculty whose research matches your project. Team leads can request supervision from a profile or team page." action={<PeopleTabs current="supervisors" />} />
       <div className="card p-4 mb-6 flex flex-col md:flex-row gap-3 md:items-center">
         <input className="input" placeholder="Search by name, university or research area…" value={q} onChange={(e) => setQ(e.target.value)} />
         <label className="flex items-center gap-2 text-sm whitespace-nowrap">

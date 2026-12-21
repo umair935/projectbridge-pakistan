@@ -5,14 +5,15 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { Avatar } from "./ui";
+import { openSearch } from "./CommandPalette";
 
 const LINKS = [
   { href: "/challenges", label: "Challenges" },
   { href: "/ideas", label: "Ideas" },
   { href: "/teams", label: "Teams" },
   { href: "/marketplace", label: "Marketplace" },
-  { href: "/students", label: "Students" },
-  { href: "/supervisors", label: "Supervisors" },
+  { href: "/students", label: "People" },
+  { href: "/insights", label: "Insights" },
 ];
 
 export function Logo() {
@@ -32,7 +33,7 @@ export function Logo() {
 }
 
 export default function Navbar() {
-  const { user, ready, db, logout } = useStore();
+  const { user, ready, db, logout, unreadConversations } = useStore();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -53,14 +54,15 @@ export default function Navbar() {
   }, []);
 
   const unread = user ? db.notifications.filter((n) => n.userId === user.id && !n.read).length : 0;
-  const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const active = (href: string) =>
+    pathname === href || pathname.startsWith(href + "/") || (href === "/students" && pathname.startsWith("/supervisors"));
 
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-[#e6e2d6]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-6">
         <Logo />
         <nav className="hidden lg:flex items-center gap-0.5 text-sm">
-          {LINKS.map((l) => (
+          {[...(ready && user ? [{ href: "/dashboard", label: "Dashboard" }] : []), ...LINKS].map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -71,10 +73,36 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openSearch}
+            className="hidden xl:inline-flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-[10px] border border-[#e0dbcc] bg-white text-sm text-[#7a857e] hover:border-[#cfc9b6] transition-colors"
+            aria-label="Search (Ctrl K)"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+            </svg>
+            <span className="pr-6">Search…</span>
+            <span className="kbd">Ctrl K</span>
+          </button>
+          <button type="button" onClick={openSearch} className="xl:hidden btn btn-ghost btn-sm !px-2" aria-label="Search">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+            </svg>
+          </button>
           {ready && user ? (
             <>
-              <Link href="/dashboard" className="hidden sm:inline-flex btn btn-ghost btn-sm">
-                Dashboard
+              <Link href="/messages" className="relative btn btn-ghost btn-sm !px-2" aria-label={`Messages (${unreadConversations} unread)`}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  <path d="M4 5h16v11H8l-4 4V5Z" strokeLinejoin="round" />
+                </svg>
+                {unreadConversations > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">
+                    {unreadConversations}
+                  </span>
+                )}
               </Link>
               <Link href="/notifications" className="relative btn btn-ghost btn-sm !px-2" aria-label={`Notifications (${unread} unread)`}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -97,6 +125,8 @@ export default function Navbar() {
                       <p className="text-xs text-[#7a857e] truncate">{user.email}</p>
                     </div>
                     <Link href="/dashboard" className="block px-4 py-2 hover:bg-[#f3f1ea]">Dashboard</Link>
+                    <Link href="/messages" className="block px-4 py-2 hover:bg-[#f3f1ea]">Messages</Link>
+                    <Link href="/saved" className="block px-4 py-2 hover:bg-[#f3f1ea]">Saved</Link>
                     {user.role === "admin" && <Link href="/admin" className="block px-4 py-2 hover:bg-[#f3f1ea]">Admin console</Link>}
                     <Link href={`/u/${user.id}`} className="block px-4 py-2 hover:bg-[#f3f1ea]">View public profile</Link>
                     <Link href="/profile" className="block px-4 py-2 hover:bg-[#f3f1ea]">Edit profile</Link>
@@ -128,7 +158,7 @@ export default function Navbar() {
       </div>
       {mobileOpen && (
         <nav className="lg:hidden border-t border-[#e6e2d6] px-4 py-3 flex flex-col gap-1 bg-paper">
-          {[...(user ? [{ href: "/dashboard", label: "Dashboard" }] : []), ...LINKS].map((l) => (
+          {[...(user ? [{ href: "/dashboard", label: "Dashboard" }, { href: "/messages", label: "Messages" }, { href: "/saved", label: "Saved" }] : []), ...LINKS].map((l) => (
             <Link key={l.href} href={l.href} className={`px-3 py-2 rounded-lg font-medium ${active(l.href) ? "bg-brand-50 text-brand-700" : ""}`}>
               {l.label}
             </Link>

@@ -328,3 +328,82 @@ export function Stars({ value }: { value: number }) {
     </span>
   );
 }
+
+/* ---------------- Toasts ---------------- */
+type ToastItem = { id: number; text: string };
+
+/** Show a short confirmation message at the bottom of the screen. */
+export function toast(text: string) {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("pb-toast", { detail: text }));
+}
+
+export function Toaster() {
+  const [items, setItems] = useState<ToastItem[]>([]);
+  useEffect(() => {
+    const onToast = (e: Event) => {
+      const id = Date.now() + Math.random();
+      setItems((prev) => [...prev.slice(-2), { id, text: String((e as CustomEvent).detail) }]);
+      setTimeout(() => setItems((prev) => prev.filter((t) => t.id !== id)), 2600);
+    };
+    window.addEventListener("pb-toast", onToast);
+    return () => window.removeEventListener("pb-toast", onToast);
+  }, []);
+  return (
+    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none" role="status" aria-live="polite">
+      {items.map((t) => (
+        <div key={t.id} className="toast pointer-events-auto rounded-full bg-ink text-white text-sm font-medium px-4 py-2.5 shadow-lg">
+          {t.text}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------------- Save (bookmark) button ---------------- */
+export function SaveButton({ kind, targetId, compact = false }: { kind: "challenge" | "idea" | "project"; targetId: string; compact?: boolean }) {
+  const { user, isBookmarked, toggleBookmark } = useStore();
+  if (!user) return null;
+  const saved = isBookmarked(kind, targetId);
+  return (
+    <button
+      type="button"
+      aria-pressed={saved}
+      aria-label={saved ? "Remove from saved" : "Save for later"}
+      title={saved ? "Saved" : "Save for later"}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleBookmark(kind, targetId);
+        toast(saved ? "Removed from saved" : "Saved — find it under Saved in your menu");
+      }}
+      className={compact ? `save-icon ${saved ? "is-saved" : ""}` : `btn btn-secondary btn-sm ${saved ? "!border-brand-500 !text-brand-700" : ""}`}
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" aria-hidden>
+        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z" strokeLinejoin="round" />
+      </svg>
+      {!compact && (saved ? "Saved" : "Save")}
+    </button>
+  );
+}
+
+/* ---------------- Tiny bar chart ---------------- */
+export function BarList({ items, max, suffix = "" }: { items: { label: string; value: number; href?: string }[]; max?: number; suffix?: string }) {
+  const top = max ?? Math.max(1, ...items.map((i) => i.value));
+  return (
+    <ul className="space-y-2.5">
+      {items.map((i) => (
+        <li key={i.label} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm">
+          {i.href ? (
+            <Link href={i.href} className="truncate hover:text-brand-700">{i.label}</Link>
+          ) : (
+            <span className="truncate text-[#36443c]">{i.label}</span>
+          )}
+          <span className="h-2.5 rounded-full bg-[#ece8dc] overflow-hidden">
+            <span className="block h-full rounded-full bg-brand-500 bar-grow" style={{ width: `${(i.value / top) * 100}%` }} />
+          </span>
+          <span className="font-semibold tabular-nums text-ink">{i.value}{suffix}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

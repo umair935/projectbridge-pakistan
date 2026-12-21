@@ -6,7 +6,7 @@ import { useState } from "react";
 import { INQUIRY_LABELS, useStore, type Inquiry } from "@/lib/store";
 import type { InquiryKind } from "@/lib/types";
 import { AGREEMENT_TEMPLATES, formatDate, formatPKR, timeAgo } from "@/lib/constants";
-import { Alert, Avatar, Container, EmptyState, Field, Modal, ReportButton, Spinner, Stars, StatusChip } from "@/components/ui";
+import { Alert, Avatar, Container, EmptyState, Field, Modal, ReportButton, SaveButton, Spinner, Stars, StatusChip } from "@/components/ui";
 
 function AgreementPanel({ q }: { q: Inquiry }) {
   const store = useStore();
@@ -258,7 +258,18 @@ export default function ListingDetail() {
             </div>
             <p className="mt-4 text-xs text-[#7a857e]">Ownership, licensing and revenue-sharing terms are agreed in writing on the platform before any commercial work begins.</p>
           </div>
-          <div className="text-right"><ReportButton targetType="project" targetId={p.id} /></div>
+          <div className="card p-5">
+            <h3 className="font-semibold">Completion certificates</h3>
+            <p className="text-xs text-[#7a857e] mt-1">Public, verifiable certificates for each team member.</p>
+            <ul className="mt-3 space-y-1.5 text-sm">
+              {team.members.map((m) => (
+                <li key={m.userId}>
+                  <Link href={`/certificate/${p.id}?u=${m.userId}`} className="hover:text-brand-700">{getUser(m.userId)?.name} →</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex items-center justify-between"><SaveButton kind="project" targetId={p.id} /><ReportButton targetType="project" targetId={p.id} /></div>
         </aside>
       </div>
 

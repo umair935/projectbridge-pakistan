@@ -457,6 +457,79 @@ function AdminDashboard() {
   );
 }
 
+type UpcomingItem = { id: string; date: string; title: string; sub: string; href: string; kind: "Milestone" | "Meeting" | "Deadline" };
+
+function relDay(iso: string) {
+  const day = 24 * 60 * 60 * 1000;
+  const start = new Date(new Date().toDateString()).getTime();
+  const d = Math.round((new Date(new Date(iso).toDateString()).getTime() - start) / day);
+  if (d < 0) return { text: `${-d}d overdue`, tone: "text-[#b42318]" };
+  if (d === 0) return { text: "Today", tone: "text-saffron-700" };
+  if (d === 1) return { text: "Tomorrow", tone: "text-saffron-700" };
+  if (d < 7) return { text: `In ${d} days`, tone: "text-brand-700" };
+  return { text: new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }), tone: "text-[#5d6a62]" };
+}
+
+function Upcoming({ u }: { u: User }) {
+  const store = useStore();
+  const { db } = store;
+  const items: UpcomingItem[] = [];
+  const nowIso = new Date().toISOString();
+  db.projects
+    .filter((p) => p.status === "active" && store.projectAccess(p) && store.projectAccess(p) !== "admin" && store.projectAccess(p) !== "university")
+    .forEach((p) => {
+      p.milestones
+        .filter((m) => m.status !== "approved")
+        .forEach((m) =>
+          items.push({
+            id: `${p.id}-${m.id}`,
+            date: m.due,
+            title: m.title,
+            sub: `${p.title}${m.status === "submitted" ? " · awaiting review" : m.status === "changes" ? " · changes requested" : ""}`,
+            href: `/workspace/${p.id}?tab=milestones`,
+            kind: "Milestone",
+          }),
+        );
+      p.meetings
+        .filter((m) => m.at >= nowIso)
+        .forEach((m) => items.push({ id: `${p.id}-${m.id}`, date: m.at, title: m.title, sub: `${p.title} · ${new Date(m.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`, href: `/workspace/${p.id}?tab=meetings`, kind: "Meeting" }));
+    });
+  const savedIds = new Set(db.bookmarks.filter((b) => b.userId === u.id && b.kind === "challenge").map((b) => b.targetId));
+  db.challenges
+    .filter((c) => c.status === "open" && !c.hidden && (c.companyId === u.id || savedIds.has(c.id)) && c.deadline >= nowIso.slice(0, 10))
+    .forEach((c) => items.push({ id: c.id, date: c.deadline, title: c.companyId === u.id ? "Applications close" : "Apply by", sub: c.title, href: `/challenges/${c.id}`, kind: "Deadline" }));
+
+  const next = items.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
+  if (!next.length) return null;
+  const kindCls = { Milestone: "chip-brand", Meeting: "chip-blue", Deadline: "chip-saffron" } as const;
+  return (
+    <section className="card p-5 sm:p-6 mb-8">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <h2 className="text-lg font-bold">Coming up</h2>
+        <span className="text-xs text-[#8a948d]">Milestones, meetings and deadlines</span>
+      </div>
+      <ul className="divide-y divide-[#f1eee5]">
+        {next.map((i) => {
+          const r = relDay(i.date);
+          return (
+            <li key={i.id}>
+              <Link href={i.href} className="flex items-center gap-3 py-2.5 group">
+                <span className={`w-24 shrink-0 text-xs font-semibold ${r.tone}`}>{r.text}</span>
+                <span className={`chip ${kindCls[i.kind]} shrink-0 hidden sm:inline-flex`}>{i.kind}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium truncate group-hover:text-brand-700">{i.title}</span>
+                  <span className="block text-xs text-[#7a857e] truncate">{i.sub}</span>
+                </span>
+                <span className="text-[#9aa39d] group-hover:text-brand-700" aria-hidden>→</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function Dashboard() {
   const { user } = useStore();
   if (!user) return null;
@@ -491,6 +564,7 @@ function Dashboard() {
           </Link>
         )}
       </div>
+      {(user.role === "student" || user.role === "faculty" || user.role === "company") && <Upcoming u={user} />}
       {user.role === "student" && <StudentDashboard u={user} />}
       {user.role === "faculty" && <FacultyDashboard u={user} />}
       {user.role === "company" && <CompanyDashboard u={user} />}
