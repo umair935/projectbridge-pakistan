@@ -51,6 +51,13 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
+-- ---------- API access ----------
+-- Newer Supabase projects can skip automatic API grants for new tables, so grant them here.
+-- Row-level security below still decides which rows each person can see and change.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.docs to anon, authenticated;
+grant execute on function public.my_id(), public.is_admin(), public.can_verify(text) to anon, authenticated;
+
 -- ---------- row-level security ----------
 alter table public.docs enable row level security;
 
