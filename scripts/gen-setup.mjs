@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pb-seed-"));
-for (const f of ["seed.ts", "seed-extra.ts", "constants.ts", "acl.ts", "types.ts"]) {
+for (const f of ["seed.ts", "seed-extra.ts", "constants.ts", "acl.ts", "types.ts", "universities.ts"]) {
   const src = fs.readFileSync(path.join(root, "lib", f), "utf8").replace(/from "\.\/([\w-]+)"/g, 'from "./$1.ts"');
   fs.writeFileSync(path.join(tmp, f), src);
 }

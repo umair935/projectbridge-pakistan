@@ -1,21 +1,6 @@
 import type { IpTerms } from "./types";
 
-export const UNIVERSITIES = [
-  "NUST Islamabad",
-  "FAST-NUCES Lahore",
-  "FAST-NUCES Karachi",
-  "LUMS",
-  "COMSATS Islamabad",
-  "UET Lahore",
-  "University of the Punjab",
-  "GIKI",
-  "IBA Karachi",
-  "NED University",
-  "Air University",
-  "Bahria University",
-  "UMT Lahore",
-  "University of Peshawar",
-];
+export { UNIVERSITIES, UNIVERSITY_GROUPS } from "./universities";
 
 export const CATEGORIES = [
   "AI/ML",

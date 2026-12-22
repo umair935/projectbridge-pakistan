@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
 import PeopleTabs from "@/components/PeopleTabs";
-import { UNIVERSITIES } from "@/lib/constants";
 import { Avatar, Container, EmptyState, PageHeader, VerifiedBadge } from "@/components/ui";
 
 export default function StudentsPage() {
@@ -40,7 +39,7 @@ export default function StudentsPage() {
         <input className="input" placeholder="Search by name, skill (e.g. Flutter) or interest…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="select md:w-60" value={uni} onChange={(e) => setUni(e.target.value)} aria-label="University">
           <option value="">All universities</option>
-          {UNIVERSITIES.map((u) => <option key={u}>{u}</option>)}
+          {Array.from(new Set(db.users.filter((u) => u.role === "student" && u.university).map((u) => u.university as string))).sort().map((u) => <option key={u}>{u}</option>)}
         </select>
         <div className="md:col-span-2 flex flex-wrap gap-5 text-sm">
           <label className="flex items-center gap-2"><input type="checkbox" className="h-4 w-4 accent-[#157049]" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} /> Open to work</label>

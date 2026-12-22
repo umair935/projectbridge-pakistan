@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import type { User } from "@/lib/types";
-import { CATEGORIES, UNIVERSITIES } from "@/lib/constants";
-import { Alert, Container, Field, PageHeader, RequireAuth, TagInput, VerifiedBadge } from "@/components/ui";
+import { CATEGORIES } from "@/lib/constants";
+import { Alert, Container, Field, PageHeader, RequireAuth, TagInput, UniversitySelect, VerifiedBadge } from "@/components/ui";
 
 const SKILL_SUGGESTIONS = ["Python", "React", "Flutter", "Node.js", "TensorFlow", "PyTorch", "OpenCV", "SQL", "Figma", "Docker", "ESP32", "AWS"];
 
@@ -69,12 +69,7 @@ function ProfileForm() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="University">
-                <select className="select" {...text("university")}>
-                  <option value="">Select…</option>
-                  {UNIVERSITIES.map((u) => (
-                    <option key={u}>{u}</option>
-                  ))}
-                </select>
+                <UniversitySelect value={(form.university as string | undefined) ?? ""} onChange={(v) => set("university", v as never)} />
               </Field>
               <Field label="Department">
                 <input className="input" {...text("department")} />
@@ -130,12 +125,7 @@ function ProfileForm() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="University">
-                <select className="select" {...text("university")}>
-                  <option value="">Select…</option>
-                  {UNIVERSITIES.map((u) => (
-                    <option key={u}>{u}</option>
-                  ))}
-                </select>
+                <UniversitySelect value={(form.university as string | undefined) ?? ""} onChange={(v) => set("university", v as never)} />
               </Field>
               <Field label="Department">
                 <input className="input" {...text("department")} />

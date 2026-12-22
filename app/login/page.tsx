@@ -6,7 +6,7 @@ import { Suspense, useState } from "react";
 import { useStore } from "@/lib/store";
 import { DEMO_ACCOUNTS } from "@/lib/seed";
 import { DEMO_PASSWORD } from "@/lib/constants";
-import { Alert, Avatar, Field } from "@/components/ui";
+import { Alert, Avatar, Field, PasswordInput } from "@/components/ui";
 
 export default function LoginPage() {
   return (
@@ -50,7 +50,7 @@ function LoginForm() {
           <input className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </Field>
         <Field label="Password">
-          <input className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} required />
         </Field>
         <button className="btn btn-primary w-full !py-3" disabled={busy}>
           {busy ? "Logging in…" : "Log in"}

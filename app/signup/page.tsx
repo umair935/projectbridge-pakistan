@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import type { Role } from "@/lib/types";
-import { UNIVERSITIES, isAcademicEmail } from "@/lib/constants";
-import { Alert, Field } from "@/components/ui";
+import { isAcademicEmail } from "@/lib/constants";
+import { Alert, Field, PasswordInput, UniversitySelect } from "@/components/ui";
 
 const ROLE_OPTIONS: { role: Role; title: string; text: string }[] = [
   { role: "student", title: "Student", text: "Find industry FYPs, form teams and request supervisors." },
@@ -80,17 +80,17 @@ export default function SignupPage() {
         </Field>
         <Field
           label={role === "company" ? "Work email" : role === "university" ? "Official email (e.g. ORIC office)" : "University email"}
-          hint={role === "company" || role === "university" ? "Organisation accounts are verified by the ProjectBridge team." : "Use your .edu.pk email to get a verified badge."}
+          hint={role === "company" || role === "university" ? "Organisation accounts are verified by the ProjectBridge team." : "Any email works. A university address ending in .edu.pk (like ali@nust.edu.pk) gets the verified badge automatically."}
         >
           <input className="input" type="email" value={form.email} onChange={set("email")} required />
           {(role === "student" || role === "faculty") && form.email.includes("@") && (
             <p className={`mt-1 text-xs font-semibold ${academic ? "text-brand-700" : "text-saffron-700"}`}>
-              {academic ? "✓ Academic email — you'll be verified automatically" : "Not a .edu.pk address — your account will be unverified"}
+              {academic ? "✓ University email — you'll be verified automatically" : "This works too. You'll start without the verified badge; your university can verify you later."}
             </p>
           )}
         </Field>
         <Field label="Password" hint="At least 6 characters.">
-          <input className="input" type="password" value={form.password} onChange={set("password")} required minLength={6} />
+          <PasswordInput value={form.password} onChange={set("password")} autoComplete="new-password" required minLength={6} />
         </Field>
 
         {role === "university" ? (
@@ -100,12 +100,7 @@ export default function SignupPage() {
         ) : role !== "company" ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="University">
-              <select className="select" value={form.university} onChange={set("university")} required>
-                <option value="">Select…</option>
-                {UNIVERSITIES.map((u) => (
-                  <option key={u}>{u}</option>
-                ))}
-              </select>
+              <UniversitySelect value={form.university} onChange={(v) => setForm({ ...form, university: v })} required />
             </Field>
             <Field label="Department">
               <input className="input" value={form.department} onChange={set("department")} placeholder="e.g. Computer Science" />

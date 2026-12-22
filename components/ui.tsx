@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Children, cloneElement, isValidElement, useEffect, useId, useState, type ReactElement } from "react";
 import type { Role, User } from "@/lib/types";
 import { useStore } from "@/lib/store";
+import { UNIVERSITIES, UNIVERSITY_GROUPS } from "@/lib/universities";
 
 const AVATAR_COLORS = ["#157049", "#a8661a", "#1a4fb4", "#7a3e9d", "#b42318", "#0f6e7a", "#5b6b12"];
 
@@ -128,7 +129,9 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
   const autoId = useId();
   // Link the label to the first native form control among the children, for screen readers (and tests).
   const isControl = (c: React.ReactNode): c is ReactElement<{ id?: string }> =>
-    isValidElement(c) && typeof c.type === "string" && ["input", "select", "textarea"].includes(c.type);
+    isValidElement(c) &&
+    ((typeof c.type === "string" && ["input", "select", "textarea"].includes(c.type)) ||
+      (typeof c.type === "function" && (c.type as { formControl?: boolean }).formControl === true));
   const first = Children.toArray(children).find(isControl);
   const id = first ? first.props.id ?? autoId : undefined;
   let linked = false;
@@ -407,3 +410,95 @@ export function BarList({ items, max, suffix = "" }: { items: { label: string; v
     </ul>
   );
 }
+
+
+/** Password box with a show/hide button. */
+export function PasswordInput({ id, value, onChange, autoComplete = "current-password", minLength, required }: {
+  id?: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  autoComplete?: string;
+  minLength?: number;
+  required?: boolean;
+}) {
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="relative">
+      <input
+        id={id}
+        className="input !pr-11"
+        type={shown ? "text" : "password"}
+        autoComplete={autoComplete}
+        value={value}
+        onChange={onChange}
+        minLength={minLength}
+        required={required}
+      />
+      <button
+        type="button"
+        onClick={() => setShown((v) => !v)}
+        className="absolute inset-y-0 right-0 w-11 grid place-items-center text-[#5f6a63] hover:text-ink"
+        aria-label={shown ? "Hide characters" : "Show characters"}
+        aria-pressed={shown}
+        title={shown ? "Hide" : "Show"}
+      >
+        {shown ? (
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          </svg>
+        ) : (
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
+}
+PasswordInput.formControl = true;
+
+const OTHER = "__other__";
+
+/** University picker: every HEC-recognised university by region, plus "Other" with a text box. */
+export function UniversitySelect({ id, value, onChange, required }: { id?: string; value: string; onChange: (v: string) => void; required?: boolean }) {
+  const listed = value === "" || UNIVERSITIES.includes(value);
+  const [other, setOther] = useState(!listed);
+  return (
+    <div>
+      <select id={id} className="select" value={other ? OTHER : value} required={required} onChange={(e) => {
+        if (e.target.value === OTHER) {
+          setOther(true);
+          onChange("");
+        } else {
+          setOther(false);
+          onChange(e.target.value);
+        }
+      }}>
+        <option value="">Select…</option>
+        {UNIVERSITY_GROUPS.map((g) => (
+          <optgroup key={g.region} label={g.region}>
+            {g.names.map((n) => (
+              <option key={n} value={n}>{n}</option>
+            ))}
+          </optgroup>
+        ))}
+        <option value={OTHER}>Other (not in the list)</option>
+      </select>
+      {other && (
+        <input
+          className="input mt-2"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="Type your university's full name"
+          aria-label="Other university name"
+          required={required}
+        />
+      )}
+    </div>
+  );
+}
+UniversitySelect.formControl = true;

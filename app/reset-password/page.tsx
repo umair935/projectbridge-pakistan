@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
-import { Alert, Field } from "@/components/ui";
+import { Alert, Field, PasswordInput } from "@/components/ui";
 
 export default function ResetPasswordPage() {
   const { updatePassword, logout } = useStore();
@@ -33,10 +33,10 @@ export default function ResetPasswordPage() {
       >
         {error && <Alert>{error}</Alert>}
         <Field label="New password" hint="At least 6 characters.">
-          <input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+          <PasswordInput autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
         </Field>
         <Field label="Confirm new password">
-          <input className="input" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={6} />
+          <PasswordInput autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={6} />
         </Field>
         <button className="btn btn-primary w-full !py-3" disabled={busy}>
           {busy ? "Saving…" : "Save new password"}
