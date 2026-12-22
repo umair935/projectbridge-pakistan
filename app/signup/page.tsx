@@ -126,7 +126,7 @@ export default function SignupPage() {
           {busy ? "Creating account…" : "Create account"}
         </button>
         <p className="text-xs text-center text-[#5f6a63]">
-          {mode === "local" ? "Demo mode: your account is saved only in this browser." : "We'll email you a link to confirm your address."}
+          {mode === "local" ? "Demo mode: your account is saved only in this browser." : "Your account is saved securely and works on any device."}
         </p>
         <p className="text-sm text-center text-[#5d6a62]">
           Already have an account?{" "}
