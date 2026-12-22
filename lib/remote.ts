@@ -76,19 +76,28 @@ export function diff(db: DB, synced: Synced, ctx: PushContext) {
   return { upserts, deletes };
 }
 
-export async function push(upserts: DocRow[], deletes: { collection: string; id: string }[], me?: string) {
-  // A notification for someone else is a new row this user can't read back, and an upsert needs
-  // read access to the row it writes, so those go in as plain inserts.
-  const canRead = (r: DocRow) => r.is_public || (!!me && (r.readers.includes(me) || r.writers.includes(me)));
-  const readable = upserts.filter(canRead);
-  const blind = upserts.filter((r) => !canRead(r));
-  if (readable.length) {
-    const { error } = await sb().from("docs").upsert(readable, { onConflict: "collection,id" });
+export async function push(upserts: DocRow[], deletes: { collection: string; id: string }[], me: string, existing: (r: DocRow) => boolean) {
+  // An upsert must pass both the insert and the read rules, so it only suits rows this user owns.
+  // Changes to other people's rows (an upvote, a university verifying a student) are plain updates,
+  // and new rows for someone else (a notification) are plain inserts.
+  const own = upserts.filter((r) => r.writers.includes(me) && (r.is_public || r.readers.includes(me) || r.writers.includes(me)));
+  const others = upserts.filter((r) => !own.includes(r));
+  if (own.length) {
+    const { error } = await sb().from("docs").upsert(own, { onConflict: "collection,id" });
     if (error) throw error;
   }
-  for (const r of blind) {
-    const { error } = await sb().from("docs").insert(r);
-    if (error && error.code !== "23505") throw error;
+  for (const r of others) {
+    if (r.collection === "ideas" && existing(r)) {
+      const upvotes = (r.data as { upvotes?: unknown }).upvotes;
+      const { error } = await sb().rpc("set_upvote", { idea_id: r.id, voted: Array.isArray(upvotes) && upvotes.includes(me) });
+      if (error) throw error;
+    } else if (existing(r)) {
+      const { error } = await sb().from("docs").update({ data: r.data }).eq("collection", r.collection).eq("id", r.id);
+      if (error) throw error;
+    } else {
+      const { error } = await sb().from("docs").insert(r);
+      if (error && error.code !== "23505") throw error;
+    }
   }
   for (const d of deletes) {
     const { error } = await sb().from("docs").delete().eq("collection", d.collection).eq("id", d.id);

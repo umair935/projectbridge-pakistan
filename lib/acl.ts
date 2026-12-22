@@ -159,6 +159,42 @@ export function stable(v: unknown): string {
 export const rowKey = (r: { collection: string; id: string }) => `${r.collection}/${r.id}`;
 export const rowSig = (r: DocRow) => stable({ d: r.data, r: [...r.readers].sort(), w: [...r.writers].sort(), p: r.is_public });
 
+// Shared rows come from other people's browsers, so every record is checked for the fields the
+// pages rely on. A malformed record gets safe defaults instead of breaking the page for everyone.
+const SHAPES: Record<string, { s?: string[]; a?: string[]; n?: string[]; d?: Record<string, unknown> }> = {
+  users: { s: ["id", "name", "email", "createdAt"], a: ["skills", "interests"], d: { role: "student" } },
+  challenges: {
+    s: ["id", "companyId", "title", "category", "description", "businessRequirements", "deliverables", "preferredDisciplines", "ipNotes", "deadline", "createdAt"],
+    a: ["technologies"],
+    n: ["durationMonths", "budget", "studentsRequired"],
+    d: { ipTerms: "company", status: "open" },
+  },
+  proposals: { s: ["id", "challengeId", "teamId", "submittedBy", "summary", "approach", "timeline", "createdAt"], d: { status: "submitted" } },
+  teams: { s: ["id", "name", "leaderId", "projectTitle", "description", "category", "createdAt"], a: ["members", "openRoles"], n: ["maxSize"] },
+  joinRequests: { s: ["id", "teamId", "userId", "role", "message", "createdAt"], d: { status: "pending" } },
+  supervisionRequests: { s: ["id", "teamId", "facultyId", "message", "createdAt"], d: { status: "pending" } },
+  notifications: { s: ["id", "userId", "text", "href", "createdAt"] },
+  projects: { s: ["id", "teamId", "title", "summary", "createdAt"], a: ["milestones", "tasks", "files", "messages", "meetings", "feedback"] },
+  ideas: { s: ["id", "authorId", "title", "description", "category", "createdAt"], a: ["skills", "stack", "upvotes"], n: ["timelineMonths", "teamSize"], d: { complexity: "Intermediate" } },
+  comments: { s: ["id", "ideaId", "authorId", "text", "createdAt"] },
+  inquiries: { s: ["id", "projectId", "companyId", "message", "createdAt"], d: { kind: "question", status: "pending" } },
+  reports: { s: ["id", "reporterId", "targetId", "reason", "createdAt"], d: { status: "open" } },
+  conversations: { s: ["id", "updatedAt"], a: ["messages", "participantIds"] },
+  bookmarks: { s: ["userId", "targetId", "createdAt"] },
+};
+
+export function normalize(collection: string, data: unknown): Record<string, unknown> | null {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const shape = SHAPES[collection === "showcase" ? "projects" : collection];
+  if (!shape) return null;
+  const out: Record<string, unknown> = { ...(shape.d ?? {}), ...(data as Record<string, unknown>) };
+  for (const k of shape.s ?? []) if (typeof out[k] !== "string") out[k] = out[k] == null ? "" : String(out[k]);
+  for (const k of shape.a ?? []) if (!Array.isArray(out[k])) out[k] = [];
+  for (const k of shape.n ?? []) if (typeof out[k] !== "number" || !Number.isFinite(out[k])) out[k] = Number(out[k]) || 0;
+  for (const [k, v] of Object.entries(shape.d ?? {})) if (typeof out[k] !== typeof v) out[k] = v;
+  return out;
+}
+
 /** Build the local database from rows the current user is allowed to read. */
 export function dbFromRows(rows: DocRow[], version: number): DB {
   const db = {
@@ -180,8 +216,10 @@ export function dbFromRows(rows: DocRow[], version: number): DB {
   } as unknown as DB;
   const showcases: Project[] = [];
   for (const r of rows) {
-    if (r.collection === "showcase") showcases.push(r.data as Project);
-    else if ((COLLECTIONS as readonly string[]).includes(r.collection)) (db[r.collection as keyof DB] as unknown as unknown[]).push(r.data);
+    const data = normalize(r.collection, r.data);
+    if (!data) continue;
+    if (r.collection === "showcase") showcases.push(data as unknown as Project);
+    else if ((COLLECTIONS as readonly string[]).includes(r.collection)) (db[r.collection as keyof DB] as unknown as unknown[]).push(data);
   }
   for (const s of showcases) if (!db.projects.some((p) => p.id === s.id)) db.projects.push(s);
   const byDate = (a: { createdAt?: string }, b: { createdAt?: string }) => (b.createdAt ?? "").localeCompare(a.createdAt ?? "");

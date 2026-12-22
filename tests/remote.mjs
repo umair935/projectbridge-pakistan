@@ -174,9 +174,11 @@ const shared = (ideaRows ?? []).find((r) => r.data.title === title);
 record(!!shared && shared.data.upvotes.length === 1, "an upvote is saved for everyone", JSON.stringify(shared?.data?.upvotes));
 
 // data survives a reload and a fresh login
+await s.page.goto(BASE + "/profile");
+await settle(s.page);
 await s.page.reload();
 await settle(s.page);
-record((await body(s.page)).includes("Sara Realtime"), "session survives a reload");
+record(await waitText(s.page, sEmail), "session survives a reload");
 await s.page.goto(BASE + "/");
 await settle(s.page);
 await s.ctx.clearCookies();

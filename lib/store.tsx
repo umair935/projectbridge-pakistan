@@ -26,7 +26,7 @@ import type {
 } from "./types";
 import { seedDB } from "./seed";
 import { isAcademicEmail } from "./constants";
-import { COLLECTIONS, type DocRow, dbFromRows, docId, rowKey } from "./acl";
+import { COLLECTIONS, type DocRow, dbFromRows, docId, normalize, rowKey } from "./acl";
 import { REMOTE_ENABLED, diff, fetchAll, push, remember, sb, subscribe, type Synced } from "./remote";
 
 const DB_KEY = "projectbridge:db";
@@ -212,10 +212,11 @@ function applyRow(prev: DB, row: DocRow | null, key: { collection: string; id: s
   const list = prev[coll as keyof DB] as unknown as Record<string, unknown>[];
   const idOf = (x: Record<string, unknown>) => docId(coll, x);
   let next: Record<string, unknown>[];
-  if (row === null) next = list.filter((x) => idOf(x) !== key.id);
+  const data = row && normalize(key.collection, row.data);
+  if (row === null || !data) next = list.filter((x) => idOf(x) !== key.id);
   else {
     const i = list.findIndex((x) => idOf(x) === key.id);
-    next = i >= 0 ? list.map((x, j) => (j === i ? (row.data as Record<string, unknown>) : x)) : [row.data as Record<string, unknown>, ...list];
+    next = i >= 0 ? list.map((x, j) => (j === i ? data : x)) : [data, ...list];
   }
   return { ...prev, [coll]: next };
 }
@@ -378,10 +379,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     };
     const { upserts, deletes } = diff(db, synced.current, ctx);
     if (!upserts.length && !deletes.length) return;
+    const existed = new Set(upserts.filter((r) => synced.current.has(rowKey(r))).map(rowKey));
     upserts.forEach((r) => remember(synced.current, r));
     deletes.forEach((d) => synced.current.delete(rowKey(d)));
     pushing.current = pushing.current
-      .then(() => push(upserts, deletes, sessionId))
+      .then(() => push(upserts, deletes, sessionId, (r) => existed.has(rowKey(r))))
       .catch((err: { message?: string }) => {
         console.error("Save failed", err);
         if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("pb-toast", { detail: `Couldn't save: ${err?.message ?? "network error"}` }));

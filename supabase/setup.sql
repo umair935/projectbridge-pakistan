@@ -166,6 +166,23 @@ drop trigger if exists guard_docs on public.docs;
 create trigger guard_docs before insert or update on public.docs
   for each row execute function public.guard_docs();
 
+-- ---------- upvotes ----------
+-- Adds or removes the caller's own upvote on an idea without touching anything else in it.
+create or replace function public.set_upvote(idea_id text, voted boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare me text := auth.uid()::text;
+begin
+  if me is null then raise exception 'Sign in to upvote'; end if;
+  update public.docs
+     set data = jsonb_set(data, '{upvotes}',
+           coalesce((select jsonb_agg(v) from jsonb_array_elements_text(coalesce(data->'upvotes', '[]')) v where v <> me), '[]'::jsonb)
+           || case when voted then jsonb_build_array(me) else '[]'::jsonb end),
+         updated_at = now(), updated_by = auth.uid()
+   where collection = 'ideas' and id = idea_id;
+end;
+$$;
+grant execute on function public.set_upvote(text, boolean) to authenticated;
+
 -- ---------- live updates ----------
 do $$
 begin
