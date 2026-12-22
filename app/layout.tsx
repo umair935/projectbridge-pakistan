@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import PwaRegister from "@/components/PwaRegister";
 import CommandPalette from "@/components/CommandPalette";
 import { Toaster } from "@/components/ui";
+import SandboxBanner from "@/components/SandboxBanner";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-screen flex flex-col">
         <StoreProvider>
+          <SandboxBanner />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

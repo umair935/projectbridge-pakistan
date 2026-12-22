@@ -1,0 +1,50 @@
+name: Shared backend test
+
+on:
+  push:
+    branches: [backend]
+  workflow_dispatch:
+
+jobs:
+  remote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Check setup.sql is up to date
+        run: |
+          node scripts/gen-setup.mjs
+          git diff --exit-code supabase/setup.sql || { echo "::error::supabase/setup.sql is stale. Run npm run setup-sql."; exit 1; }
+      - name: Start local Supabase
+        run: |
+          supabase init --force > /dev/null 2>&1 || supabase init > /dev/null
+          supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta > start.log 2>&1 || { tail -40 start.log; exit 1; }
+          supabase status -o env | grep -E '^(API_URL|ANON_KEY|PUBLISHABLE_KEY)=' | sed 's/"//g' >> "$GITHUB_ENV"
+      - name: Load database (setup.sql)
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -q -f supabase/setup.sql 2>&1 | tee psql.log
+          # running it twice must also work
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -q -f supabase/setup.sql
+      - run: npm install --no-audit --no-fund
+      - name: Build with backend settings
+        run: |
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
+          export NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY"
+          npm run build > build.log 2>&1 || { tail -40 build.log | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
+      - name: Remote tests
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium > /dev/null
+          (npm start > server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:3000 > /dev/null && break; sleep 2; done
+          code=0
+          SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" node tests/remote.mjs > remote.log 2>&1 || code=$?
+          cat remote.log
+          grep -E "^FAIL" remote.log | head -30 | while IFS= read -r l; do echo "::error::$l"; done
+          echo "::notice title=Remote test log::$(sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g' remote.log | cut -c1-60000)"
+          exit $code

@@ -2,16 +2,18 @@
   "name": "projectbridge-pakistan",
   "version": "0.1.0",
   "private": true,
-  "description": "National university–industry collaboration and Final Year Project platform for Pakistan (Phase 1).",
+  "description": "National university\u2013industry collaboration and Final Year Project platform for Pakistan (Phase 1).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "setup-sql": "node scripts/gen-setup.mjs"
   },
   "dependencies": {
     "next": "^15.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@supabase/supabase-js": "^2.49.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",

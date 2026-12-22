@@ -26,15 +26,23 @@ import type {
 } from "./types";
 import { seedDB } from "./seed";
 import { isAcademicEmail } from "./constants";
+import { COLLECTIONS, type DocRow, dbFromRows, docId, rowKey } from "./acl";
+import { REMOTE_ENABLED, diff, fetchAll, push, remember, sb, subscribe, type Synced } from "./remote";
 
 const DB_KEY = "projectbridge:db";
 const SESSION_KEY = "projectbridge:session";
+const SANDBOX_KEY = "projectbridge:sandbox";
+
+/** local: no backend configured, everything in this browser.
+ *  remote: shared Supabase backend with real accounts.
+ *  sandbox: backend configured, but the visitor is trying a demo account locally. */
+export type Mode = "local" | "remote" | "sandbox";
 
 const uid = (prefix: string) => `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
 const now = () => new Date().toISOString();
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
-export type Result = { ok: true; id?: string } | { ok: false; error: string };
+export type Result = { ok: true; id?: string; pending?: boolean } | { ok: false; error: string };
 const fail = (error: string): Result => ({ ok: false, error });
 
 export interface SignupInput {
@@ -76,6 +84,9 @@ function defaultMilestones(months: number, start: Date): Milestone[] {
 
 interface Store {
   ready: boolean;
+  mode: Mode;
+  /** Email of the signed-in account (remote mode keeps emails out of public profiles). */
+  authEmail: string | null;
   db: DB;
   user: User | null;
   getUser: (id?: string) => User | undefined;
@@ -87,10 +98,12 @@ interface Store {
   teamsOf: (userId: string) => Team[];
   projectsOf: (userId: string) => Project[];
   // auth
-  login: (email: string, password: string) => Result;
+  login: (email: string, password: string) => Promise<Result>;
   loginAs: (id: string) => void;
-  logout: () => void;
-  signup: (input: SignupInput) => Result;
+  logout: () => Promise<void>;
+  signup: (input: SignupInput) => Promise<Result>;
+  requestPasswordReset: (email: string) => Promise<Result>;
+  updatePassword: (password: string) => Promise<Result>;
   updateProfile: (patch: Partial<User>) => void;
   // challenges & proposals
   createChallenge: (c: Omit<Challenge, "id" | "companyId" | "status" | "createdAt">) => Result;
@@ -151,6 +164,70 @@ interface Store {
   resetDemo: () => void;
 }
 
+function buildUser(id: string, input: Omit<SignupInput, "password"> & { password?: string }, email: string): User {
+  const academic = isAcademicEmail(email);
+  return {
+    id,
+    role: input.role,
+    name: input.name.trim(),
+    email,
+    password: input.password ?? "",
+    verified: input.role === "student" || input.role === "faculty" ? academic : false,
+    createdAt: now(),
+    skills: [],
+    interests: [],
+    researchInterests: input.role === "faculty" ? [] : undefined,
+    acceptingSupervision: input.role === "faculty" ? true : undefined,
+    maxTeams: input.role === "faculty" ? 3 : undefined,
+    university: input.role === "university" ? input.name.trim() : input.university,
+    department: input.department,
+    industry: input.industry,
+    city: input.city,
+    departments: input.role === "university" ? [] : undefined,
+  };
+}
+
+function addWelcome(d: DB, u: User) {
+  d.notifications.unshift({
+    id: uid("n"),
+    userId: u.id,
+    text: u.verified
+      ? "Welcome to ProjectBridge! Your academic email is verified. Complete your profile next."
+      : u.role === "company" || u.role === "university"
+        ? "Welcome! Your account is pending verification by the ProjectBridge team."
+        : "Welcome! Use your university (.edu.pk) email, or ask your university to verify you.",
+    href: "/profile",
+    read: false,
+    createdAt: now(),
+  });
+  const admin = d.users.find((x) => x.role === "admin" && x.id !== u.id);
+  if (admin && !u.verified)
+    d.notifications.unshift({ id: uid("n"), userId: admin.id, text: `New ${u.role} account awaiting verification: ${u.name}.`, href: "/admin?tab=verification", read: false, createdAt: now() });
+}
+
+function applyRow(prev: DB, row: DocRow | null, key: { collection: string; id: string }, haveFullProject: boolean): DB {
+  const coll = key.collection === "showcase" ? "projects" : key.collection;
+  if (!(COLLECTIONS as readonly string[]).includes(coll)) return prev;
+  if (key.collection === "showcase" && (haveFullProject || row === null)) return prev;
+  const list = prev[coll as keyof DB] as unknown as Record<string, unknown>[];
+  const idOf = (x: Record<string, unknown>) => docId(coll, x);
+  let next: Record<string, unknown>[];
+  if (row === null) next = list.filter((x) => idOf(x) !== key.id);
+  else {
+    const i = list.findIndex((x) => idOf(x) === key.id);
+    next = i >= 0 ? list.map((x, j) => (j === i ? (row.data as Record<string, unknown>) : x)) : [row.data as Record<string, unknown>, ...list];
+  }
+  return { ...prev, [coll]: next };
+}
+
+function authErrorText(message: string): string {
+  if (/invalid login credentials/i.test(message)) return "Email or password is incorrect.";
+  if (/email not confirmed/i.test(message)) return "Please confirm your email first. Check your inbox for the link we sent.";
+  if (/already registered|already exists/i.test(message)) return "An account with this email already exists.";
+  if (/rate limit/i.test(message)) return "Too many attempts. Please wait a minute and try again.";
+  return message;
+}
+
 const Ctx = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
@@ -158,24 +235,96 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [db, setDb] = useState<DB>(seedDB);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState<Mode>(REMOTE_ENABLED ? "remote" : "local");
+  const [authEmail, setAuthEmail] = useState<string | null>(null);
   const loaded = useRef(false);
+  const synced = useRef<Synced>(new Map());
+  const pushing = useRef<Promise<void>>(Promise.resolve());
+  const remoteActive = mode === "remote";
 
-  useEffect(() => {
+  /* ---------- local & sandbox: this browser's storage ---------- */
+  const loadLocal = useCallback(() => {
     try {
       const raw = localStorage.getItem(DB_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as DB;
-        if (parsed.version === seedDB.version) setDb(parsed);
-      }
+      const parsed = raw ? (JSON.parse(raw) as DB) : null;
+      setDb(parsed && parsed.version === seedDB.version ? parsed : seedDB);
       setSessionId(localStorage.getItem(SESSION_KEY));
     } catch {
-      /* storage unavailable: run on seed data */
+      setDb(seedDB);
     }
-    loaded.current = true;
-    setReady(true);
+  }, []);
 
-    // live sync between open tabs
+  /* ---------- remote: shared Supabase backend ---------- */
+  const loadRemote = useCallback(async () => {
+    const client = sb();
+    const { data: sess } = await client.auth.getSession();
+    const authUser = sess.session?.user ?? null;
+    let rows: DocRow[] = [];
+    try {
+      rows = await fetchAll();
+    } catch (e) {
+      console.error("Could not load data", e);
+    }
+    const map: Synced = new Map();
+    rows.forEach((r) => remember(map, r));
+    synced.current = map;
+    let next = dbFromRows(rows, seedDB.version);
+    if (authUser && !next.users.some((u) => u.id === authUser.id)) {
+      // First sign-in after confirming the email: create the profile from the signup details.
+      const meta = (authUser.user_metadata ?? {}) as Partial<SignupInput>;
+      const profile = buildUser(authUser.id, { role: (meta.role as Role) ?? "student", name: meta.name ?? authUser.email ?? "New user", university: meta.university, department: meta.department, industry: meta.industry, city: meta.city }, "");
+      profile.verified = profile.verified || ((profile.role === "student" || profile.role === "faculty") && isAcademicEmail(authUser.email ?? ""));
+      next = clone(next);
+      next.users.push(profile);
+      addWelcome(next, profile);
+    }
+    setDb(next);
+    setAuthEmail(authUser?.email ?? null);
+    setSessionId(authUser?.id ?? null);
+    client.rpc("ping").then(() => {}, () => {});
+  }, []);
+
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+
+  useEffect(() => {
+    let cleanup = () => {};
+    const sandbox = REMOTE_ENABLED && (() => { try { return localStorage.getItem(SANDBOX_KEY) === "1"; } catch { return false; } })();
+    if (!REMOTE_ENABLED || sandbox) {
+      if (sandbox) {
+        setMode("sandbox");
+        modeRef.current = "sandbox";
+      }
+      loadLocal();
+      loaded.current = true;
+      setReady(true);
+    } else {
+      loadRemote().finally(() => {
+        loaded.current = true;
+        setReady(true);
+      });
+    }
+    if (REMOTE_ENABLED) {
+      const { data: authSub } = sb().auth.onAuthStateChange((event) => {
+        // Supabase advises against awaiting its own calls inside this callback, so defer the reload.
+        if (modeRef.current !== "remote") return;
+        if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") setTimeout(() => loadRemote(), 0);
+      });
+      const channel = subscribe((row, key) => {
+        if (modeRef.current !== "remote") return;
+        setDb((prev) => applyRow(prev, row, key, synced.current.has(`projects/${key.id}`)));
+        if (row) remember(synced.current, row);
+        else synced.current.delete(rowKey(key));
+      });
+      cleanup = () => {
+        authSub.subscription.unsubscribe();
+        sb().removeChannel(channel);
+      };
+    }
+
+    // live sync between open tabs (local and sandbox modes)
     const onStorage = (e: StorageEvent) => {
+      if (REMOTE_ENABLED && localStorage.getItem(SANDBOX_KEY) !== "1") return;
       if (e.key === DB_KEY && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue) as DB;
@@ -187,22 +336,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (e.key === SESSION_KEY) setSessionId(e.newValue);
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      cleanup();
+    };
+  }, [loadLocal, loadRemote]);
 
-  // Persist only after the stored state has been loaded. Writing earlier would briefly
-  // replace saved data with the seed, and other open tabs would pick that up.
+  // Persist local and sandbox data only after the stored state has been loaded. Writing earlier
+  // would briefly replace saved data with the seed, and other open tabs would pick that up.
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || remoteActive) return;
     try {
       if (localStorage.getItem(DB_KEY) !== JSON.stringify(db)) localStorage.setItem(DB_KEY, JSON.stringify(db));
     } catch {
       /* quota exceeded or unavailable */
     }
-  }, [db, ready]);
+  }, [db, ready, remoteActive]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || remoteActive) return;
     try {
       const stored = localStorage.getItem(SESSION_KEY);
       if (sessionId && stored !== sessionId) localStorage.setItem(SESSION_KEY, sessionId);
@@ -210,9 +362,53 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch {
       /* ignore */
     }
-  }, [sessionId, ready]);
+  }, [sessionId, ready, remoteActive]);
 
-  const user = useMemo(() => db.users.find((u) => u.id === sessionId && !u.suspended) ?? null, [db.users, sessionId]);
+  // Remote: send every local change the signed-in user is allowed to make.
+  useEffect(() => {
+    if (!ready || !remoteActive || !sessionId) return;
+    const me = db.users.find((u) => u.id === sessionId);
+    const ctx = {
+      me: sessionId,
+      isAdmin: me?.role === "admin" && !me.suspended,
+      canVerify: (target: string) => {
+        const t = db.users.find((u) => u.id === target);
+        return !!me && me.role === "university" && me.verified && !!t && (t.role === "student" || t.role === "faculty") && t.university === me.university;
+      },
+    };
+    const { upserts, deletes } = diff(db, synced.current, ctx);
+    if (!upserts.length && !deletes.length) return;
+    upserts.forEach((r) => remember(synced.current, r));
+    deletes.forEach((d) => synced.current.delete(rowKey(d)));
+    pushing.current = pushing.current
+      .then(() => push(upserts, deletes, sessionId))
+      .catch((err: { message?: string }) => {
+        console.error("Save failed", err);
+        if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("pb-toast", { detail: `Couldn't save: ${err?.message ?? "network error"}` }));
+        loadRemote();
+      });
+  }, [db, ready, remoteActive, sessionId, loadRemote]);
+
+  /** Switch from a demo sandbox back to the shared backend without leaking sandbox data into it. */
+  const leaveSandbox = useCallback(() => {
+    try {
+      localStorage.removeItem(SANDBOX_KEY);
+      localStorage.removeItem(SESSION_KEY);
+    } catch {
+      /* ignore */
+    }
+    synced.current = new Map();
+    modeRef.current = "remote";
+    setSessionId(null);
+    setDb(seedDB);
+    setMode("remote");
+  }, []);
+
+  const user = useMemo(() => {
+    const u = db.users.find((x) => x.id === sessionId && !x.suspended) ?? null;
+    // Shared profiles never store email addresses; show the signed-in account's own email.
+    return u && mode === "remote" && authEmail ? { ...u, email: authEmail } : u;
+  }, [db.users, sessionId, mode, authEmail]);
 
   const mutate = useCallback((fn: (draft: DB) => void) => {
     setDb((prev) => {
@@ -285,6 +481,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     return {
       ready,
+      mode,
+      authEmail,
       db,
       user,
       getUser,
@@ -297,7 +495,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       projectsOf,
 
       /* ---------- auth ---------- */
-      login(email, password) {
+      login: async (email, password) => {
+        if (REMOTE_ENABLED) {
+          if (mode === "sandbox") leaveSandbox();
+          const { data, error } = await sb().auth.signInWithPassword({ email: email.trim(), password });
+          if (error) return fail(authErrorText(error.message));
+          const { data: prof } = await sb().from("docs").select("data").eq("collection", "users").eq("id", data.user.id).maybeSingle();
+          const profile = prof?.data as User | undefined;
+          if (profile?.suspended) {
+            await sb().auth.signOut();
+            return fail("This account has been suspended. Contact the ProjectBridge team.");
+          }
+          await loadRemote();
+          return { ok: true, id: data.user.id };
+        }
         const u = db.users.find((x) => x.email.toLowerCase() === email.trim().toLowerCase());
         if (!u || u.password !== password) return fail("Email or password is incorrect.");
         if (u.suspended) return fail("This account has been suspended. Contact the ProjectBridge team.");
@@ -305,60 +516,79 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         return { ok: true, id: u.id };
       },
       loginAs(id) {
+        if (REMOTE_ENABLED && mode !== "sandbox") {
+          // Demo accounts run in a private sandbox in this browser, separate from the shared data.
+          try {
+            localStorage.setItem(SANDBOX_KEY, "1");
+            localStorage.setItem(SESSION_KEY, id);
+          } catch {
+            /* ignore */
+          }
+          modeRef.current = "sandbox";
+          synced.current = new Map();
+          if (mode === "remote" && user) sb().auth.signOut({ scope: "local" });
+          loadLocal();
+          setMode("sandbox");
+        }
         setSessionId(id);
       },
-      logout() {
+      logout: async () => {
+        if (mode === "sandbox") {
+          leaveSandbox();
+          await loadRemote();
+          return;
+        }
+        if (mode === "remote") {
+          await sb().auth.signOut();
+          setSessionId(null);
+          return;
+        }
         setSessionId(null);
       },
-      signup(input) {
+      signup: async (input) => {
         const email = input.email.trim().toLowerCase();
         if (!input.name.trim()) return fail("Please enter a name.");
         if (!/^\S+@\S+\.\S+$/.test(email)) return fail("Please enter a valid email.");
         if (input.password.length < 6) return fail("Password must be at least 6 characters.");
-        if (db.users.some((u) => u.email.toLowerCase() === email)) return fail("An account with this email already exists.");
         if ((input.role === "student" || input.role === "faculty") && !input.university) return fail("Please select your university.");
         if (input.role === "admin") return fail("Admin accounts can't be created here.");
+        if (REMOTE_ENABLED) {
+          if (mode === "sandbox") leaveSandbox();
+          const { data, error } = await sb().auth.signUp({
+            email,
+            password: input.password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/login?confirmed=1`,
+              data: { name: input.name.trim(), role: input.role, university: input.university, department: input.department, industry: input.industry, city: input.city },
+            },
+          });
+          if (error) return fail(authErrorText(error.message));
+          if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) return fail("An account with this email already exists.");
+          if (!data.session) return { ok: true, pending: true };
+          await loadRemote();
+          return { ok: true, id: data.user?.id };
+        }
+        if (db.users.some((u) => u.email.toLowerCase() === email)) return fail("An account with this email already exists.");
         const prefix = { student: "u", faculty: "f", company: "c", university: "uni", admin: "a" }[input.role];
         const id = uid(prefix);
-        const academic = isAcademicEmail(email);
-        const u: User = {
-          id,
-          role: input.role,
-          name: input.name.trim(),
-          email,
-          password: input.password,
-          verified: input.role === "student" || input.role === "faculty" ? academic : false,
-          createdAt: now(),
-          skills: [],
-          interests: [],
-          researchInterests: input.role === "faculty" ? [] : undefined,
-          acceptingSupervision: input.role === "faculty" ? true : undefined,
-          maxTeams: input.role === "faculty" ? 3 : undefined,
-          university: input.role === "university" ? input.name.trim() : input.university,
-          department: input.department,
-          industry: input.industry,
-          city: input.city,
-          departments: input.role === "university" ? [] : undefined,
-        };
+        const u = buildUser(id, input, email);
         mutate((d) => {
           d.users.push(u);
-          d.notifications.unshift({
-            id: uid("n"),
-            userId: id,
-            text: u.verified
-              ? "Welcome to ProjectBridge! Your academic email is verified. Complete your profile next."
-              : input.role === "company" || input.role === "university"
-                ? "Welcome! Your account is pending verification by the ProjectBridge team."
-                : "Welcome! Use your university (.edu.pk) email, or ask your university to verify you.",
-            href: "/profile",
-            read: false,
-            createdAt: now(),
-          });
-          const admin = d.users.find((x) => x.role === "admin");
-          if (admin && !u.verified) notify(d, admin.id, `New ${input.role} account awaiting verification: ${u.name}.`, "/admin?tab=verification");
+          addWelcome(d, u);
         });
         setSessionId(id);
         return { ok: true, id };
+      },
+      requestPasswordReset: async (email) => {
+        if (!REMOTE_ENABLED) return fail("Password reset works once the site is connected to its database. Demo accounts use the password demo1234.");
+        const { error } = await sb().auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
+        return error ? fail(authErrorText(error.message)) : { ok: true };
+      },
+      updatePassword: async (password) => {
+        if (!REMOTE_ENABLED) return fail("Not available in demo mode.");
+        if (password.length < 6) return fail("Password must be at least 6 characters.");
+        const { error } = await sb().auth.updateUser({ password });
+        return error ? fail(authErrorText(error.message)) : { ok: true };
       },
       updateProfile(patch) {
         if (!user) return;
@@ -902,11 +1132,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         });
       },
       resetDemo() {
+        if (mode === "remote") return;
+        if (mode === "sandbox") {
+          leaveSandbox();
+          loadRemote();
+          return;
+        }
         setDb(clone(seedDB));
         setSessionId(null);
       },
     };
-  }, [db, user, ready, mutate]);
+  }, [db, user, ready, mutate, mode, authEmail, loadLocal, loadRemote, leaveSandbox]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

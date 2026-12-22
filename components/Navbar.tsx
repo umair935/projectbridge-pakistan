@@ -130,8 +130,8 @@ export default function Navbar() {
                     <Link href={`/u/${user.id}`} className="block px-4 py-2 hover:bg-[#f3f1ea]">View public profile</Link>
                     <Link href="/profile" className="block px-4 py-2 hover:bg-[#f3f1ea]">Edit profile</Link>
                     <button
-                      onClick={() => {
-                        logout();
+                      onClick={async () => {
+                        await logout();
                         router.push("/");
                       }}
                       className="w-full text-left px-4 py-2 hover:bg-[#f3f1ea] text-[#b42318]"

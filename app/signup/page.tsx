@@ -16,7 +16,9 @@ const ROLE_OPTIONS: { role: Role; title: string; text: string }[] = [
 ];
 
 export default function SignupPage() {
-  const { signup } = useStore();
+  const { signup, mode } = useStore();
+  const [busy, setBusy] = useState(false);
+  const [sentTo, setSentTo] = useState("");
   const router = useRouter();
   const [role, setRole] = useState<Role>("student");
   const [form, setForm] = useState({ name: "", email: "", password: "", university: "", department: "", industry: "", city: "" });
@@ -24,6 +26,20 @@ export default function SignupPage() {
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
 
   const academic = isAcademicEmail(form.email);
+
+  if (sentTo)
+    return (
+      <div className="mx-auto max-w-md px-4 py-16 text-center">
+        <h1 className="text-3xl font-bold">Check your email</h1>
+        <p className="mt-3 text-[#5d6a62]">
+          We sent a confirmation link to <span className="font-semibold text-[#1f2a24]">{sentTo}</span>. Open it to activate your account, then log in.
+        </p>
+        <p className="mt-2 text-sm text-[#5f6a63]">No email after a few minutes? Check your spam folder.</p>
+        <Link href="/login" className="btn btn-primary mt-6">
+          Go to log in
+        </Link>
+      </div>
+    );
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16">
@@ -47,11 +63,15 @@ export default function SignupPage() {
 
       <form
         className="card p-6 mt-4 space-y-4"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          const r = signup({ role, ...form });
-          if (r.ok) router.push("/profile?welcome=1");
-          else setError(r.error);
+          setBusy(true);
+          setError("");
+          const r = await signup({ role, ...form });
+          setBusy(false);
+          if (!r.ok) setError(r.error);
+          else if (r.pending) setSentTo(form.email.trim());
+          else router.push("/profile?welcome=1");
         }}
       >
         {error && <Alert>{error}</Alert>}
@@ -102,9 +122,11 @@ export default function SignupPage() {
           </div>
         )}
 
-        <button className="btn btn-primary w-full !py-3">Create account</button>
+        <button className="btn btn-primary w-full !py-3" disabled={busy}>
+          {busy ? "Creating account…" : "Create account"}
+        </button>
         <p className="text-xs text-center text-[#5f6a63]">
-          Demo mode: your account is saved only in this browser.
+          {mode === "local" ? "Demo mode: your account is saved only in this browser." : "We'll email you a link to confirm your address."}
         </p>
         <p className="text-sm text-center text-[#5d6a62]">
           Already have an account?{" "}
