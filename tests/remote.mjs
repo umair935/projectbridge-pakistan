@@ -131,9 +131,8 @@ async function signupUI(page, role, name, email) {
   await page.getByLabel(role === "company" ? "Work email" : "University email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill("secret123");
   if (role === "student") {
-    const sel = page.getByLabel("University", { exact: true });
-    const opts = await sel.locator("option").allTextContents();
-    await sel.selectOption(opts.find((o) => o.includes("NUST")) ?? opts[1]);
+    await page.getByLabel("University", { exact: true }).fill("tuf");
+    await page.getByRole("option", { name: "The University of Faisalabad (TUF)" }).click();
   }
   await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL(/\/profile/, { timeout: 15000 }).catch(() => {});

@@ -461,42 +461,89 @@ export function PasswordInput({ id, value, onChange, autoComplete = "current-pas
 }
 PasswordInput.formControl = true;
 
-const OTHER = "__other__";
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-/** University picker: every HEC-recognised university by region, plus "Other" with a text box. */
+/** Searchable university picker: type any part of the name or its short form (e.g. "TUF", "uaf", "Faisalabad").
+ *  A name that isn't in the list is kept exactly as typed. */
 export function UniversitySelect({ id, value, onChange, required }: { id?: string; value: string; onChange: (v: string) => void; required?: boolean }) {
-  const listed = value === "" || UNIVERSITIES.includes(value);
-  const [other, setOther] = useState(!listed);
+  const autoId = useId();
+  const listId = `${id ?? autoId}-list`;
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const q = norm(value);
+  const words = q.split(" ").filter(Boolean);
+  const groups = UNIVERSITY_GROUPS.map((g) => ({
+    region: g.region,
+    names: words.length ? g.names.filter((n) => { const h = norm(`${n} ${g.region}`); return words.every((w) => h.includes(w)); }) : g.names,
+  })).filter((g) => g.names.length);
+  const flat = groups.flatMap((g) => g.names);
+  const listed = UNIVERSITIES.includes(value);
+  const pick = (n: string) => {
+    onChange(n);
+    setOpen(false);
+  };
+  let i = -1;
   return (
-    <div>
-      <select id={id} className="select" value={other ? OTHER : value} required={required} onChange={(e) => {
-        if (e.target.value === OTHER) {
-          setOther(true);
-          onChange("");
-        } else {
-          setOther(false);
+    <div className="relative">
+      <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5f6a63] pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input
+        id={id}
+        className="input !pl-9"
+        role="combobox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-autocomplete="list"
+        autoComplete="off"
+        placeholder="Search your university, e.g. TUF or Faisalabad"
+        value={value}
+        required={required}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        onChange={(e) => {
           onChange(e.target.value);
-        }
-      }}>
-        <option value="">Select…</option>
-        {UNIVERSITY_GROUPS.map((g) => (
-          <optgroup key={g.region} label={g.region}>
-            {g.names.map((n) => (
-              <option key={n} value={n}>{n}</option>
-            ))}
-          </optgroup>
-        ))}
-        <option value={OTHER}>Other (not in the list)</option>
-      </select>
-      {other && (
-        <input
-          className="input mt-2"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder="Type your university's full name"
-          aria-label="Other university name"
-          required={required}
-        />
+          setOpen(true);
+          setActive(0);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, flat.length - 1)); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+          else if (e.key === "Enter" && open && flat[active]) { e.preventDefault(); pick(flat[active]); }
+          else if (e.key === "Escape") setOpen(false);
+        }}
+      />
+      {open && (
+        <div id={listId} role="listbox" className="absolute z-30 mt-1 w-full max-h-72 overflow-auto card shadow-lg py-1 text-sm">
+          {groups.map((g) => (
+            <div key={g.region} role="group" aria-label={g.region}>
+              <p className="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-[#5f6a63]">{g.region}</p>
+              {g.names.map((n) => {
+                i += 1;
+                const idx = i;
+                return (
+                  <div
+                    key={n}
+                    role="option"
+                    aria-selected={idx === active}
+                    onMouseDown={(e) => { e.preventDefault(); pick(n); }}
+                    onMouseEnter={() => setActive(idx)}
+                    className={`px-3 py-2 cursor-pointer ${idx === active ? "bg-brand-50 text-brand-800" : ""}`}
+                  >
+                    {n}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+          {!flat.length && (
+            <p className="px-3 py-3 text-[#5f6a63]">Not in the list. We&apos;ll save “{value.trim()}” as you typed it.</p>
+          )}
+        </div>
+      )}
+      {!open && value.trim() && !listed && (
+        <p className="mt-1 text-xs text-[#5f6a63]">Not in our list. It will be saved as you typed it.</p>
       )}
     </div>
   );

@@ -44,6 +44,10 @@ async function as(page, userId) {
   await goto(page, "/");
   await page.evaluate((id) => (id ? localStorage.setItem("projectbridge:session", id) : localStorage.removeItem("projectbridge:session")), userId);
 }
+async function pickUniversity(page, query, name) {
+  await page.getByLabel("University", { exact: true }).fill(query);
+  await page.getByRole("option", { name, exact: true }).click();
+}
 async function bodyText(page) {
   return (await page.locator("body").innerText()).replace(/\s+/g, " ");
 }
@@ -200,7 +204,7 @@ await suite("forms & validation", async () => {
   await page.getByLabel("Full name").fill("Duplicate Ali");
   await page.getByLabel("University email").fill("ali.raza@nust.edu.pk");
   await page.getByLabel("Password").fill("secret123");
-  await page.getByLabel("University", { exact: true }).selectOption("NUST Islamabad");
+  await pickUniversity(page, "nust isl", "NUST Islamabad");
   await btn(page, "Create account");
   await expectText(page, "already exists", "signup rejects a duplicate email");
   // short password blocked by the browser
@@ -210,7 +214,20 @@ await suite("forms & validation", async () => {
   record(page.url().includes("/signup"), "signup blocks a password shorter than 6 characters");
   // non-academic email shows warning
   await page.getByLabel("University email").fill("someone@gmail.com");
-  await expectText(page, "will be unverified", "non .edu.pk email is flagged as unverified");
+  await expectText(page, "without the verified badge", "non .edu.pk email is flagged as unverified");
+  // university search finds short forms and keeps unknown names
+  await page.getByLabel("University", { exact: true }).fill("tuf");
+  record((await page.getByRole("option").allTextContents()).includes("The University of Faisalabad (TUF)"), "university search finds TUF by short form");
+  await page.getByLabel("University", { exact: true }).fill("faisalabad agri");
+  record((await page.getByRole("option").allTextContents()).includes("University of Agriculture Faisalabad (UAF)"), "university search matches several words");
+  await page.getByLabel("University", { exact: true }).fill("Zzz Test Institute");
+  await expectText(page, "save “Zzz Test Institute” as you typed", "unlisted university is kept as typed");
+  // password can be shown and hidden
+  const pw = page.getByLabel("Password");
+  await page.getByRole("button", { name: "Show characters" }).click();
+  record((await pw.getAttribute("type")) === "text", "password can be shown");
+  await page.getByRole("button", { name: "Hide characters" }).click();
+  record((await pw.getAttribute("type")) === "password", "password can be hidden again");
   // challenge form requires technologies
   await as(page, "c_indus");
   await goto(page, "/challenges/new");
@@ -241,7 +258,7 @@ await suite("full lifecycle (signup → certificate)", async () => {
   await page.getByLabel("Full name").fill("Sara Test");
   await page.getByLabel("University email").fill("sara.test@nust.edu.pk");
   await page.getByLabel("Password").fill("secret123");
-  await page.getByLabel("University", { exact: true }).selectOption("NUST Islamabad");
+  await pickUniversity(page, "nust isl", "NUST Islamabad");
   await page.getByLabel("Department").fill("Computer Science");
   await btn(page, "Create account");
   await page.waitForURL(/profile/);
@@ -513,7 +530,7 @@ await suite("features", async () => {
   await page.getByLabel("Full name").fill("Unverified Student");
   await page.getByLabel("University email").fill("unverified@gmail.com");
   await page.getByLabel("Password").fill("secret123");
-  await page.getByLabel("University", { exact: true }).selectOption("NUST Islamabad");
+  await pickUniversity(page, "nust isl", "NUST Islamabad");
   await btn(page, "Create account");
   await page.waitForURL(/profile/);
   await as(page, "uni_nust");
