@@ -37,10 +37,10 @@ function AgreementPanel({ q }: { q: Inquiry }) {
       </div>
       {a && !editing && (
         <dl className="mt-3 space-y-2 text-sm">
-          <div><dt className="text-xs text-[#8a948d]">Ownership</dt><dd>{a.ownership}</dd></div>
-          <div><dt className="text-xs text-[#8a948d]">Licensing</dt><dd>{a.licensing}</dd></div>
-          <div><dt className="text-xs text-[#8a948d]">Revenue share</dt><dd>{a.revenueShare}</dd></div>
-          <div><dt className="text-xs text-[#8a948d]">Amount</dt><dd className="font-semibold">{formatPKR(a.amount)}</dd></div>
+          <div><dt className="text-xs text-[#636e67]">Ownership</dt><dd>{a.ownership}</dd></div>
+          <div><dt className="text-xs text-[#636e67]">Licensing</dt><dd>{a.licensing}</dd></div>
+          <div><dt className="text-xs text-[#636e67]">Revenue share</dt><dd>{a.revenueShare}</dd></div>
+          <div><dt className="text-xs text-[#636e67]">Amount</dt><dd className="font-semibold">{formatPKR(a.amount)}</dd></div>
           <div className="flex gap-4 text-xs pt-1">
             <span>{a.companyAccepted ? "✓" : "○"} Company</span>
             <span>{a.teamAccepted ? "✓" : "○"} Team</span>
@@ -64,7 +64,7 @@ function AgreementPanel({ q }: { q: Inquiry }) {
           <Field label="Licensing terms"><textarea className="textarea !min-h-[60px]" value={f.licensing} onChange={(e) => setF({ ...f, licensing: e.target.value })} /></Field>
           <Field label="Revenue sharing"><textarea className="textarea !min-h-[60px]" value={f.revenueShare} onChange={(e) => setF({ ...f, revenueShare: e.target.value })} /></Field>
           <Field label="Amount (PKR)"><input className="input" type="number" min={0} step={10000} value={f.amount} onChange={(e) => setF({ ...f, amount: Number(e.target.value) })} /></Field>
-          <p className="text-xs text-[#7a857e]">Proposing new terms resets the other party&apos;s acceptance. This is a demo record, not a legal contract.</p>
+          <p className="text-xs text-[#5f6a63]">Proposing new terms resets the other party&apos;s acceptance. This is a demo record, not a legal contract.</p>
           <div className="flex gap-2">
             <button className="btn btn-primary btn-sm">Propose terms</button>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditing(false)}>Cancel</button>
@@ -149,15 +149,15 @@ export default function ListingDetail() {
           <h1 className="text-4xl sm:text-5xl font-bold">{p.title}</h1>
           <p className="mt-3 text-lg text-brand-100 max-w-2xl">{l.tagline}</p>
         </div>
-        <div className="grid md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#efebe0]">
-          <div className="p-5"><p className="text-xs text-[#8a948d]">Academic grade</p><p className="font-display text-2xl font-bold text-brand-700">{p.evaluation.academic?.grade ?? "—"}</p></div>
-          <div className="p-5"><p className="text-xs text-[#8a948d]">Industry rating</p><p className="mt-1">{p.evaluation.industry ? <Stars value={p.evaluation.industry.rating} /> : <span className="text-[#7a857e] text-sm">Academic project</span>}</p></div>
-          <div className="p-5"><p className="text-xs text-[#8a948d]">Completed</p><p className="font-semibold">{p.completedAt ? formatDate(p.completedAt) : "—"}</p></div>
-          <div className="p-5"><p className="text-xs text-[#8a948d]">Agreements signed</p><p className="font-semibold">{signed.length}</p></div>
+        <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#efebe0]">
+          <div className="p-5"><p className="text-xs text-[#636e67]">Academic grade</p><p className="font-display text-2xl font-bold text-brand-700">{p.evaluation.academic?.grade ?? "—"}</p></div>
+          <div className="p-5"><p className="text-xs text-[#636e67]">Industry rating</p><p className="mt-1">{p.evaluation.industry ? <Stars value={p.evaluation.industry.rating} /> : <span className="text-[#5f6a63] text-sm">Academic project</span>}</p></div>
+          <div className="p-5"><p className="text-xs text-[#636e67]">Completed</p><p className="font-semibold">{p.completedAt ? formatDate(p.completedAt) : "—"}</p></div>
+          <div className="p-5"><p className="text-xs text-[#636e67]">Agreements signed</p><p className="font-semibold">{signed.length}</p></div>
         </div>
       </div>
 
-      <div className="mt-6 grid lg:grid-cols-[1fr_340px] gap-6 items-start">
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-6">
           <section className="card p-6">
             <h2 className="text-lg font-bold">About the solution</h2>
@@ -172,7 +172,7 @@ export default function ListingDetail() {
 
           <section className="card p-6">
             <h2 className="text-lg font-bold">The team</h2>
-            <ul className="mt-4 grid sm:grid-cols-2 gap-3">
+            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {team.members.map((m) => {
                 const u = getUser(m.userId);
                 if (!u) return null;
@@ -181,7 +181,7 @@ export default function ListingDetail() {
                     <Avatar user={u} size={42} />
                     <div className="flex-1 min-w-0">
                       <Link href={`/u/${u.id}`} className="font-semibold hover:text-brand-700">{u.name}</Link>
-                      <p className="text-xs text-[#7a857e]">{m.role} · {u.university}</p>
+                      <p className="text-xs text-[#5f6a63]">{m.role} · {u.university}</p>
                       {u.openToWork && <span className="chip chip-brand mt-1">Open to work</span>}
                       {isCompany && l.openToHire && (
                         <div className="mt-2 flex gap-1.5">
@@ -216,7 +216,7 @@ export default function ListingDetail() {
                       <StatusChip status={q.agreement?.signedAt ? "signed" : q.status} />
                     </div>
                     <p className="mt-2 text-sm text-[#36443c]">{q.message}</p>
-                    <p className="text-xs text-[#7a857e] mt-1">{timeAgo(q.createdAt)}</p>
+                    <p className="text-xs text-[#5f6a63] mt-1">{timeAgo(q.createdAt)}</p>
                     {canRespond && (
                       <div className="mt-3 flex gap-2">
                         <button className="btn btn-primary btn-sm" onClick={() => store.respondInquiry(q.id, "accepted")}>Accept</button>
@@ -238,10 +238,10 @@ export default function ListingDetail() {
           <div className="card p-5">
             <h3 className="font-semibold">Work with this team</h3>
             <dl className="mt-3 space-y-2 text-sm">
-              <div className="flex justify-between"><dt className="text-[#7a857e]">Purchase</dt><dd className="font-semibold">{l.salePrice ? formatPKR(l.salePrice) : "Not for sale"}</dd></div>
-              <div className="flex justify-between"><dt className="text-[#7a857e]">Licence / year</dt><dd className="font-semibold">{l.licensePrice ? formatPKR(l.licensePrice) : "Not offered"}</dd></div>
-              <div className="flex justify-between"><dt className="text-[#7a857e]">Sponsorship</dt><dd className="font-semibold">{l.openToSponsorship ? "Open" : "Closed"}</dd></div>
-              <div className="flex justify-between"><dt className="text-[#7a857e]">Hiring</dt><dd className="font-semibold">{l.openToHire ? "Team open" : "Not open"}</dd></div>
+              <div className="flex justify-between"><dt className="text-[#5f6a63]">Purchase</dt><dd className="font-semibold">{l.salePrice ? formatPKR(l.salePrice) : "Not for sale"}</dd></div>
+              <div className="flex justify-between"><dt className="text-[#5f6a63]">Licence / year</dt><dd className="font-semibold">{l.licensePrice ? formatPKR(l.licensePrice) : "Not offered"}</dd></div>
+              <div className="flex justify-between"><dt className="text-[#5f6a63]">Sponsorship</dt><dd className="font-semibold">{l.openToSponsorship ? "Open" : "Closed"}</dd></div>
+              <div className="flex justify-between"><dt className="text-[#5f6a63]">Hiring</dt><dd className="font-semibold">{l.openToHire ? "Team open" : "Not open"}</dd></div>
             </dl>
             <div className="mt-4 space-y-2">
               {isCompany ? (
@@ -253,14 +253,14 @@ export default function ListingDetail() {
               ) : isMember ? (
                 <Link href={`/workspace/${p.id}?tab=listing`} className="btn btn-secondary w-full">{isLead ? "Edit listing" : "Open workspace"}</Link>
               ) : (
-                <p className="text-sm text-[#7a857e]">Only company accounts can send commercial requests.</p>
+                <p className="text-sm text-[#5f6a63]">Only company accounts can send commercial requests.</p>
               )}
             </div>
-            <p className="mt-4 text-xs text-[#7a857e]">Ownership, licensing and revenue-sharing terms are agreed in writing on the platform before any commercial work begins.</p>
+            <p className="mt-4 text-xs text-[#5f6a63]">Ownership, licensing and revenue-sharing terms are agreed in writing on the platform before any commercial work begins.</p>
           </div>
           <div className="card p-5">
             <h3 className="font-semibold">Completion certificates</h3>
-            <p className="text-xs text-[#7a857e] mt-1">Public, verifiable certificates for each team member.</p>
+            <p className="text-xs text-[#5f6a63] mt-1">Public, verifiable certificates for each team member.</p>
             <ul className="mt-3 space-y-1.5 text-sm">
               {team.members.map((m) => (
                 <li key={m.userId}>

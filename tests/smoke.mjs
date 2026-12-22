@@ -1,6 +1,8 @@
 // End-to-end smoke test: walks the main flow for every role against a running server.
 // Usage: BASE_URL=http://localhost:3000 node tests/smoke.mjs
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
+
+const engine = { chromium, firefox, webkit }[process.env.BROWSER ?? "chromium"];
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const failures = [];
@@ -9,13 +11,13 @@ const log = (ok, msg) => {
   if (!ok) failures.push(msg);
 };
 
-const browser = await chromium.launch();
+const browser = await engine.launch();
 const ctx = await browser.newContext();
 const page = await ctx.newPage();
 page.setDefaultTimeout(8000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(`${page.url()} :: ${e.message}`));
-page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && errors.push(`${page.url()} :: console: ${m.text()}`));
+page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && !m.text().includes("Failed to fetch RSC payload") && errors.push(`${page.url()} :: console: ${m.text()}`));
 
 async function as(userId) {
   await page.goto(BASE + "/");

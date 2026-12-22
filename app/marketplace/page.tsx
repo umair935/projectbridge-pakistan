@@ -36,7 +36,7 @@ export default function MarketplacePage() {
         title="Project marketplace"
         subtitle="Completed, evaluated FYPs ready to be bought, licensed, sponsored, or hired. Every listing has been graded by a faculty supervisor."
       />
-      <div className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_auto_auto] items-center">
+      <div className="card p-4 mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto_auto] items-center">
         <input className="input" placeholder="Search solutions…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="select md:w-44" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
           <option value="">All categories</option>
@@ -50,10 +50,11 @@ export default function MarketplacePage() {
           <option value="hire">Team open to hire</option>
         </select>
       </div>
+      <h2 className="sr-only">Listings</h2>
       {listings.length === 0 ? (
         <EmptyState title="No listings match" text="Completed projects appear here once their team publishes them." />
       ) : (
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {listings.map((p) => {
             const team = getTeam(p.teamId);
             const l = p.listing!;
@@ -73,7 +74,7 @@ export default function MarketplacePage() {
                     {l.openToSponsorship && <span className="chip chip-saffron">Sponsor</span>}
                     {l.openToHire && <span className="chip">Team hireable</span>}
                   </div>
-                  {p.evaluation.industry && <p className="text-sm"><Stars value={p.evaluation.industry.rating} /> <span className="text-[#7a857e] text-xs">industry rating</span></p>}
+                  {p.evaluation.industry && <p className="text-sm"><Stars value={p.evaluation.industry.rating} /> <span className="text-[#5f6a63] text-xs">industry rating</span></p>}
                   <div className="mt-auto pt-3 border-t border-[#efebe0] flex items-center gap-2 text-xs text-[#5d6a62]">
                     <div className="flex -space-x-2">
                       {team?.members.map((m) => <span key={m.userId} className="ring-2 ring-white rounded-full"><Avatar user={getUser(m.userId)} size={24} /></span>)}

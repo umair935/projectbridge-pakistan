@@ -13,12 +13,12 @@ export default function ChallengeCard({ c }: { c: Challenge }) {
   const match = user?.role === "student" ? skillMatch(user.skills, c.technologies) : null;
 
   return (
-    <Link href={`/challenges/${c.id}`} className="card card-hover p-5 flex flex-col gap-3 group">
+    <Link prefetch={false} href={`/challenges/${c.id}`} className="card card-hover p-5 flex flex-col gap-3 group">
       <div className="flex items-center gap-3">
         <Avatar user={company} size={36} />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold truncate">{company?.name}</p>
-          <p className="text-xs text-[#7a857e]">
+          <p className="text-xs text-[#5f6a63]">
             {company?.industry} · {company?.city}
           </p>
         </div>
@@ -37,15 +37,15 @@ export default function ChallengeCard({ c }: { c: Challenge }) {
       </div>
       <div className="mt-auto pt-3 border-t border-[#efebe0] grid grid-cols-3 gap-2 text-xs text-[#5d6a62]">
         <div>
-          <p className="text-[#8a948d]">Budget</p>
+          <p className="text-[#636e67]">Budget</p>
           <p className="font-semibold text-ink">{formatPKR(c.budget)}</p>
         </div>
         <div>
-          <p className="text-[#8a948d]">Duration</p>
+          <p className="text-[#636e67]">Duration</p>
           <p className="font-semibold text-ink">{c.durationMonths} months</p>
         </div>
         <div>
-          <p className="text-[#8a948d]">{c.status === "open" ? "Apply by" : "Proposals"}</p>
+          <p className="text-[#636e67]">{c.status === "open" ? "Apply by" : "Proposals"}</p>
           <p className="font-semibold text-ink">{c.status === "open" ? formatDate(c.deadline) : proposals}</p>
         </div>
       </div>

@@ -46,7 +46,7 @@ export default function IdeaDetail() {
   return (
     <Container className="py-12">
       <Link href="/ideas" className="text-sm text-[#5d6a62] hover:text-ink">← All ideas</Link>
-      <div className="mt-4 grid lg:grid-cols-[1fr_320px] gap-6 items-start">
+      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
         <div className="space-y-6">
           <div className="card p-6 sm:p-8">
             <div className="flex flex-wrap gap-1.5 mb-3">
@@ -60,16 +60,16 @@ export default function IdeaDetail() {
               <Avatar user={author} size={32} />
               <span className="text-sm font-semibold group-hover:text-brand-700">{author?.name}</span>
               {author && <RoleChip role={author.role} />}
-              <span className="text-xs text-[#7a857e]">· {timeAgo(idea.createdAt)}</span>
+              <span className="text-xs text-[#5f6a63]">· {timeAgo(idea.createdAt)}</span>
             </Link>
             <p className="mt-6 whitespace-pre-line text-[#36443c]">{idea.description}</p>
-            <div className="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <p className="text-[#8a948d] text-xs mb-1">Skills required</p>
+                <p className="text-[#636e67] text-xs mb-1">Skills required</p>
                 <div className="flex flex-wrap gap-1">{idea.skills.map((s) => <span key={s} className="chip">{s}</span>)}</div>
               </div>
               <div>
-                <p className="text-[#8a948d] text-xs mb-1">Suggested stack</p>
+                <p className="text-[#636e67] text-xs mb-1">Suggested stack</p>
                 <div className="flex flex-wrap gap-1">{idea.stack.map((s) => <span key={s} className="chip chip-blue">{s}</span>)}</div>
               </div>
             </div>
@@ -85,7 +85,7 @@ export default function IdeaDetail() {
                   <li key={c.id} className="flex gap-3">
                     <Avatar user={a} size={32} />
                     <div>
-                      <p className="text-sm"><b>{a?.name}</b> <span className="text-xs text-[#7a857e]">{timeAgo(c.createdAt)}</span></p>
+                      <p className="text-sm"><b>{a?.name}</b> <span className="text-xs text-[#5f6a63]">{timeAgo(c.createdAt)}</span></p>
                       <p className="text-sm text-[#36443c]">{c.text}</p>
                     </div>
                   </li>
@@ -104,7 +104,7 @@ export default function IdeaDetail() {
                 <button className="btn btn-primary">Post</button>
               </form>
             ) : (
-              <p className="mt-4 text-sm text-[#7a857e]"><Link href="/login" className="text-brand-700 font-semibold">Log in</Link> to join the discussion.</p>
+              <p className="mt-4 text-sm text-[#5f6a63]"><Link href="/login" className="text-brand-700 font-semibold">Log in</Link> to join the discussion.</p>
             )}
           </section>
         </div>
@@ -112,10 +112,10 @@ export default function IdeaDetail() {
         <aside className="space-y-4 lg:sticky lg:top-24">
           <div className="card p-5 space-y-4">
             <dl className="grid grid-cols-2 gap-3 text-sm">
-              <div><dt className="text-xs text-[#8a948d]">Timeline</dt><dd className="font-semibold">{idea.timelineMonths} months</dd></div>
-              <div><dt className="text-xs text-[#8a948d]">Team size</dt><dd className="font-semibold">{idea.teamSize} students</dd></div>
-              <div><dt className="text-xs text-[#8a948d]">Upvotes</dt><dd className="font-semibold">{idea.upvotes.length}</dd></div>
-              <div><dt className="text-xs text-[#8a948d]">Teams</dt><dd className="font-semibold">{teams.length}</dd></div>
+              <div><dt className="text-xs text-[#636e67]">Timeline</dt><dd className="font-semibold">{idea.timelineMonths} months</dd></div>
+              <div><dt className="text-xs text-[#636e67]">Team size</dt><dd className="font-semibold">{idea.teamSize} students</dd></div>
+              <div><dt className="text-xs text-[#636e67]">Upvotes</dt><dd className="font-semibold">{idea.upvotes.length}</dd></div>
+              <div><dt className="text-xs text-[#636e67]">Teams</dt><dd className="font-semibold">{teams.length}</dd></div>
             </dl>
             {match !== null && (
               <div>
@@ -156,7 +156,7 @@ export default function IdeaDetail() {
             )}
             {teams.length > 0 && (
               <div className="pt-3 border-t border-[#efebe0]">
-                <p className="text-xs text-[#8a948d] mb-1">Teams working on this</p>
+                <p className="text-xs text-[#636e67] mb-1">Teams working on this</p>
                 {teams.map((t) => <Link key={t.id} href={`/teams/${t.id}`} className="block text-sm font-medium hover:text-brand-700">{t.name}</Link>)}
               </div>
             )}

@@ -59,7 +59,7 @@ function NewTeamForm() {
         }}
       >
         {error && <Alert>{error}</Alert>}
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Team name">
             <input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required placeholder="e.g. Team VisionLoom" />
           </Field>
@@ -75,7 +75,7 @@ function NewTeamForm() {
         <Field label="Description">
           <textarea className="textarea" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} placeholder="What are you building and who should join?" />
         </Field>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Your role">
             <select className="select" value={f.myRole} onChange={(e) => setF({ ...f, myRole: e.target.value })}>
               {TEAM_ROLES.map((r) => <option key={r}>{r}</option>)}

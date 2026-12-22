@@ -40,7 +40,7 @@ export default function SignupPage() {
             aria-pressed={role === o.role}
           >
             <p className="font-semibold">{o.title}</p>
-            <p className="text-xs text-[#66726b] mt-1">{o.text}</p>
+            <p className="text-xs text-[#5f6a63] mt-1">{o.text}</p>
           </button>
         ))}
       </div>
@@ -78,7 +78,7 @@ export default function SignupPage() {
             <input className="input" value={form.city} onChange={set("city")} placeholder="e.g. Islamabad" />
           </Field>
         ) : role !== "company" ? (
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="University">
               <select className="select" value={form.university} onChange={set("university")} required>
                 <option value="">Select…</option>
@@ -92,7 +92,7 @@ export default function SignupPage() {
             </Field>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Industry">
               <input className="input" value={form.industry} onChange={set("industry")} placeholder="e.g. Textiles" />
             </Field>
@@ -103,7 +103,7 @@ export default function SignupPage() {
         )}
 
         <button className="btn btn-primary w-full !py-3">Create account</button>
-        <p className="text-xs text-center text-[#7a857e]">
+        <p className="text-xs text-center text-[#5f6a63]">
           Demo mode: your account is saved only in this browser.
         </p>
         <p className="text-sm text-center text-[#5d6a62]">

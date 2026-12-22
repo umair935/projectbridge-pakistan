@@ -119,7 +119,7 @@ export default function CommandPalette() {
       <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
       <div className="relative w-full max-w-xl card shadow-2xl overflow-hidden">
         <div className="flex items-center gap-3 px-4 border-b border-[#ece8dc]">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a948d" strokeWidth="2" aria-hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#636e67" strokeWidth="2" aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" strokeLinecap="round" />
           </svg>
@@ -142,13 +142,13 @@ export default function CommandPalette() {
           <span className="kbd">Esc</span>
         </div>
         <ul ref={listRef} id="palette-results" role="listbox" className="max-h-[52vh] overflow-y-auto py-2">
-          {results.length === 0 && <li className="px-4 py-10 text-center text-sm text-[#7a857e]">No results for “{q}”.</li>}
+          {results.length === 0 && <li className="px-4 py-10 text-center text-sm text-[#5f6a63]">No results for “{q}”.</li>}
           {results.map((r, i) => {
             const header = r.group !== lastGroup ? r.group : null;
             lastGroup = r.group;
             return (
               <li key={`${r.group}-${r.id}`}>
-                {header && <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#8a948d]">{header}</p>}
+                {header && <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#636e67]">{header}</p>}
                 <button
                   id={`pr-${r.id}`}
                   role="option"
@@ -160,7 +160,7 @@ export default function CommandPalette() {
                 >
                   <span className="min-w-0 flex-1">
                     <span className={`block text-sm font-medium truncate ${i === active ? "text-brand-800" : ""}`}>{r.title}</span>
-                    <span className="block text-xs text-[#7a857e] truncate">{r.sub}</span>
+                    <span className="block text-xs text-[#5f6a63] truncate">{r.sub}</span>
                   </span>
                   {i === active && <span className="kbd">↵</span>}
                 </button>
@@ -168,7 +168,7 @@ export default function CommandPalette() {
             );
           })}
         </ul>
-        <div className="flex items-center gap-4 px-4 py-2.5 border-t border-[#ece8dc] text-[11px] text-[#8a948d]">
+        <div className="flex items-center gap-4 px-4 py-2.5 border-t border-[#ece8dc] text-[11px] text-[#636e67]">
           <span><span className="kbd">↑</span> <span className="kbd">↓</span> to move</span>
           <span><span className="kbd">↵</span> to open</span>
           <span className="ml-auto"><span className="kbd">Ctrl</span> <span className="kbd">K</span> anytime</span>

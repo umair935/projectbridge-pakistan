@@ -47,8 +47,8 @@ export default function IdeasPage() {
       {suggestions.length > 0 && (
         <section className="mb-10">
           <h2 className="text-xl font-bold">Suggested for you</h2>
-          <p className="text-sm text-[#66726b] mb-3">Picked from our idea library by matching your skills and interests. Add more skills to your profile for better suggestions.</p>
-          <div className="grid md:grid-cols-3 gap-4">
+          <p className="text-sm text-[#5f6a63] mb-3">Picked from our idea library by matching your skills and interests. Add more skills to your profile for better suggestions.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {suggestions.map((s) => (
               <div key={s.title} className="card p-5 flex flex-col gap-2 border-dashed">
                 <div className="flex items-center justify-between gap-2">
@@ -57,7 +57,7 @@ export default function IdeasPage() {
                 </div>
                 <h3 className="font-semibold leading-snug">{s.title}</h3>
                 <p className="text-sm text-[#5d6a62]">{s.description}</p>
-                <p className="text-xs text-[#7a857e]">{s.complexity} · {s.timelineMonths} months · {s.teamSize} students</p>
+                <p className="text-xs text-[#5f6a63]">{s.complexity} · {s.timelineMonths} months · {s.teamSize} students</p>
                 <div className="flex flex-wrap gap-1">{s.stack.map((t) => <span key={t} className="chip">{t}</span>)}</div>
                 <Link
                   href={`/ideas/new?title=${encodeURIComponent(s.title)}&description=${encodeURIComponent(s.description)}&category=${encodeURIComponent(s.category)}&complexity=${s.complexity}&stack=${encodeURIComponent(s.stack.join(","))}&months=${s.timelineMonths}&size=${s.teamSize}`}
@@ -71,7 +71,7 @@ export default function IdeasPage() {
         </section>
       )}
 
-      <div className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto_auto] items-center">
+      <div className="card p-4 mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto_auto_auto_auto] items-center">
         <input className="input" placeholder="Search ideas, skills or tech…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="select md:w-40" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
           <option value="">All categories</option>
@@ -93,10 +93,11 @@ export default function IdeasPage() {
         </select>
       </div>
 
+      <h2 className="sr-only">All ideas</h2>
       {list.length === 0 ? (
         <EmptyState title="No ideas match" />
       ) : (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {list.map((i) => {
             const author = getUser(i.authorId);
             const voted = !!user && i.upvotes.includes(user.id);
@@ -122,7 +123,7 @@ export default function IdeasPage() {
                   </div>
                   <h3 className="font-semibold text-lg leading-snug group-hover:text-brand-700">{i.title}</h3>
                   <p className="text-sm text-[#5d6a62] line-clamp-2 mt-1">{i.description}</p>
-                  <div className="mt-3 flex items-center gap-2 text-xs text-[#7a857e]">
+                  <div className="mt-3 flex items-center gap-2 text-xs text-[#5f6a63]">
                     <Avatar user={author} size={20} />
                     <span>{author?.name}</span>
                     <span>· {i.timelineMonths} mo · {i.teamSize} students · {comments} comments</span>

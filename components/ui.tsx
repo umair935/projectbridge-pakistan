@@ -84,7 +84,7 @@ export function EmptyState({ title, text, action }: { title: string; text?: stri
   return (
     <div className="card p-10 text-center border-dashed">
       <p className="font-display text-lg font-semibold">{title}</p>
-      {text && <p className="mt-1 text-sm text-[#66726b]">{text}</p>}
+      {text && <p className="mt-1 text-sm text-[#5f6a63]">{text}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -92,7 +92,7 @@ export function EmptyState({ title, text, action }: { title: string; text?: stri
 
 export function Spinner() {
   return (
-    <div className="flex justify-center py-24">
+    <div className="flex justify-center pt-24 min-h-screen">
       <span className="h-7 w-7 rounded-full border-2 border-brand-200 border-t-brand-600 animate-spin" />
     </div>
   );
@@ -145,7 +145,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
     <div>
       <label className="label" htmlFor={id}>{label}</label>
       {content}
-      {hint && <p className="mt-1 text-xs text-[#7a857e]">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-[#5f6a63]">{hint}</p>}
     </div>
   );
 }
@@ -273,7 +273,7 @@ export function ReportButton({ targetType, targetId }: { targetType: "challenge"
     <>
       <button
         type="button"
-        className="text-xs text-[#7a857e] hover:text-[#b42318] underline underline-offset-2"
+        className="text-xs text-[#5f6a63] hover:text-[#b42318] underline underline-offset-2"
         onClick={() => {
           setReason("");
           setMsg(null);

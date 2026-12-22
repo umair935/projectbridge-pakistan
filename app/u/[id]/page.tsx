@@ -83,14 +83,14 @@ export default function PublicProfile() {
         </div>
       </div>
 
-      <div className="mt-6 grid lg:grid-cols-3 gap-6">
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="space-y-6">
           {u.role === "student" && (
             <>
               <section className="card p-5">
                 <h2 className="font-semibold">Skills</h2>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {u.skills.length ? u.skills.map((s) => <span key={s} className="chip chip-brand">{s}</span>) : <p className="text-sm text-[#7a857e]">No skills added yet.</p>}
+                  {u.skills.length ? u.skills.map((s) => <span key={s} className="chip chip-brand">{s}</span>) : <p className="text-sm text-[#5f6a63]">No skills added yet.</p>}
                 </div>
               </section>
               {(u.certifications ?? []).length > 0 && (
@@ -98,7 +98,7 @@ export default function PublicProfile() {
                   <h2 className="font-semibold">Certifications</h2>
                   <ul className="mt-3 space-y-2 text-sm">
                     {(u.certifications ?? []).map((c, i) => (
-                      <li key={i}><p className="font-medium">{c.name}</p><p className="text-xs text-[#7a857e]">{c.issuer} · {c.year}</p></li>
+                      <li key={i}><p className="font-medium">{c.name}</p><p className="text-xs text-[#5f6a63]">{c.issuer} · {c.year}</p></li>
                     ))}
                   </ul>
                 </section>
@@ -114,7 +114,7 @@ export default function PublicProfile() {
               <section className="card p-5">
                 <h2 className="font-semibold">Interests</h2>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {u.interests.length ? u.interests.map((s) => <span key={s} className="chip">{s}</span>) : <p className="text-sm text-[#7a857e]">—</p>}
+                  {u.interests.length ? u.interests.map((s) => <span key={s} className="chip">{s}</span>) : <p className="text-sm text-[#5f6a63]">—</p>}
                 </div>
               </section>
             </>
@@ -122,17 +122,17 @@ export default function PublicProfile() {
           {u.role === "faculty" && (
             <section className="card p-5 space-y-3 text-sm">
               <div>
-                <p className="text-[#7a857e]">Qualification</p>
+                <p className="text-[#5f6a63]">Qualification</p>
                 <p className="font-medium">{u.qualifications || "—"}</p>
               </div>
               <div>
-                <p className="text-[#7a857e]">Research interests</p>
+                <p className="text-[#5f6a63]">Research interests</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   {(u.researchInterests ?? []).map((r) => <span key={r} className="chip chip-brand">{r}</span>)}
                 </div>
               </div>
               <div>
-                <p className="text-[#7a857e]">Supervision capacity</p>
+                <p className="text-[#5f6a63]">Supervision capacity</p>
                 <p className="font-medium">
                   {supervising.length} / {u.maxTeams ?? 3} teams · {u.acceptingSupervision ? "Accepting" : "Not accepting"}
                 </p>
@@ -156,7 +156,7 @@ export default function PublicProfile() {
                       {p.evaluation.academic && <span className="chip chip-brand">Grade {p.evaluation.academic.grade}</span>}
                     </div>
                     <p className="text-sm text-[#5d6a62] mt-1">{p.listing?.tagline || p.summary}</p>
-                    <p className="text-xs mt-2 text-[#7a857e]">
+                    <p className="text-xs mt-2 text-[#5f6a63]">
                       {role && <>Contribution: <b className="text-brand-700">{role}</b> · </>}
                       {ch ? `Industry partner: ${getUser(ch.companyId)?.name}` : "Academic project"}
                     </p>
@@ -213,7 +213,7 @@ export default function PublicProfile() {
               {challenges.length === 0 ? (
                 <EmptyState title="No challenges posted yet" />
               ) : (
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {challenges.map((c) => <ChallengeCard key={c.id} c={c} />)}
                 </div>
               )}

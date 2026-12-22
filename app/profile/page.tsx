@@ -67,7 +67,7 @@ function ProfileForm() {
 
         {user.role === "student" && (
           <>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="University">
                 <select className="select" {...text("university")}>
                   <option value="">Select…</option>
@@ -92,7 +92,7 @@ function ProfileForm() {
             <Field label="Interests">
               <TagInput value={form.interests} onChange={(v) => set("interests", v)} placeholder="e.g. AI/ML" suggestions={CATEGORIES} />
             </Field>
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <Field label="Portfolio website">
                 <input className="input" {...text("portfolioUrl")} placeholder="https://" />
               </Field>
@@ -128,7 +128,7 @@ function ProfileForm() {
 
         {user.role === "faculty" && (
           <>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="University">
                 <select className="select" {...text("university")}>
                   <option value="">Select…</option>
@@ -150,7 +150,7 @@ function ProfileForm() {
             <Field label="Research interests">
               <TagInput value={form.researchInterests ?? []} onChange={(v) => set("researchInterests", v)} suggestions={CATEGORIES} />
             </Field>
-            <div className="grid sm:grid-cols-2 gap-4 items-end">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
               <Field label="Max teams I can supervise">
                 <input className="input" type="number" min={1} max={15} value={form.maxTeams ?? 3} onChange={(e) => set("maxTeams", Number(e.target.value))} />
               </Field>
@@ -163,7 +163,7 @@ function ProfileForm() {
         )}
 
         {user.role === "company" && (
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Industry">
               <input className="input" {...text("industry")} />
             </Field>
@@ -186,7 +186,7 @@ function ProfileForm() {
 
         {user.role === "university" && (
           <>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="Website"><input className="input" {...text("website")} placeholder="https://" /></Field>
               <Field label="HEC recognition code"><input className="input" {...text("hecCode")} placeholder="Optional" /></Field>
             </div>

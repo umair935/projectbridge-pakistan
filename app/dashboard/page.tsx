@@ -47,7 +47,7 @@ function WorkspaceList({ projects, title, empty }: { projects: Project[]; title:
       {projects.length === 0 ? (
         <EmptyState title={empty ?? ""} />
       ) : (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {projects.map((p) => {
             const approved = p.milestones.filter((m) => m.status === "approved").reduce((s, m) => s + m.weight, 0);
             const total = p.milestones.reduce((s, m) => s + m.weight, 0) || 1;
@@ -61,7 +61,7 @@ function WorkspaceList({ projects, title, empty }: { projects: Project[]; title:
                 </div>
                 <p className="text-sm text-[#5d6a62]">{getTeam(p.teamId)?.name}</p>
                 <div className="mt-3 h-2 rounded-full bg-[#ece8dc] overflow-hidden"><div className="h-full bg-brand-500" style={{ width: `${pct}%` }} /></div>
-                <p className="mt-1.5 text-xs text-[#7a857e]">{pct}% complete{review ? ` · ${review} milestone(s) awaiting review` : ""}</p>
+                <p className="mt-1.5 text-xs text-[#5f6a63]">{pct}% complete{review ? ` · ${review} milestone(s) awaiting review` : ""}</p>
               </Link>
             );
           })}
@@ -130,7 +130,7 @@ function StudentDashboard({ u }: { u: User }) {
               <Link key={q.id} href={`/marketplace/${q.projectId}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
                 <div className="min-w-0">
                   <p className="font-medium">{getUser(q.companyId)?.name} · {INQUIRY_LABELS[q.kind]}</p>
-                  <p className="text-xs text-[#7a857e] truncate">{q.message}</p>
+                  <p className="text-xs text-[#5f6a63] truncate">{q.message}</p>
                 </div>
                 <StatusChip status={q.agreement?.signedAt ? "signed" : q.status} />
               </Link>
@@ -156,7 +156,7 @@ function StudentDashboard({ u }: { u: User }) {
             }
           />
         ) : (
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {teams.map((t) => {
               const sup = getUser(t.supervisorId);
               const ch = getChallenge(t.challengeId);
@@ -169,9 +169,9 @@ function StudentDashboard({ u }: { u: User }) {
                   </div>
                   <p className="text-sm text-[#5d6a62]">{t.projectTitle}</p>
                   <div className="mt-3 space-y-1 text-sm">
-                    <p><span className="text-[#7a857e]">Supervisor:</span> {sup ? sup.name : <span className="text-saffron-700 font-medium">Not assigned</span>}</p>
-                    <p><span className="text-[#7a857e]">Industry:</span> {ch ? ch.title : "—"}</p>
-                    <p><span className="text-[#7a857e]">Members:</span> {t.members.length}/{t.maxSize}</p>
+                    <p><span className="text-[#5f6a63]">Supervisor:</span> {sup ? sup.name : <span className="text-saffron-700 font-medium">Not assigned</span>}</p>
+                    <p><span className="text-[#5f6a63]">Industry:</span> {ch ? ch.title : "—"}</p>
+                    <p><span className="text-[#5f6a63]">Members:</span> {t.members.length}/{t.maxSize}</p>
                   </div>
                   {t.leaderId === u.id && pending > 0 && <p className="mt-3 text-xs font-semibold text-brand-700">{pending} join request{pending > 1 ? "s" : ""} waiting</p>}
                 </Link>
@@ -191,7 +191,7 @@ function StudentDashboard({ u }: { u: User }) {
                 <Link key={p.id} href={`/challenges/${p.challengeId}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
                   <div className="min-w-0">
                     <p className="font-medium truncate">{c?.title}</p>
-                    <p className="text-xs text-[#7a857e]">{getTeam(p.teamId)?.name} · {getUser(c?.companyId)?.name} · {timeAgo(p.createdAt)}</p>
+                    <p className="text-xs text-[#5f6a63]">{getTeam(p.teamId)?.name} · {getUser(c?.companyId)?.name} · {timeAgo(p.createdAt)}</p>
                   </div>
                   <StatusChip status={p.status} />
                 </Link>
@@ -203,8 +203,8 @@ function StudentDashboard({ u }: { u: User }) {
 
       <section className="mt-8">
         <h2 className="text-xl font-bold mb-1">Recommended for you</h2>
-        <p className="text-sm text-[#66726b] mb-3">Ranked by how well your skills and interests match each challenge.</p>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <p className="text-sm text-[#5f6a63] mb-3">Ranked by how well your skills and interests match each challenge.</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {recommended.map(({ c }) => <ChallengeCard key={c.id} c={c} />)}
         </div>
       </section>
@@ -244,7 +244,7 @@ function FacultyDashboard({ u }: { u: User }) {
                 <div key={s.id} className="card p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link href={`/teams/${t.id}`} className="font-semibold text-lg hover:text-brand-700">{t.name}</Link>
-                    <span className="text-xs text-[#7a857e]">{timeAgo(s.createdAt)}</span>
+                    <span className="text-xs text-[#5f6a63]">{timeAgo(s.createdAt)}</span>
                   </div>
                   <p className="text-sm text-[#5d6a62]">{t.projectTitle} · {t.members.length} members · {unis.join(", ")}</p>
                   {ch && <p className="text-sm mt-1"><span className="chip chip-saffron">Industry</span> {ch.title}</p>}
@@ -267,7 +267,7 @@ function FacultyDashboard({ u }: { u: User }) {
         {teams.length === 0 ? (
           <EmptyState title="No teams yet" />
         ) : (
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {teams.map((t) => (
               <Link key={t.id} href={`/teams/${t.id}`} className="card p-5 hover:border-brand-500">
                 <p className="font-semibold text-lg">{t.name}</p>
@@ -322,7 +322,7 @@ function CompanyDashboard({ u }: { u: User }) {
               <Link key={p.id} href={`/challenges/${p.challengeId}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
                 <div className="min-w-0">
                   <p className="font-medium">{getTeam(p.teamId)?.name}</p>
-                  <p className="text-xs text-[#7a857e] truncate">for “{getChallenge(p.challengeId)?.title}” · {timeAgo(p.createdAt)}</p>
+                  <p className="text-xs text-[#5f6a63] truncate">for “{getChallenge(p.challengeId)?.title}” · {timeAgo(p.createdAt)}</p>
                 </div>
                 <span className="btn btn-secondary btn-sm">Review</span>
               </Link>
@@ -341,7 +341,7 @@ function CompanyDashboard({ u }: { u: User }) {
               <Link key={q.id} href={`/marketplace/${q.projectId}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
                 <div className="min-w-0">
                   <p className="font-medium">{db.projects.find((p) => p.id === q.projectId)?.title} · {INQUIRY_LABELS[q.kind]}</p>
-                  <p className="text-xs text-[#7a857e]">{timeAgo(q.createdAt)}{q.agreement && !q.agreement.signedAt ? " · agreement in progress" : ""}</p>
+                  <p className="text-xs text-[#5f6a63]">{timeAgo(q.createdAt)}{q.agreement && !q.agreement.signedAt ? " · agreement in progress" : ""}</p>
                 </div>
                 <StatusChip status={q.agreement?.signedAt ? "signed" : q.status} />
               </Link>
@@ -358,7 +358,7 @@ function CompanyDashboard({ u }: { u: User }) {
         {mine.length === 0 ? (
           <EmptyState title="You haven't posted a challenge yet" action={<Link href="/challenges/new" className="btn btn-primary">Post your first challenge</Link>} />
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {mine.map((c) => <ChallengeCard key={c.id} c={c} />)}
           </div>
         )}
@@ -406,7 +406,7 @@ function UniversityDashboard({ u }: { u: User }) {
                 <Avatar user={x} size={34} />
                 <div className="flex-1 min-w-0">
                   <p className="font-medium">{x.name} <RoleChip role={x.role} /></p>
-                  <p className="text-xs text-[#7a857e]">{x.email}</p>
+                  <p className="text-xs text-[#5f6a63]">{x.email}</p>
                 </div>
                 <button className="btn btn-primary btn-sm" disabled={!u.verified} onClick={() => setUserVerified(x.id, true)}>Verify</button>
               </div>
@@ -427,7 +427,7 @@ function UniversityDashboard({ u }: { u: User }) {
                 <Link key={t.id} href={p ? `/workspace/${p.id}` : `/teams/${t.id}`} className="flex items-center justify-between gap-3 p-4 hover:bg-[#faf9f5]">
                   <div className="min-w-0">
                     <p className="font-medium">{t.name} — {t.projectTitle}</p>
-                    <p className="text-xs text-[#7a857e]">Supervisor: {getUser(t.supervisorId)?.name ?? "none"}{t.challengeId ? ` · Industry: ${getUser(db.challenges.find((c) => c.id === t.challengeId)?.companyId)?.name}` : ""}</p>
+                    <p className="text-xs text-[#5f6a63]">Supervisor: {getUser(t.supervisorId)?.name ?? "none"}{t.challengeId ? ` · Industry: ${getUser(db.challenges.find((c) => c.id === t.challengeId)?.companyId)?.name}` : ""}</p>
                   </div>
                   {p ? <StatusChip status={p.status} /> : <span className="chip">Forming</span>}
                 </Link>
@@ -506,7 +506,7 @@ function Upcoming({ u }: { u: User }) {
     <section className="card p-5 sm:p-6 mb-8">
       <div className="flex items-center justify-between gap-3 mb-3">
         <h2 className="text-lg font-bold">Coming up</h2>
-        <span className="text-xs text-[#8a948d]">Milestones, meetings and deadlines</span>
+        <span className="text-xs text-[#636e67]">Milestones, meetings and deadlines</span>
       </div>
       <ul className="divide-y divide-[#f1eee5]">
         {next.map((i) => {
@@ -518,9 +518,9 @@ function Upcoming({ u }: { u: User }) {
                 <span className={`chip ${kindCls[i.kind]} shrink-0 hidden sm:inline-flex`}>{i.kind}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium truncate group-hover:text-brand-700">{i.title}</span>
-                  <span className="block text-xs text-[#7a857e] truncate">{i.sub}</span>
+                  <span className="block text-xs text-[#5f6a63] truncate">{i.sub}</span>
                 </span>
-                <span className="text-[#9aa39d] group-hover:text-brand-700" aria-hidden>→</span>
+                <span className="text-[#636e67] group-hover:text-brand-700" aria-hidden>→</span>
               </Link>
             </li>
           );
@@ -560,7 +560,7 @@ function Dashboard() {
             <div className="mt-2 h-1.5 rounded-full bg-[#ece8dc] overflow-hidden">
               <div className="h-full bg-brand-500" style={{ width: `${pct}%` }} />
             </div>
-            <p className="mt-2 text-xs text-[#7a857e] truncate">Add: {missing.join(", ")}</p>
+            <p className="mt-2 text-xs text-[#5f6a63] truncate">Add: {missing.join(", ")}</p>
           </Link>
         )}
       </div>

@@ -90,7 +90,7 @@ export default function TeamDetail() {
         </div>
       </div>
 
-      <div className="mt-6 grid lg:grid-cols-3 gap-6 items-start">
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div className="lg:col-span-2 space-y-6">
           <section className="card p-6">
             <h2 className="text-lg font-bold">Members ({t.members.length}/{t.maxSize})</h2>
@@ -104,7 +104,7 @@ export default function TeamDetail() {
                         {m.user.name}
                       </Link>
                       {m.userId === t.leaderId && <span className="chip chip-saffron ml-2">Lead</span>}
-                      <p className="text-xs text-[#7a857e] truncate">{m.user.university} · {m.user.department}</p>
+                      <p className="text-xs text-[#5f6a63] truncate">{m.user.university} · {m.user.department}</p>
                       <div className="mt-1 flex flex-wrap gap-1">
                         {m.user.skills.slice(0, 4).map((s) => <span key={s} className="chip !text-[10px]">{s}</span>)}
                       </div>
@@ -132,7 +132,7 @@ export default function TeamDetail() {
                 {t.openRoles.map((r, i) => <span key={r + i} className="chip chip-blue !py-1 !px-3">{r}</span>)}
               </div>
             ) : (
-              <p className="mt-2 text-sm text-[#7a857e]">No open roles right now.</p>
+              <p className="mt-2 text-sm text-[#5f6a63]">No open roles right now.</p>
             )}
           </section>
 
@@ -140,7 +140,7 @@ export default function TeamDetail() {
             <section className="card p-6">
               <h2 className="text-lg font-bold">Pending requests & invites</h2>
               {pendingJoin.length === 0 ? (
-                <p className="mt-2 text-sm text-[#7a857e]">Nothing pending.</p>
+                <p className="mt-2 text-sm text-[#5f6a63]">Nothing pending.</p>
               ) : (
                 <ul className="mt-3 space-y-3">
                   {pendingJoin.map((r) => {
@@ -153,7 +153,7 @@ export default function TeamDetail() {
                             <Link href={`/u/${r.userId}`} className="font-semibold hover:text-brand-700">{u?.name}</Link>{" "}
                             {r.kind === "request" ? "wants to join as" : "was invited as"} <b>{r.role}</b>
                           </p>
-                          <p className="text-xs text-[#7a857e]">{u?.university} · {timeAgo(r.createdAt)}</p>
+                          <p className="text-xs text-[#5f6a63]">{u?.university} · {timeAgo(r.createdAt)}</p>
                           {r.message && <p className="mt-1 text-[#4d5a52]">“{r.message}”</p>}
                         </div>
                         {r.kind === "request" ? (
@@ -202,7 +202,7 @@ export default function TeamDetail() {
                 </button>
               </>
             ) : (
-              <p className="mt-1 text-sm text-[#7a857e]">Not active yet.</p>
+              <p className="mt-1 text-sm text-[#5f6a63]">Not active yet.</p>
             )}
           </div>
           <div className="card p-5">
@@ -212,11 +212,11 @@ export default function TeamDetail() {
                 <Avatar user={sup} size={40} />
                 <span>
                   <span className="block font-semibold group-hover:text-brand-700">{sup.name}</span>
-                  <span className="block text-xs text-[#7a857e]">{sup.designation} · {sup.university}</span>
+                  <span className="block text-xs text-[#5f6a63]">{sup.designation} · {sup.university}</span>
                 </span>
               </Link>
             ) : (
-              <div className="mt-2 text-sm text-[#7a857e]">
+              <div className="mt-2 text-sm text-[#5f6a63]">
                 Not assigned yet.
                 {pendingSup.length > 0 && (
                   <ul className="mt-2 space-y-1">
@@ -237,10 +237,10 @@ export default function TeamDetail() {
             {ch ? (
               <Link href={`/challenges/${ch.id}`} className="mt-2 block group">
                 <p className="font-medium group-hover:text-brand-700">{ch.title}</p>
-                <p className="text-xs text-[#7a857e]">{getUser(ch.companyId)?.name}</p>
+                <p className="text-xs text-[#5f6a63]">{getUser(ch.companyId)?.name}</p>
               </Link>
             ) : (
-              <p className="mt-2 text-sm text-[#7a857e]">Not linked to an industry challenge yet.</p>
+              <p className="mt-2 text-sm text-[#5f6a63]">Not linked to an industry challenge yet.</p>
             )}
             {proposals.length > 0 && (
               <ul className="mt-4 pt-3 border-t border-[#efebe0] space-y-2 text-sm">

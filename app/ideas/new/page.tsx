@@ -58,7 +58,7 @@ function NewIdeaForm() {
         <Field label="Description" hint="What problem does it solve, for whom, and what would the final result look like?">
           <textarea className="textarea !min-h-[130px]" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} required />
         </Field>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Category">
             <select className="select" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>
               {CATEGORIES.map((c) => <option key={c}>{c}</option>)}

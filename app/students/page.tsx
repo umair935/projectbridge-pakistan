@@ -36,7 +36,7 @@ export default function StudentsPage() {
   return (
     <Container className="py-12">
       <PageHeader title="Students & talent" subtitle="Discover students across Pakistan by university, skills and real project experience." action={<PeopleTabs current="students" />} />
-      <div className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_auto]">
+      <div className="card p-4 mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
         <input className="input" placeholder="Search by name, skill (e.g. Flutter) or interest…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="select md:w-60" value={uni} onChange={(e) => setUni(e.target.value)} aria-label="University">
           <option value="">All universities</option>
@@ -50,7 +50,7 @@ export default function StudentsPage() {
       {list.length === 0 ? (
         <EmptyState title="No students match" />
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {list.map((u) => {
             const teams = teamsOf(u.id);
             return (
@@ -59,7 +59,7 @@ export default function StudentsPage() {
                   <Avatar user={u} size={46} />
                   <div className="min-w-0">
                     <p className="font-semibold truncate">{u.name}</p>
-                    <p className="text-xs text-[#7a857e] truncate">{u.university}</p>
+                    <p className="text-xs text-[#5f6a63] truncate">{u.university}</p>
                   </div>
                 </div>
                 <p className="text-sm text-[#5d6a62]">{[u.program || u.department, u.semester ? `Semester ${u.semester}` : null].filter(Boolean).join(" · ")}</p>

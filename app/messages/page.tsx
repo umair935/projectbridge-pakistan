@@ -60,7 +60,7 @@ function Inbox() {
 
   return (
     <Container className="py-8 sm:py-10">
-      <div className="card overflow-hidden grid md:grid-cols-[320px_1fr] h-[calc(100vh-9rem)] min-h-[520px]">
+      <div className="card overflow-hidden grid grid-cols-1 md:grid-cols-[320px_1fr] h-[calc(100vh-9rem)] min-h-[520px]">
         {/* list */}
         <aside className={`border-r border-[#ece8dc] flex flex-col min-h-0 ${showThread ? "hidden md:flex" : "flex"}`}>
           <div className="p-4 border-b border-[#ece8dc]">
@@ -69,7 +69,7 @@ function Inbox() {
           </div>
           <ul className="flex-1 overflow-y-auto">
             {filtered.length === 0 && (
-              <li className="p-6 text-sm text-[#7a857e]">
+              <li className="p-6 text-sm text-[#5f6a63]">
                 No conversations yet. Open someone&apos;s profile and press <b>Message</b> to start one.
               </li>
             )}
@@ -91,9 +91,9 @@ function Inbox() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
                         <span className={`truncate text-sm ${unread ? "font-bold" : "font-semibold"}`}>{o?.name}</span>
-                        <span className="text-[11px] text-[#8a948d] shrink-0">{last ? timeAgo(last.createdAt) : ""}</span>
+                        <span className="text-[11px] text-[#636e67] shrink-0">{last ? timeAgo(last.createdAt) : ""}</span>
                       </span>
-                      <span className={`block truncate text-xs ${unread ? "text-ink font-medium" : "text-[#7a857e]"}`}>
+                      <span className={`block truncate text-xs ${unread ? "text-ink font-medium" : "text-[#5f6a63]"}`}>
                         {last ? `${last.authorId === user.id ? "You: " : ""}${last.text}` : "No messages yet"}
                       </span>
                     </span>
@@ -114,19 +114,19 @@ function Inbox() {
                 <Avatar user={other} size={36} />
                 <div className="min-w-0 flex-1">
                   <Link href={`/u/${other.id}`} className="font-semibold hover:text-brand-700 truncate block">{other.name}</Link>
-                  <p className="text-xs text-[#7a857e] truncate">{other.university ?? other.industry ?? ""}</p>
+                  <p className="text-xs text-[#5f6a63] truncate">{other.university ?? other.industry ?? ""}</p>
                 </div>
                 <RoleChip role={other.role} />
               </header>
               <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-3 bg-[#fcfbf8]">
-                {!convo && <p className="text-center text-sm text-[#7a857e] py-8">Say hello to {other.name}. Keep it short and specific.</p>}
+                {!convo && <p className="text-center text-sm text-[#5f6a63] py-8">Say hello to {other.name}. Keep it short and specific.</p>}
                 {convo?.messages.map((m, i) => {
                   const mine = m.authorId === user.id;
                   const prev = convo.messages[i - 1];
                   const showTime = !prev || new Date(m.createdAt).getTime() - new Date(prev.createdAt).getTime() > 60 * 60 * 1000;
                   return (
                     <div key={m.id}>
-                      {showTime && <p className="text-center text-[11px] text-[#9aa39d] my-3">{new Date(m.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</p>}
+                      {showTime && <p className="text-center text-[11px] text-[#636e67] my-3">{new Date(m.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</p>}
                       <div className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                         <p className={`max-w-[78%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${mine ? "bg-brand-600 text-white rounded-br-md" : "bg-white border border-[#ece8dc] rounded-bl-md"}`}>{m.text}</p>
                       </div>
@@ -159,7 +159,7 @@ function Inbox() {
             <div className="flex-1 grid place-items-center text-center p-8">
               <div>
                 <p className="font-display text-lg font-semibold">Select a conversation</p>
-                <p className="text-sm text-[#7a857e] mt-1">Or open a profile and press Message.</p>
+                <p className="text-sm text-[#5f6a63] mt-1">Or open a profile and press Message.</p>
               </div>
             </div>
           )}

@@ -34,7 +34,7 @@ function Overview({ p, go }: { p: Project; go: (t: Tab) => void }) {
   const upcoming = p.meetings.filter((m) => new Date(m.at).getTime() > Date.now());
 
   return (
-    <div className="grid lg:grid-cols-3 gap-6 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
       <div className="lg:col-span-2 space-y-6">
         <section className="card p-6">
           <div className="flex items-center justify-between">
@@ -51,13 +51,13 @@ function Overview({ p, go }: { p: Project; go: (t: Tab) => void }) {
                   {m.status === "approved" ? "✓" : i + 1}
                 </span>
                 <span className="flex-1">{m.title}</span>
-                <span className="text-xs text-[#7a857e]">{formatDate(m.due)}</span>
+                <span className="text-xs text-[#5f6a63]">{formatDate(m.due)}</span>
                 <StatusChip status={m.status} />
               </li>
             ))}
           </ol>
         </section>
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <button onClick={() => go("tasks")} className="card p-5 text-left hover:border-brand-500">
             <p className="font-display text-2xl font-bold text-brand-700">{doneTasks}/{p.tasks.length}</p>
             <p className="text-sm text-[#5d6a62]">Tasks done</p>
@@ -83,7 +83,7 @@ function Overview({ p, go }: { p: Project; go: (t: Tab) => void }) {
       <aside className="space-y-4">
         <div className="card p-5 space-y-4 text-sm">
           <div>
-            <p className="text-xs text-[#8a948d]">Team</p>
+            <p className="text-xs text-[#636e67]">Team</p>
             <Link href={`/teams/${team.id}`} className="font-semibold hover:text-brand-700">{team.name}</Link>
             <div className="mt-2 flex -space-x-2">
               {team.members.map((m) => (
@@ -92,28 +92,28 @@ function Overview({ p, go }: { p: Project; go: (t: Tab) => void }) {
             </div>
           </div>
           <div>
-            <p className="text-xs text-[#8a948d]">Faculty supervisor</p>
+            <p className="text-xs text-[#636e67]">Faculty supervisor</p>
             <p className="font-semibold">{sup?.name ?? "—"}</p>
           </div>
           <div>
-            <p className="text-xs text-[#8a948d]">Industry mentor</p>
+            <p className="text-xs text-[#636e67]">Industry mentor</p>
             {ch ? (
               <Link href={`/challenges/${ch.id}`} className="font-semibold hover:text-brand-700">{company?.name}</Link>
             ) : (
-              <p className="text-[#7a857e]">Academic project (no industry partner)</p>
+              <p className="text-[#5f6a63]">Academic project (no industry partner)</p>
             )}
           </div>
         </div>
         <div className="card p-5">
           <h3 className="font-semibold">Upcoming meetings</h3>
           {upcoming.length === 0 ? (
-            <p className="mt-2 text-sm text-[#7a857e]">None scheduled.</p>
+            <p className="mt-2 text-sm text-[#5f6a63]">None scheduled.</p>
           ) : (
             <ul className="mt-2 space-y-2 text-sm">
               {upcoming.slice(0, 3).map((m) => (
                 <li key={m.id}>
                   <p className="font-medium">{m.title}</p>
-                  <p className="text-xs text-[#7a857e]">{new Date(m.at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</p>
+                  <p className="text-xs text-[#5f6a63]">{new Date(m.at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</p>
                 </li>
               ))}
             </ul>
@@ -159,7 +159,7 @@ function Milestones({ p, access }: { p: Project; access: ProjectAccess }) {
               <StatusChip status={m.status} />
             </div>
           </div>
-          <p className="mt-2 text-xs text-[#7a857e]">Due {formatDate(m.due)}{m.submittedAt ? ` · submitted ${timeAgo(m.submittedAt)}` : ""}</p>
+          <p className="mt-2 text-xs text-[#5f6a63]">Due {formatDate(m.due)}{m.submittedAt ? ` · submitted ${timeAgo(m.submittedAt)}` : ""}</p>
           {m.submissionNote && <p className="mt-3 text-sm rounded-[10px] bg-[#f3f1ea] p-3"><b>Submission:</b> {m.submissionNote}</p>}
           {m.reviewNote && (
             <p className={`mt-2 text-sm rounded-[10px] p-3 ${m.status === "changes" ? "bg-[#fef3f2] text-[#912018]" : "bg-brand-50 text-brand-800"}`}>
@@ -248,7 +248,7 @@ function Tasks({ p, access }: { p: Project; access: ProjectAccess }) {
     <div>
       {canEdit && (
         <form
-          className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_180px_200px_150px_auto] items-end"
+          className="card p-4 mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_180px_200px_150px_auto] items-end"
           onSubmit={(e) => {
             e.preventDefault();
             if (handle(store.addTask(p.id, { title: form.title, assigneeId: form.assigneeId || undefined, milestoneId: form.milestoneId || undefined, due: form.due || undefined }), "Task added."))
@@ -273,13 +273,13 @@ function Tasks({ p, access }: { p: Project; access: ProjectAccess }) {
         </form>
       )}
       {msg?.kind === "error" && <div className="mb-4"><Alert>{msg.text}</Alert></div>}
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {COLUMNS.map((col) => {
           const tasks = p.tasks.filter((t) => t.status === col.id);
           return (
             <div key={col.id} className="rounded-[14px] bg-[#efece2]/60 p-3">
               <p className="px-1 pb-2 text-sm font-semibold flex justify-between">
-                {col.label} <span className="text-[#7a857e]">{tasks.length}</span>
+                {col.label} <span className="text-[#5f6a63]">{tasks.length}</span>
               </p>
               <div className="space-y-2">
                 {tasks.map((t) => {
@@ -287,11 +287,11 @@ function Tasks({ p, access }: { p: Project; access: ProjectAccess }) {
                   const ms = p.milestones.find((m) => m.id === t.milestoneId);
                   return (
                     <div key={t.id} className="card p-3">
-                      <p className={`text-sm font-medium ${t.status === "done" ? "line-through text-[#7a857e]" : ""}`}>{t.title}</p>
-                      {ms && <p className="text-[11px] text-[#7a857e] mt-0.5">{ms.title}</p>}
+                      <p className={`text-sm font-medium ${t.status === "done" ? "line-through text-[#5f6a63]" : ""}`}>{t.title}</p>
+                      {ms && <p className="text-[11px] text-[#5f6a63] mt-0.5">{ms.title}</p>}
                       <div className="mt-2 flex items-center gap-2">
-                        {a ? <Avatar user={a} size={22} /> : <span className="text-[11px] text-[#9aa39d]">Unassigned</span>}
-                        {t.due && <span className="text-[11px] text-[#7a857e]">{formatDate(t.due)}</span>}
+                        {a ? <Avatar user={a} size={22} /> : <span className="text-[11px] text-[#636e67]">Unassigned</span>}
+                        {t.due && <span className="text-[11px] text-[#5f6a63]">{formatDate(t.due)}</span>}
                         {canEdit && (
                           <span className="ml-auto flex gap-1">
                             {col.id !== "todo" && (
@@ -307,7 +307,7 @@ function Tasks({ p, access }: { p: Project; access: ProjectAccess }) {
                     </div>
                   );
                 })}
-                {tasks.length === 0 && <p className="text-xs text-[#9aa39d] px-1 py-3">No tasks</p>}
+                {tasks.length === 0 && <p className="text-xs text-[#636e67] px-1 py-3">No tasks</p>}
               </div>
             </div>
           );
@@ -344,7 +344,7 @@ function Files({ p, access }: { p: Project; access: ProjectAccess }) {
         <div className="card p-4 space-y-3">
           {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
           <form
-            className="grid gap-3 md:grid-cols-[1fr_1.4fr_auto] items-end"
+            className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_1.4fr_auto] items-end"
             onSubmit={(e) => {
               e.preventDefault();
               if (handle(store.addFile(p.id, { name, url, kind: "link" }), "Link shared.")) {
@@ -358,7 +358,7 @@ function Files({ p, access }: { p: Project; access: ProjectAccess }) {
             <button className="btn btn-primary">Share link</button>
           </form>
           <div className="flex items-center gap-3 text-sm">
-            <span className="text-[#7a857e]">or</span>
+            <span className="text-[#5f6a63]">or</span>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => fileInput.current?.click()}>Upload a small file (≤ 400 KB)</button>
             <input ref={fileInput} type="file" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
           </div>
@@ -379,7 +379,7 @@ function Files({ p, access }: { p: Project; access: ProjectAccess }) {
                   <a href={f.url} target="_blank" rel="noreferrer" download={f.kind === "upload" ? f.name : undefined} className="font-medium hover:text-brand-700 truncate block">
                     {f.name}
                   </a>
-                  <p className="text-xs text-[#7a857e]">
+                  <p className="text-xs text-[#5f6a63]">
                     {by?.name} · {timeAgo(f.createdAt)}
                     {f.size ? ` · ${Math.round(f.size / 1024)} KB` : ""}
                   </p>
@@ -409,7 +409,7 @@ function Discussion({ p, access }: { p: Project; access: ProjectAccess }) {
   return (
     <div className="card flex flex-col h-[60vh] min-h-[420px]">
       <div className="flex-1 overflow-y-auto p-5 space-y-4">
-        {p.messages.length === 0 && <p className="text-sm text-center text-[#7a857e] py-10">Start the conversation with your team, supervisor and mentor.</p>}
+        {p.messages.length === 0 && <p className="text-sm text-center text-[#5f6a63] py-10">Start the conversation with your team, supervisor and mentor.</p>}
         {p.messages.map((m) => {
           const a = store.getUser(m.authorId);
           const mine = m.authorId === store.user?.id;
@@ -417,7 +417,7 @@ function Discussion({ p, access }: { p: Project; access: ProjectAccess }) {
             <div key={m.id} className={`flex gap-3 ${mine ? "flex-row-reverse" : ""}`}>
               <Avatar user={a} size={32} />
               <div className={`max-w-[75%] ${mine ? "text-right" : ""}`}>
-                <p className="text-xs text-[#7a857e]">{a?.name} · {timeAgo(m.createdAt)}</p>
+                <p className="text-xs text-[#5f6a63]">{a?.name} · {timeAgo(m.createdAt)}</p>
                 <p className={`mt-1 inline-block text-left rounded-[12px] px-3 py-2 text-sm ${mine ? "bg-brand-600 text-white" : "bg-[#f3f1ea]"}`}>{m.text}</p>
               </div>
             </div>
@@ -450,7 +450,7 @@ function Meetings({ p, access }: { p: Project; access: ProjectAccess }) {
   const canEdit = access === "member" || access === "supervisor" || access === "industry";
 
   return (
-    <div className="grid lg:grid-cols-[1fr_340px] gap-6 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6 items-start">
       <div className="space-y-3">
         {p.meetings.length === 0 && <EmptyState title="No meetings yet" />}
         {p.meetings.map((m) => {
@@ -539,7 +539,7 @@ function FeedbackTab({ p, access }: { p: Project; access: ProjectAccess }) {
               <div>
                 <p className="text-sm">
                   <b>{a?.name}</b> <span className={`chip ${f.kind === "industry" ? "chip-saffron" : "chip-brand"}`}>{f.kind === "industry" ? "Industry" : "Supervisor"}</span>
-                  <span className="text-xs text-[#7a857e] ml-2">{timeAgo(f.createdAt)}</span>
+                  <span className="text-xs text-[#5f6a63] ml-2">{timeAgo(f.createdAt)}</span>
                 </p>
                 <p className="mt-1 text-[#36443c]">{f.text}</p>
               </div>
@@ -565,16 +565,16 @@ function EvaluationTab({ p, access }: { p: Project; access: ProjectAccess }) {
   const pendingMilestones = p.milestones.filter((m) => m.status !== "approved").length;
 
   return (
-    <div className="grid md:grid-cols-2 gap-6 items-start">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
       <section className="card p-6">
         <h2 className="text-lg font-bold">1. Industry evaluation</h2>
         {!ch ? (
-          <p className="mt-2 text-sm text-[#7a857e]">Not required — this is an academic project without an industry partner.</p>
+          <p className="mt-2 text-sm text-[#5f6a63]">Not required — this is an academic project without an industry partner.</p>
         ) : ev.industry ? (
           <div className="mt-3">
             <Stars value={ev.industry.rating} />
             <p className="mt-2 text-sm">{ev.industry.comment}</p>
-            <p className="mt-2 text-xs text-[#7a857e]">{store.getUser(ev.industry.by)?.name} · {formatDate(ev.industry.at)}</p>
+            <p className="mt-2 text-xs text-[#5f6a63]">{store.getUser(ev.industry.by)?.name} · {formatDate(ev.industry.at)}</p>
           </div>
         ) : access === "industry" ? (
           <form
@@ -595,7 +595,7 @@ function EvaluationTab({ p, access }: { p: Project; access: ProjectAccess }) {
             <button className="btn btn-primary">Submit industry evaluation</button>
           </form>
         ) : (
-          <p className="mt-2 text-sm text-[#7a857e]">Waiting for {store.getUser(ch.companyId)?.name}.</p>
+          <p className="mt-2 text-sm text-[#5f6a63]">Waiting for {store.getUser(ch.companyId)?.name}.</p>
         )}
       </section>
 
@@ -605,7 +605,7 @@ function EvaluationTab({ p, access }: { p: Project; access: ProjectAccess }) {
           <div className="mt-3">
             <p className="font-display text-4xl font-bold text-brand-700">{ev.academic.grade} <span className="text-lg text-[#5d6a62]">({ev.academic.marks}/100)</span></p>
             <p className="mt-2 text-sm">{ev.academic.comment}</p>
-            <p className="mt-2 text-xs text-[#7a857e]">{store.getUser(ev.academic.by)?.name} · {formatDate(ev.academic.at)}</p>
+            <p className="mt-2 text-xs text-[#5f6a63]">{store.getUser(ev.academic.by)?.name} · {formatDate(ev.academic.at)}</p>
           </div>
         ) : access === "supervisor" ? (
           <form
@@ -628,7 +628,7 @@ function EvaluationTab({ p, access }: { p: Project; access: ProjectAccess }) {
             <button className="btn btn-primary">Complete final evaluation</button>
           </form>
         ) : (
-          <p className="mt-2 text-sm text-[#7a857e]">The faculty supervisor completes this after all milestones{ch ? " and the industry evaluation" : ""}.</p>
+          <p className="mt-2 text-sm text-[#5f6a63]">The faculty supervisor completes this after all milestones{ch ? " and the industry evaluation" : ""}.</p>
         )}
       </section>
       {msg && <div className="md:col-span-2"><Alert kind={msg.kind}>{msg.text}</Alert></div>}
@@ -675,7 +675,7 @@ function ListingTab({ p }: { p: Project }) {
       <Field label="Tagline" hint="One line that sells the result, ideally with a number.">
         <input className="input" value={f.tagline} onChange={(e) => setF({ ...f, tagline: e.target.value })} />
       </Field>
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Demo link"><input className="input" value={f.demoUrl} onChange={(e) => setF({ ...f, demoUrl: e.target.value })} placeholder="Video or live demo" /></Field>
         <Field label="Code repository"><input className="input" value={f.repoUrl} onChange={(e) => setF({ ...f, repoUrl: e.target.value })} placeholder="Optional" /></Field>
         <Field label="Sale price (PKR)" hint="0 = not for sale"><input className="input" type="number" min={0} step={10000} value={f.salePrice} onChange={(e) => setF({ ...f, salePrice: Number(e.target.value) })} /></Field>
@@ -686,7 +686,7 @@ function ListingTab({ p }: { p: Project }) {
         <label className="flex items-center gap-2"><input type="checkbox" className="h-4 w-4 accent-[#157049]" checked={f.openToHire} onChange={(e) => setF({ ...f, openToHire: e.target.checked })} /> Team open to job offers</label>
         <label className="flex items-center gap-2"><input type="checkbox" className="h-4 w-4 accent-[#157049]" checked={f.published} onChange={(e) => setF({ ...f, published: e.target.checked })} /> Visible on marketplace</label>
       </div>
-      <p className="text-xs text-[#7a857e]">
+      <p className="text-xs text-[#5f6a63]">
         Preview: {f.salePrice ? `Buy for ${formatPKR(f.salePrice)}` : "Not for sale"} · {f.licensePrice ? `License ${formatPKR(f.licensePrice)}/yr` : "No licensing"}
       </p>
       <button className="btn btn-primary">Save listing</button>

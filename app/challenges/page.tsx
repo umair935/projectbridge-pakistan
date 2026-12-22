@@ -51,7 +51,7 @@ export default function ChallengesPage() {
         }
       />
 
-      <div className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto] items-center">
+      <div className="card p-4 mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto_auto_auto] items-center">
         <input className="input" placeholder="Search by title, company or technology…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="select md:w-44" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
           <option value="">All categories</option>
@@ -74,11 +74,12 @@ export default function ChallengesPage() {
         </label>
       </div>
 
-      <p className="text-sm text-[#66726b] mb-4">{list.length} challenge{list.length === 1 ? "" : "s"}</p>
+      <h2 className="sr-only">Results</h2>
+      <p className="text-sm text-[#5f6a63] mb-4">{list.length} challenge{list.length === 1 ? "" : "s"}</p>
       {list.length === 0 ? (
         <EmptyState title="No challenges match your filters" text="Try clearing the search or picking another category." />
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {list.map((c) => <ChallengeCard key={c.id} c={c} />)}
         </div>
       )}

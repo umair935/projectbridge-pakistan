@@ -104,10 +104,10 @@ export default function CertificatePage() {
               </div>
             )}
           </div>
-          <p className="mt-10 text-[11px] text-[#8a948d] font-mono">Certificate no. {certNo} · Verify at projectbridge-pakistan.vercel.app/certificate/{p.id}</p>
+          <p className="mt-10 text-[11px] text-[#636e67] font-mono">Certificate no. {certNo} · Verify at projectbridge-pakistan.vercel.app/certificate/{p.id}</p>
         </div>
       </article>
-      <p className="no-print mt-4 text-center text-xs text-[#8a948d]">Demo certificate generated from ProjectBridge demo data.</p>
+      <p className="no-print mt-4 text-center text-xs text-[#636e67]">Demo certificate generated from ProjectBridge demo data.</p>
     </Container>
   );
 }

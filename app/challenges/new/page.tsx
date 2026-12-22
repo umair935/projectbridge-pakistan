@@ -48,7 +48,7 @@ function NewChallengeForm() {
         <Field label="Challenge title">
           <input className="input" value={f.title} onChange={(e) => set("title", e.target.value)} required placeholder="e.g. AI-based fabric defect detection" />
         </Field>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Category">
             <select className="select" value={f.category} onChange={(e) => set("category", e.target.value)}>
               {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
@@ -70,7 +70,7 @@ function NewChallengeForm() {
         <Field label="Expected solution & deliverables">
           <textarea className="textarea" value={f.deliverables} onChange={(e) => set("deliverables", e.target.value)} required />
         </Field>
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Field label="Duration (months)">
             <input className="input" type="number" min={1} max={12} value={f.durationMonths} onChange={(e) => set("durationMonths", Number(e.target.value))} />
           </Field>
@@ -84,7 +84,7 @@ function NewChallengeForm() {
         <Field label="Preferred universities or disciplines (optional)">
           <input className="input" value={f.preferredDisciplines} onChange={(e) => set("preferredDisciplines", e.target.value)} placeholder="e.g. CS, Electrical" />
         </Field>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Intellectual property terms">
             <select className="select" value={f.ipTerms} onChange={(e) => set("ipTerms", e.target.value as IpTerms)}>
               {(Object.keys(IP_LABELS) as IpTerms[]).map((k) => <option key={k} value={k}>{IP_LABELS[k]}</option>)}

@@ -107,7 +107,7 @@ function Admin() {
               </div>
             ))}
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <section className="card p-6 space-y-3">
               <h2 className="font-bold">Students by university</h2>
               {stats.byUni.map(([u, n]) => <Bar key={u} label={u} value={n} max={stats.byUni[0]?.[1] ?? 1} />)}
@@ -130,7 +130,7 @@ function Admin() {
                 <Avatar user={u} size={38} />
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold">{u.name} <RoleChip role={u.role} /></p>
-                  <p className="text-xs text-[#7a857e]">{u.email} · {u.university ?? u.industry ?? ""} · joined {timeAgo(u.createdAt)}</p>
+                  <p className="text-xs text-[#5f6a63]">{u.email} · {u.university ?? u.industry ?? ""} · joined {timeAgo(u.createdAt)}</p>
                 </div>
                 <div className="flex gap-2">
                   <Link href={`/u/${u.id}`} className="btn btn-ghost btn-sm">View</Link>
@@ -144,7 +144,7 @@ function Admin() {
 
       {tab === "users" && (
         <>
-          <div className="card p-4 mb-4 grid gap-3 md:grid-cols-[1fr_auto]">
+          <div className="card p-4 mb-4 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
             <input className="input" placeholder="Search name, email or university…" value={q} onChange={(e) => setQ(e.target.value)} />
             <select className="select md:w-44" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value as "" | Role)}>
               <option value="">All roles</option>
@@ -160,7 +160,7 @@ function Admin() {
                     <Link href={`/u/${u.id}`} className="hover:text-brand-700">{u.name}</Link> <RoleChip role={u.role} /> <VerifiedBadge verified={u.verified} />
                     {u.suspended && <span className="chip chip-red">Suspended</span>}
                   </p>
-                  <p className="text-xs text-[#7a857e] truncate">{u.email}</p>
+                  <p className="text-xs text-[#5f6a63] truncate">{u.email}</p>
                 </div>
                 {u.role !== "admin" && (
                   <div className="flex gap-2">
@@ -177,7 +177,7 @@ function Admin() {
       )}
 
       {tab === "content" && (
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <section>
             <h2 className="font-bold mb-3">Industry challenges</h2>
             <div className="card divide-y divide-[#efebe0]">
@@ -185,7 +185,7 @@ function Admin() {
                 <div key={c.id} className="p-4 flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <Link href={`/challenges/${c.id}`} className="font-medium hover:text-brand-700 block truncate">{c.title}</Link>
-                    <p className="text-xs text-[#7a857e]">{getUser(c.companyId)?.name} · <StatusChip status={c.status} /> {c.hidden && <span className="chip chip-red">Hidden</span>}</p>
+                    <p className="text-xs text-[#5f6a63]">{getUser(c.companyId)?.name} · <StatusChip status={c.status} /> {c.hidden && <span className="chip chip-red">Hidden</span>}</p>
                   </div>
                   <button className="btn btn-ghost btn-sm" onClick={() => store.setChallengeHidden(c.id, !c.hidden)}>{c.hidden ? "Unhide" : "Hide"}</button>
                 </div>
@@ -199,7 +199,7 @@ function Admin() {
                 <div key={i.id} className="p-4 flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <Link href={`/ideas/${i.id}`} className="font-medium hover:text-brand-700 block truncate">{i.title}</Link>
-                    <p className="text-xs text-[#7a857e]">{getUser(i.authorId)?.name} {i.hidden && <span className="chip chip-red">Hidden</span>}</p>
+                    <p className="text-xs text-[#5f6a63]">{getUser(i.authorId)?.name} {i.hidden && <span className="chip chip-red">Hidden</span>}</p>
                   </div>
                   <button className="btn btn-ghost btn-sm" onClick={() => store.setIdeaHidden(i.id, !i.hidden)}>{i.hidden ? "Unhide" : "Hide"}</button>
                 </div>
@@ -226,7 +226,7 @@ function Admin() {
                     <StatusChip status={r.status} />
                   </div>
                   <p className="mt-2 text-sm">“{r.reason}”</p>
-                  <p className="text-xs text-[#7a857e] mt-1">Reported by {getUser(r.reporterId)?.name} · {timeAgo(r.createdAt)}</p>
+                  <p className="text-xs text-[#5f6a63] mt-1">Reported by {getUser(r.reporterId)?.name} · {timeAgo(r.createdAt)}</p>
                   {r.resolution && <p className="mt-2 text-sm rounded-[10px] bg-[#f3f1ea] p-2"><b>Resolution:</b> {r.resolution}</p>}
                   {r.status === "open" && (
                     <div className="mt-3 flex flex-col sm:flex-row gap-2">

@@ -1,0 +1,66 @@
+name: Full QA
+
+on:
+  push:
+    branches: [qa]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund playwright@1 @axe-core/playwright@4
+      - run: npx playwright install --with-deps chromium firefox webkit > /dev/null
+      - name: Build
+        run: npm run build 2>&1 | tee build.log
+      - name: Start server
+        run: |
+          (npm start > server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:3000 > /dev/null && break; sleep 2; done
+      - name: Full suite (Chromium)
+        run: OUT=qa-report node tests/full.mjs 2>&1 | tee qa-full.log
+      - name: Cross-browser smoke
+        run: |
+          for b in chromium firefox webkit; do
+            BROWSER=$b node tests/smoke.mjs > smoke-$b.log 2>&1 || true
+            echo "$b: $(tail -1 smoke-$b.log)"
+          done
+      - name: Lighthouse
+        run: |
+          mkdir -p qa-report/lighthouse
+          for p in "" challenges marketplace/pr_agri insights; do
+            name=$(echo "home$p" | tr '/' '_')
+            npx --yes lighthouse@12 "http://localhost:3000/$p" --quiet --chrome-flags="--headless=new --no-sandbox" \
+              --only-categories=performance,accessibility,best-practices,seo --output=json \
+              --output-path="qa-report/lighthouse/$name.json" || true
+          done
+          node -e '
+            const fs=require("fs");const d="qa-report/lighthouse";let out="| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |\n|---|---|---|---|---|---|---|---|\n";
+            for (const f of fs.readdirSync(d)) { try { const j=JSON.parse(fs.readFileSync(d+"/"+f)); const c=j.categories, a=j.audits;
+              out+=`| ${f.replace(".json","")} | ${Math.round(c.performance.score*100)} | ${Math.round(c.accessibility.score*100)} | ${Math.round(c["best-practices"].score*100)} | ${Math.round(c.seo.score*100)} | ${a["largest-contentful-paint"].displayValue} | ${a["total-blocking-time"].displayValue} | ${a["cumulative-layout-shift"].displayValue} |\n`;
+              const fails=Object.values(a).filter(x=>x.score!==null&&x.score<0.9&&x.scoreDisplayMode==="binary").map(x=>x.id); out+=`<!-- ${f}: ${fails.join(", ")} -->\n`;
+            } catch(e) { out+=`| ${f} | error | | | | | | |\n`; } }
+            fs.writeFileSync("qa-report/lighthouse.md", out); console.log(out);'
+          rm -f qa-report/lighthouse/*.json.tmp
+      - name: Collect bundle sizes
+        run: grep -E "^(├|└|┌|│|○|ƒ|λ|  )" build.log | head -60 > qa-report/build-routes.txt || true
+      - name: Publish report to the qa-report branch
+        if: always()
+        run: |
+          cp qa-full.log smoke-*.log server.log qa-report/ 2>/dev/null || true
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("qa-report/lighthouse")){const p="qa-report/lighthouse/"+f;const j=JSON.parse(fs.readFileSync(p));delete j.audits["screenshot-thumbnails"];delete j.audits["final-screenshot"];delete j.audits["full-page-screenshot"];delete j.fullPageScreenshot;fs.writeFileSync(p,JSON.stringify(j));}' || true
+          echo '{"git":{"deploymentEnabled":false}}' > qa-report/vercel.json
+          cd qa-report
+          git init -q && git checkout -q -b qa-report
+          git add -A
+          git -c user.name="qa-bot" -c user.email="qa-bot@users.noreply.github.com" commit -q -m "QA report for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" qa-report

@@ -87,13 +87,13 @@ export default function InsightsPage() {
         <div className="px-6 pt-6 pb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold">University leaderboard</h2>
-            <p className="text-sm text-[#66726b] mt-1">Score = teams × 1 + industry-sponsored teams × 3 + completed projects × 5.</p>
+            <p className="text-sm text-[#5f6a63] mt-1">Score = teams × 1 + industry-sponsored teams × 3 + completed projects × 5.</p>
           </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase tracking-wider text-[#8a948d] bg-[#faf9f5] border-y border-[#ece8dc]">
+              <tr className="text-left text-[11px] uppercase tracking-wider text-[#636e67] bg-[#faf9f5] border-y border-[#ece8dc]">
                 <th className="py-2.5 pl-6 pr-3 font-semibold w-12">#</th>
                 <th className="py-2.5 px-3 font-semibold">University</th>
                 <th className="py-2.5 px-3 font-semibold text-right">Students</th>
@@ -109,7 +109,7 @@ export default function InsightsPage() {
                 return (
                   <tr key={name} className="border-b border-[#f1eee5] last:border-0 hover:bg-[#faf9f5]">
                     <td className="py-3 pl-6 pr-3">
-                      <span className={`inline-grid place-items-center w-7 h-7 rounded-full text-xs font-bold ${i === 0 ? "bg-saffron-500 text-white" : i < 3 ? "bg-brand-50 text-brand-700" : "text-[#7a857e]"}`}>{i + 1}</span>
+                      <span className={`inline-grid place-items-center w-7 h-7 rounded-full text-xs font-bold ${i === 0 ? "bg-saffron-500 text-white" : i < 3 ? "bg-brand-50 text-brand-700" : "text-[#5f6a63]"}`}>{i + 1}</span>
                     </td>
                     <td className="py-3 px-3 font-medium">
                       {uniAccount ? <Link href={`/u/${uniAccount.id}`} className="hover:text-brand-700">{name}</Link> : name}
@@ -127,20 +127,20 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <div className="mt-6 grid lg:grid-cols-3 gap-6">
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section className="card p-6">
           <h2 className="font-bold">Challenges by field</h2>
-          <p className="text-xs text-[#7a857e] mb-4">Where companies need help</p>
+          <p className="text-xs text-[#5f6a63] mb-4">Where companies need help</p>
           <BarList items={data.demand.map((d) => ({ ...d, href: `/challenges?category=${encodeURIComponent(d.label)}` }))} />
         </section>
         <section className="card p-6">
           <h2 className="font-bold">Most requested skills</h2>
-          <p className="text-xs text-[#7a857e] mb-4">Across all industry challenges</p>
+          <p className="text-xs text-[#5f6a63] mb-4">Across all industry challenges</p>
           <BarList items={data.skills} />
         </section>
         <section className="card p-6">
           <h2 className="font-bold">Industries posting challenges</h2>
-          <p className="text-xs text-[#7a857e] mb-4">By number of challenges</p>
+          <p className="text-xs text-[#5f6a63] mb-4">By number of challenges</p>
           <BarList items={data.industries} />
         </section>
       </div>

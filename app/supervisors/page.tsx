@@ -34,7 +34,7 @@ export default function SupervisorsPage() {
       {list.length === 0 ? (
         <EmptyState title="No supervisors match" />
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {list.map((u) => {
             const load = db.teams.filter((t) => t.supervisorId === u.id).length;
             const cap = u.maxTeams ?? 3;
@@ -44,7 +44,7 @@ export default function SupervisorsPage() {
                   <Avatar user={u} size={46} />
                   <div className="min-w-0">
                     <p className="font-semibold truncate">{u.name}</p>
-                    <p className="text-xs text-[#7a857e] truncate">{u.designation} · {u.university}</p>
+                    <p className="text-xs text-[#5f6a63] truncate">{u.designation} · {u.university}</p>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -52,7 +52,7 @@ export default function SupervisorsPage() {
                 </div>
                 <div className="mt-auto pt-3 border-t border-[#efebe0]">
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className={u.acceptingSupervision ? "text-brand-700 font-semibold" : "text-[#7a857e]"}>
+                    <span className={u.acceptingSupervision ? "text-brand-700 font-semibold" : "text-[#5f6a63]"}>
                       {u.acceptingSupervision ? "Accepting teams" : "Not accepting"}
                     </span>
                     <span className="text-[#5d6a62]">{load}/{cap} teams</span>

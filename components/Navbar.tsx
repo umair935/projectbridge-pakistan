@@ -18,7 +18,7 @@ const LINKS = [
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="ProjectBridge Pakistan home">
+    <Link href="/" className="flex items-center gap-2 shrink-0">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
         <rect width="32" height="32" rx="8" fill="#157049" />
         <path d="M5 21c3.5-7 18.5-7 22 0" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
@@ -76,8 +76,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={openSearch}
-            className="hidden xl:inline-flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-[10px] border border-[#e0dbcc] bg-white text-sm text-[#7a857e] hover:border-[#cfc9b6] transition-colors"
-            aria-label="Search (Ctrl K)"
+            className="hidden xl:inline-flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-[10px] border border-[#e0dbcc] bg-white text-sm text-[#5f6a63] hover:border-[#cfc9b6] transition-colors"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <circle cx="11" cy="11" r="7" />
@@ -94,7 +93,7 @@ export default function Navbar() {
           </button>
           {ready && user ? (
             <>
-              <Link href="/messages" className="relative btn btn-ghost btn-sm !px-2" aria-label={`Messages (${unreadConversations} unread)`}>
+              <Link href="/messages" className="relative btn btn-ghost btn-sm !px-2 hidden sm:inline-flex" aria-label={`Messages (${unreadConversations} unread)`}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                   <path d="M4 5h16v11H8l-4 4V5Z" strokeLinejoin="round" />
                 </svg>
@@ -104,7 +103,7 @@ export default function Navbar() {
                   </span>
                 )}
               </Link>
-              <Link href="/notifications" className="relative btn btn-ghost btn-sm !px-2" aria-label={`Notifications (${unread} unread)`}>
+              <Link href="/notifications" className="relative btn btn-ghost btn-sm !px-2 hidden sm:inline-flex" aria-label={`Notifications (${unread} unread)`}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                   <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -122,7 +121,7 @@ export default function Navbar() {
                   <div className="absolute right-0 mt-2 w-56 card shadow-lg py-2 text-sm">
                     <div className="px-4 py-2 border-b border-[#eee9dc] mb-1">
                       <p className="font-semibold truncate">{user.name}</p>
-                      <p className="text-xs text-[#7a857e] truncate">{user.email}</p>
+                      <p className="text-xs text-[#5f6a63] truncate">{user.email}</p>
                     </div>
                     <Link href="/dashboard" className="block px-4 py-2 hover:bg-[#f3f1ea]">Dashboard</Link>
                     <Link href="/messages" className="block px-4 py-2 hover:bg-[#f3f1ea]">Messages</Link>
@@ -145,8 +144,8 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link href="/login" className="btn btn-ghost btn-sm">Log in</Link>
-              <Link href="/signup" className="btn btn-primary btn-sm">Get started</Link>
+              <Link href="/login" className="btn btn-ghost btn-sm hidden sm:inline-flex">Log in</Link>
+              <Link href="/signup" className="btn btn-primary btn-sm hidden min-[420px]:inline-flex">Get started</Link>
             </>
           )}
           <button className="lg:hidden btn btn-ghost btn-sm !px-2" onClick={() => setMobileOpen((v) => !v)} aria-label="Menu">
@@ -158,7 +157,20 @@ export default function Navbar() {
       </div>
       {mobileOpen && (
         <nav className="lg:hidden border-t border-[#e6e2d6] px-4 py-3 flex flex-col gap-1 bg-paper">
-          {[...(user ? [{ href: "/dashboard", label: "Dashboard" }, { href: "/messages", label: "Messages" }, { href: "/saved", label: "Saved" }] : []), ...LINKS].map((l) => (
+          {[
+            ...(user
+              ? [
+                  { href: "/dashboard", label: "Dashboard" },
+                  { href: "/messages", label: unreadConversations ? `Messages (${unreadConversations})` : "Messages" },
+                  { href: "/notifications", label: unread ? `Notifications (${unread})` : "Notifications" },
+                  { href: "/saved", label: "Saved" },
+                ]
+              : [
+                  { href: "/login", label: "Log in" },
+                  { href: "/signup", label: "Get started" },
+                ]),
+            ...LINKS,
+          ].map((l) => (
             <Link key={l.href} href={l.href} className={`px-3 py-2 rounded-lg font-medium ${active(l.href) ? "bg-brand-50 text-brand-700" : ""}`}>
               {l.label}
             </Link>

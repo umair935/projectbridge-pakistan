@@ -26,7 +26,7 @@ function NotificationList() {
                 <span className={`mt-1.5 h-2 w-2 rounded-full shrink-0 ${n.read ? "bg-transparent" : "bg-saffron-500"}`} />
                 <span className="flex-1">
                   <span className="block text-sm">{n.text}</span>
-                  <span className="block text-xs text-[#7a857e] mt-0.5">{timeAgo(n.createdAt)}</span>
+                  <span className="block text-xs text-[#5f6a63] mt-0.5">{timeAgo(n.createdAt)}</span>
                 </span>
               </Link>
             </li>

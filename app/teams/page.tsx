@@ -30,7 +30,7 @@ export default function TeamsPage() {
         action={user?.role === "student" ? <Link href="/teams/new" className="btn btn-primary">+ Create a team</Link> : undefined}
       />
 
-      <div className="card p-4 mb-6 grid gap-3 md:grid-cols-[1fr_auto_auto] items-center">
+      <div className="card p-4 mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto_auto] items-center">
         <input className="input" placeholder="Search teams, projects or roles…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="select md:w-48" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
           <option value="">All categories</option>
@@ -42,10 +42,11 @@ export default function TeamsPage() {
         </label>
       </div>
 
+      <h2 className="sr-only">Teams</h2>
       {list.length === 0 ? (
         <EmptyState title="No teams found" text="Try different filters, or create your own team." />
       ) : (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {list.map((t) => {
             const members = t.members.map((m) => getUser(m.userId)).filter((u): u is NonNullable<typeof u> => !!u);
             const unis = new Set(members.map((m) => m.university));
@@ -67,7 +68,7 @@ export default function TeamsPage() {
                 </div>
                 {t.openRoles.length > 0 && t.recruiting && (
                   <p className="text-sm">
-                    <span className="text-[#7a857e]">Looking for: </span>
+                    <span className="text-[#5f6a63]">Looking for: </span>
                     <span className="font-medium">{t.openRoles.join(", ")}</span>
                   </p>
                 )}

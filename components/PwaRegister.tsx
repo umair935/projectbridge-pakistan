@@ -14,7 +14,9 @@ export default function PwaRegister() {
 
   useEffect(() => {
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      const register = () => navigator.serviceWorker.register("/sw.js").catch(() => {});
+      if (document.readyState === "complete") setTimeout(register, 3000);
+      else window.addEventListener("load", () => setTimeout(register, 3000), { once: true });
     }
     const onPrompt = (e: Event) => {
       e.preventDefault();
@@ -30,7 +32,7 @@ export default function PwaRegister() {
       <img src="/icon-192.png" alt="" width={40} height={40} className="rounded-lg" />
       <div className="flex-1">
         <p className="text-sm font-semibold">Install ProjectBridge</p>
-        <p className="text-xs text-[#7a857e]">Use it like an app on your phone.</p>
+        <p className="text-xs text-[#5f6a63]">Use it like an app on your phone.</p>
       </div>
       <button
         className="btn btn-primary btn-sm"

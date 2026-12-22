@@ -154,7 +154,8 @@ interface Store {
 const Ctx = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [db, setDb] = useState<DB>(() => clone(seedDB));
+  // The seed is never mutated in place (every change goes through a cloned draft), so it can be used directly.
+  const [db, setDb] = useState<DB>(seedDB);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const loaded = useRef(false);
@@ -189,24 +190,27 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
+  // Persist only after the stored state has been loaded. Writing earlier would briefly
+  // replace saved data with the seed, and other open tabs would pick that up.
   useEffect(() => {
-    if (!loaded.current) return;
+    if (!ready) return;
     try {
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      if (localStorage.getItem(DB_KEY) !== JSON.stringify(db)) localStorage.setItem(DB_KEY, JSON.stringify(db));
     } catch {
       /* quota exceeded or unavailable */
     }
-  }, [db]);
+  }, [db, ready]);
 
   useEffect(() => {
-    if (!loaded.current) return;
+    if (!ready) return;
     try {
-      if (sessionId) localStorage.setItem(SESSION_KEY, sessionId);
-      else localStorage.removeItem(SESSION_KEY);
+      const stored = localStorage.getItem(SESSION_KEY);
+      if (sessionId && stored !== sessionId) localStorage.setItem(SESSION_KEY, sessionId);
+      else if (!sessionId && stored !== null) localStorage.removeItem(SESSION_KEY);
     } catch {
       /* ignore */
     }
-  }, [sessionId]);
+  }, [sessionId, ready]);
 
   const user = useMemo(() => db.users.find((u) => u.id === sessionId && !u.suspended) ?? null, [db.users, sessionId]);
 

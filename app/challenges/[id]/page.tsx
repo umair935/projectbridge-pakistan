@@ -52,13 +52,13 @@ export default function ChallengeDetail() {
     <Container className="py-12">
       <Link href="/challenges" className="text-sm text-[#5d6a62] hover:text-ink">← All challenges</Link>
 
-      <div className="mt-4 grid lg:grid-cols-[1fr_340px] gap-6 items-start">
+      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-6">
           <div className="card p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="chip chip-brand">{c.category}</span>
               <StatusChip status={c.status} />
-              <span className="text-xs text-[#7a857e]">Posted {timeAgo(c.createdAt)}</span>
+              <span className="text-xs text-[#5f6a63]">Posted {timeAgo(c.createdAt)}</span>
               <span className="ml-auto"><SaveButton kind="challenge" targetId={c.id} /></span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold leading-tight">{c.title}</h1>
@@ -68,7 +68,7 @@ export default function ChallengeDetail() {
                 <span className="flex items-center gap-2 font-semibold group-hover:text-brand-700">
                   {company?.name} {company && <VerifiedBadge verified={company.verified} />}
                 </span>
-                <span className="block text-xs text-[#7a857e]">{company?.industry} · {company?.city}</span>
+                <span className="block text-xs text-[#5f6a63]">{company?.industry} · {company?.city}</span>
               </span>
             </Link>
           </div>
@@ -121,7 +121,7 @@ export default function ChallengeDetail() {
                         <Link href={`/teams/${team?.id}`} className="font-semibold text-lg hover:text-brand-700">{team?.name}</Link>
                         <StatusChip status={p.status} />
                       </div>
-                      <p className="text-xs text-[#7a857e] mt-1">
+                      <p className="text-xs text-[#5f6a63] mt-1">
                         {team?.members.length} members · {unis.size} {unis.size === 1 ? "university" : "universities"} · Supervisor: {sup?.name ?? "not yet assigned"} · {timeAgo(p.createdAt)}
                       </p>
                       <p className="mt-3 font-medium">{p.summary}</p>
@@ -152,7 +152,7 @@ export default function ChallengeDetail() {
             <dl className="grid grid-cols-2 gap-4 text-sm">
               {facts.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-[#8a948d] text-xs">{k}</dt>
+                  <dt className="text-[#636e67] text-xs">{k}</dt>
                   <dd className="font-semibold">{v}</dd>
                 </div>
               ))}
@@ -181,7 +181,7 @@ export default function ChallengeDetail() {
                   ) : myLedTeams.length === 0 ? (
                     <>
                       <Link href={`/teams/new?challenge=${c.id}`} className="btn btn-primary w-full">Create a team to apply</Link>
-                      <p className="text-xs text-[#7a857e] text-center">Only team leads can submit proposals.</p>
+                      <p className="text-xs text-[#5f6a63] text-center">Only team leads can submit proposals.</p>
                     </>
                   ) : null}
                 </>
@@ -191,7 +191,7 @@ export default function ChallengeDetail() {
                   {c.status === "open" ? "Close applications" : "Reopen applications"}
                 </button>
               )}
-              {c.status === "closed" && !isOwner && <p className="text-sm text-center text-[#7a857e]">Applications are closed.</p>}
+              {c.status === "closed" && !isOwner && <p className="text-sm text-center text-[#5f6a63]">Applications are closed.</p>}
             </div>
           </div>
 

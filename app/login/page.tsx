@@ -47,7 +47,7 @@ export default function LoginPage() {
 
       <div className="mt-8">
         <p className="text-sm font-semibold text-[#36443c]">Or use a demo account</p>
-        <p className="text-xs text-[#7a857e] mt-0.5">All demo accounts use the password “{DEMO_PASSWORD}”.</p>
+        <p className="text-xs text-[#5f6a63] mt-0.5">All demo accounts use the password “{DEMO_PASSWORD}”.</p>
         <div className="mt-3 space-y-2">
           {DEMO_ACCOUNTS.map((a) => {
             const u = getUser(a.id);
@@ -64,7 +64,7 @@ export default function LoginPage() {
                 <Avatar user={u} size={36} />
                 <span className="flex-1 min-w-0">
                   <span className="block text-sm font-semibold">{u.name}</span>
-                  <span className="block text-xs text-[#7a857e] truncate">{u.email}</span>
+                  <span className="block text-xs text-[#5f6a63] truncate">{u.email}</span>
                 </span>
                 <span className="chip">{a.label}</span>
               </button>

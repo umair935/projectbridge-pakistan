@@ -58,7 +58,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero-grid border-b border-[#e6e2d6]">
-        <Container className="py-16 sm:py-24 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
+        <Container className="py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
           <div>
             <span className="chip chip-saffron mb-5">Live demo · all modules</span>
             <h1 className="text-4xl sm:text-6xl font-bold leading-[1.02]">
@@ -71,20 +71,20 @@ export default function Home() {
             <button
               type="button"
               onClick={openSearch}
-              className="mt-8 w-full max-w-xl flex items-center gap-3 h-14 px-4 rounded-[14px] border border-[#ddd8c8] bg-white text-left text-[#7a857e] shadow-[0_10px_30px_-20px_rgba(15,90,58,.5)] hover:border-brand-500 transition-colors"
+              className="mt-8 w-full max-w-xl flex items-center gap-3 h-14 px-4 rounded-[14px] border border-[#ddd8c8] bg-white text-left text-[#5f6a63] shadow-[0_10px_30px_-20px_rgba(15,90,58,.5)] hover:border-brand-500 transition-colors"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" strokeLinecap="round" />
               </svg>
-              <span className="flex-1">Search challenges, ideas, teams, people…</span>
-              <span className="kbd">Ctrl K</span>
+              <span className="flex-1 truncate">Search challenges, ideas, teams, people…</span>
+              <span className="kbd hidden sm:inline-flex">Ctrl K</span>
             </button>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/challenges" className="btn btn-primary !px-5 !py-3">
+              <Link prefetch={false} href="/challenges" className="btn btn-primary !px-5 !py-3">
                 Explore challenges →
               </Link>
-              <Link href={user ? "/dashboard" : "/signup"} className="btn btn-secondary !px-5 !py-3">
+              <Link prefetch={false} href={user ? "/dashboard" : "/signup"} className="btn btn-secondary !px-5 !py-3">
                 {user ? "Go to dashboard" : "Create an account"}
               </Link>
             </div>
@@ -92,7 +92,7 @@ export default function Home() {
 
           <div className="card p-6 shadow-[0_20px_60px_-30px_rgba(15,90,58,0.45)]">
             <p className="font-display font-semibold text-lg">Try it in one click</p>
-            <p className="text-sm text-[#66726b] mt-1">Log in as a demo account and explore each role.</p>
+            <p className="text-sm text-[#5f6a63] mt-1">Log in as a demo account and explore each role.</p>
             <div className="mt-5 flex flex-col gap-2">
               {DEMO_ACCOUNTS.map((a) => (
                 <button
@@ -105,7 +105,7 @@ export default function Home() {
                 >
                   <span>
                     <span className="block text-sm font-semibold">{a.label}</span>
-                    <span className="block text-xs text-[#7a857e]">{a.hint}</span>
+                    <span className="block text-xs text-[#5f6a63]">{a.hint}</span>
                   </span>
                   <span className="text-brand-600 font-semibold text-sm">Enter →</span>
                 </button>
@@ -130,10 +130,10 @@ export default function Home() {
       {/* How it works */}
       <Container className="py-20">
         <h2 className="text-3xl font-bold">How it works</h2>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {STEPS.map((s) => (
             <div key={s.n} className="card p-6">
-              <p className="font-display text-saffron-500 font-bold">{s.n}</p>
+              <p className="font-display text-saffron-700 font-bold">{s.n}</p>
               <h3 className="mt-3 font-semibold text-lg">{s.title}</h3>
               <p className="mt-2 text-sm text-[#5d6a62]">{s.text}</p>
             </div>
@@ -149,11 +149,11 @@ export default function Home() {
               <h2 className="text-3xl font-bold">Open industry challenges</h2>
               <p className="mt-2 text-[#5d6a62]">Real problems from Pakistani companies, ready for an FYP team.</p>
             </div>
-            <Link href="/challenges" className="hidden sm:inline-flex btn btn-secondary">
+            <Link prefetch={false} href="/challenges" className="hidden sm:inline-flex btn btn-secondary">
               View all
             </Link>
           </div>
-          <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {open.slice(0, 3).map((c) => (
               <ChallengeCard key={c.id} c={c} />
             ))}
@@ -168,14 +168,14 @@ export default function Home() {
             <h2 className="text-3xl font-bold">From FYP to product</h2>
             <p className="mt-2 text-[#5d6a62]">Completed projects on the marketplace, ready to license, buy or sponsor.</p>
           </div>
-          <Link href="/marketplace" className="hidden sm:inline-flex btn btn-secondary">Marketplace</Link>
+          <Link prefetch={false} href="/marketplace" className="hidden sm:inline-flex btn btn-secondary">Marketplace</Link>
         </div>
-        <div className="mt-8 grid md:grid-cols-2 gap-4">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
           {db.projects
             .filter((p) => p.listing?.published)
             .slice(0, 2)
             .map((p) => (
-              <Link key={p.id} href={`/marketplace/${p.id}`} className="card overflow-hidden hover:border-brand-500">
+              <Link prefetch={false} key={p.id} href={`/marketplace/${p.id}`} className="card overflow-hidden hover:border-brand-500">
                 <div className="bg-gradient-to-br from-brand-700 to-brand-900 px-6 py-5 text-white flex justify-between items-end">
                   <span className="font-display text-2xl font-bold">{p.title}</span>
                   {p.evaluation.academic && <span className="chip !bg-white/15 !text-white">Grade {p.evaluation.academic.grade}</span>}
@@ -188,12 +188,12 @@ export default function Home() {
 
       {/* Insights teaser */}
       <Container className="pt-20">
-        <div className="card p-6 sm:p-8 grid lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
+        <div className="card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-saffron-700">Insights</p>
             <h2 className="mt-2 text-3xl font-bold">What Pakistani industry is asking for</h2>
             <p className="mt-3 text-[#5d6a62]">See which skills companies request most, which fields need help, and which universities lead on industry projects.</p>
-            <Link href="/insights" className="btn btn-secondary mt-5">Open insights →</Link>
+            <Link prefetch={false} href="/insights" className="btn btn-secondary mt-5">Open insights →</Link>
           </div>
           <BarList
             items={(() => {
@@ -210,7 +210,7 @@ export default function Home() {
         <h2 className="text-3xl font-bold">Browse by field</h2>
         <div className="mt-6 flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
-            <Link key={c} href={`/challenges?category=${encodeURIComponent(c)}`} className="btn btn-secondary">
+            <Link prefetch={false} key={c} href={`/challenges?category=${encodeURIComponent(c)}`} className="btn btn-secondary">
               {c}
             </Link>
           ))}
@@ -219,7 +219,7 @@ export default function Home() {
 
       {/* Roles */}
       <Container className="pb-8">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[...ROLES, ...ROLES_EXTRA].map((r) => (
             <div key={r.title} className="card p-6">
               <h3 className="text-xl font-bold">{r.title}</h3>
