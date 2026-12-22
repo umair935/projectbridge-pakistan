@@ -1,0 +1,49 @@
+PASS / shows “Final Year Projects”
+PASS /challenges shows “Industry challenges”
+PASS /challenges/ch_fabric shows “fabric defect”
+PASS /ideas shows “Project Idea Hub”
+PASS /ideas/i_urdu_ocr shows “Nastaliq”
+PASS /teams shows “Project teams”
+PASS /teams/t_vision shows “VisionLoom”
+PASS /marketplace shows “Project marketplace”
+PASS /marketplace/pr_agri shows “AgriLens”
+PASS /students shows “Students”
+PASS /supervisors shows “Supervisors”
+PASS /u/u_hamza shows “Completed projects”
+PASS /u/uni_nust shows “At a glance”
+PASS /login shows “Welcome back”
+PASS /insights shows “University leaderboard”
+PASS /certificate/pr_agri?u=u_hamza shows “This certifies that”
+PASS /signup shows “Create your account”
+PASS university signup redirects to profile
+PASS /dashboard shows “My FYP workspaces”
+PASS /workspace/pr_vision shows “Real-time fabric defect detection”
+PASS all workspace tabs open
+PASS task created
+PASS message posted
+PASS /ideas shows “Suggested for you”
+PASS /messages shows “Messages”
+PASS inbox lists conversations
+PASS /messages?to=u_hira shows “Say hello”
+PASS direct message sent
+PASS /saved shows “Saved”
+PASS saved challenge listed
+PASS /challenges/ch_route shows “route optimisation”
+PASS challenge saved
+PASS command palette search opens result
+PASS /workspace/pr_vision?tab=milestones shows “Dataset collection”
+PASS supervisor approved milestone
+PASS /marketplace/pr_agri shows “AgriLens”
+PASS company sent licence request
+PASS /marketplace/pr_agri shows “Requests from companies”
+PASS team proposed agreement
+PASS /marketplace/pr_agri shows “Commercial agreement”
+PASS agreement signed by both
+PASS /dashboard shows “Industry projects I mentor”
+PASS /challenges/new shows “Post an industry challenge”
+PASS /dashboard shows “Verification queue”
+PASS /admin shows “Admin console”
+PASS all admin tabs open
+PASS /notifications shows “Notifications”
+
+All checks passed

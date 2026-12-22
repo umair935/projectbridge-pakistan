@@ -1,0 +1,47 @@
+   ▲ Next.js 15.5.31
+   Creating an optimized production build ...
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/27) ...
+   Generating static pages (6/27) 
+   Generating static pages (13/27) 
+   Generating static pages (20/27) 
+   Finalizing page optimization ...
+   Collecting build traces ...
+┌ ○ /                                       6 kB         209 kB
+├ ○ /_not-found                            997 B         104 kB
+├ ○ /admin                               3.08 kB         206 kB
+├ ƒ /certificate/[id]                    2.34 kB         205 kB
+├ ○ /challenges                          2.19 kB         205 kB
+├ ƒ /challenges/[id]                     3.19 kB         206 kB
+├ ○ /challenges/new                       1.6 kB         205 kB
+├ ○ /dashboard                           6.26 kB         209 kB
+├ ○ /forgot                                846 B         204 kB
+├ ○ /icon.svg                                0 B            0 B
+├ ○ /ideas                               2.23 kB         205 kB
+├ ƒ /ideas/[id]                          2.51 kB         205 kB
+├ ○ /ideas/new                           1.57 kB         205 kB
+├ ○ /insights                            2.15 kB         205 kB
+├ ○ /login                               1.35 kB         204 kB
+├ ○ /manifest.webmanifest                  123 B         103 kB
+├ ○ /marketplace                         1.81 kB         205 kB
+├ ƒ /marketplace/[id]                    4.44 kB         207 kB
+├ ○ /messages                            2.43 kB         205 kB
+├ ○ /notifications                         795 B         204 kB
+├ ○ /profile                              2.5 kB         205 kB
+├ ○ /reset-password                        864 B         204 kB
+├ ○ /saved                               1.92 kB         205 kB
+├ ○ /signup                              2.04 kB         205 kB
+├ ○ /students                            1.73 kB         205 kB
+├ ○ /supervisors                         1.55 kB         205 kB
+├ ○ /teams                               1.56 kB         205 kB
+├ ƒ /teams/[id]                          3.46 kB         206 kB
+├ ○ /teams/new                           1.41 kB         204 kB
+├ ƒ /u/[id]                               3.9 kB         207 kB
+└ ƒ /workspace/[id]                      7.87 kB         211 kB
+  ├ chunks/493-bdd50bf0727fb464.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.92 kB
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

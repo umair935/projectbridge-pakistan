@@ -1,0 +1,1364 @@
+{
+  "base": "http://localhost:3000",
+  "at": "2026-12-22T18:11:29.053Z",
+  "lifecycle": {
+    "teamId": "t_hqd57p60",
+    "projectId": "pr_sbhkz3it"
+  },
+  "bySuite": {
+    "routes × viewports": {
+      "pass": 114,
+      "fail": 0
+    },
+    "roles × private pages": {
+      "pass": 28,
+      "fail": 0
+    },
+    "access control": {
+      "pass": 8,
+      "fail": 0
+    },
+    "forms & validation": {
+      "pass": 12,
+      "fail": 0
+    },
+    "full lifecycle (signup → certificate)": {
+      "pass": 24,
+      "fail": 0
+    },
+    "features": {
+      "pass": 20,
+      "fail": 0
+    },
+    "accessibility (axe)": {
+      "pass": 12,
+      "fail": 0
+    },
+    "keyboard": {
+      "pass": 2,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop / renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Live demo · all modules Final Year Projects that solve rea"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop / has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /challenges renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Industry challenges Real technical problems posted by Paki"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /challenges has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /challenges/ch_fabric renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started ← All challenges AI/ML Open Posted 10 Nov 2026 AI-based fa"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /challenges/ch_fabric has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /ideas renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Project Idea Hub Discover FYP ideas from faculty and stude"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /ideas has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /ideas/i_urdu_ocr renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started ← All ideas AI/ML Advanced Supervisor available Urdu Nasta"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /ideas/i_urdu_ocr has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /teams renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Project teams Find a team that needs your skills, or start"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /teams has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /teams/t_vision renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started ← All teams AI/ML Cross-university · 2 universities Recrui"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /teams/t_vision has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /marketplace renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Project marketplace Completed, evaluated FYPs ready to be "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /marketplace has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /marketplace/pr_agri renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started ← Marketplace AI/ML AgriLens Offline crop disease diagnosi"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /marketplace/pr_agri has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /students renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Students & talent Discover students across Pakistan by uni"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /students has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /supervisors renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Supervisors Find faculty whose research matches your proje"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /supervisors has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/u_ali renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started AR Ali Raza Student Verified BS Computer Science · NUST Is"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/u_ali has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/f_sana renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started SM Dr. Sana Malik Supervisor Verified Associate Professor "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/f_sana has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/c_indus renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started IW Indus Weave Textiles Company Verified Textiles · Faisal"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/c_indus has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/uni_nust renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started NI NUST Islamabad University Verified Islamabad · HEC-W1-0"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /u/uni_nust has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /insights renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Insights How universities and industry are using ProjectBr"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /insights has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /certificate/pr_agri renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started ← Back to AgriLens Hamza Iqbal Maryam Noor Copy verificati"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /certificate/pr_agri has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /login renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Welcome back Log in to your ProjectBridge account. Email P"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /login has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /signup renders",
+      "detail": "ProjectBridge PK Challenges Ideas Teams Marketplace People Insights Search… Ctrl K Log in Get started Create your account Choose how you'll use ProjectBridge. S"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "desktop /signup has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet / renders",
+      "detail": "ProjectBridge PK Log in Get started Live demo · all modules Final Year Projects that solve real Pakistani industry problems. ProjectBridge connects students, su"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet / has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /challenges renders",
+      "detail": "ProjectBridge PK Log in Get started Industry challenges Real technical problems posted by Pakistani companies. Form a team, get a supervisor, and submit a propo"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /challenges has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /challenges/ch_fabric renders",
+      "detail": "ProjectBridge PK Log in Get started ← All challenges AI/ML Open Posted 10 Nov 2026 AI-based fabric defect detection on the weaving line IW Indus Weave Textiles "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /challenges/ch_fabric has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /ideas renders",
+      "detail": "ProjectBridge PK Log in Get started Project Idea Hub Discover FYP ideas from faculty and students, see what they take, and start a team around one. All categori"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /ideas has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /ideas/i_urdu_ocr renders",
+      "detail": "ProjectBridge PK Log in Get started ← All ideas AI/ML Advanced Supervisor available Urdu Nastaliq OCR for government records SM Dr. Sana Malik Supervisor · 5 Oc"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /ideas/i_urdu_ocr has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /teams renders",
+      "detail": "ProjectBridge PK Log in Get started Project teams Find a team that needs your skills, or start your own and recruit from any university in Pakistan. All categor"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /teams has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /teams/t_vision renders",
+      "detail": "ProjectBridge PK Log in Get started ← All teams AI/ML Cross-university · 2 universities Recruiting Team VisionLoom Real-time fabric defect detection Cross-unive"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /teams/t_vision has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /marketplace renders",
+      "detail": "ProjectBridge PK Log in Get started Project marketplace Completed, evaluated FYPs ready to be bought, licensed, sponsored, or hired. Every listing has been grad"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /marketplace has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /marketplace/pr_agri renders",
+      "detail": "ProjectBridge PK Log in Get started ← Marketplace AI/ML AgriLens Offline crop disease diagnosis in Urdu — 91% accuracy in field trials with 60 farmers. Academic"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /marketplace/pr_agri has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /students renders",
+      "detail": "ProjectBridge PK Log in Get started Students & talent Discover students across Pakistan by university, skills and real project experience. Students Supervisors "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /students has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /supervisors renders",
+      "detail": "ProjectBridge PK Log in Get started Supervisors Find faculty whose research matches your project. Team leads can request supervision from a profile or team page"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /supervisors has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/u_ali renders",
+      "detail": "ProjectBridge PK Log in Get started AR Ali Raza Student Verified BS Computer Science · NUST Islamabad · Semester 7 Final-year CS student into computer vision. L"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/u_ali has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/f_sana renders",
+      "detail": "ProjectBridge PK Log in Get started SM Dr. Sana Malik Supervisor Verified Associate Professor · Computer Science · NUST Islamabad I supervise applied AI project"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/f_sana has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/c_indus renders",
+      "detail": "ProjectBridge PK Log in Get started IW Indus Weave Textiles Company Verified Textiles · Faisalabad · 1,000+ employees Vertically integrated denim and home-texti"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/c_indus has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/uni_nust renders",
+      "detail": "ProjectBridge PK Log in Get started NI NUST Islamabad University Verified Islamabad · HEC-W1-0021 Office of Research, Innovation & Commercialisation (ORIC). Web"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /u/uni_nust has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /insights renders",
+      "detail": "ProjectBridge PK Log in Get started Insights How universities and industry are using ProjectBridge: which campuses lead on industry projects, which fields compa"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /insights has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /certificate/pr_agri renders",
+      "detail": "ProjectBridge PK Log in Get started ← Back to AgriLens Hamza Iqbal Maryam Noor Copy verification link Print / save as PDF ProjectBridge Pakistan CERTIFICATE OF "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /certificate/pr_agri has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /login renders",
+      "detail": "ProjectBridge PK Log in Get started Welcome back Log in to your ProjectBridge account. Email Password Log in New here? Create an account Or try a demo account A"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /login has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /signup renders",
+      "detail": "ProjectBridge PK Log in Get started Create your account Choose how you'll use ProjectBridge. Student Find industry FYPs, form teams and request supervisors. Fac"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "tablet /signup has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile / renders",
+      "detail": "ProjectBridge PK Live demo · all modules Final Year Projects that solve real Pakistani industry problems. ProjectBridge connects students, supervisors and compa"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile / has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /challenges renders",
+      "detail": "ProjectBridge PK Industry challenges Real technical problems posted by Pakistani companies. Form a team, get a supervisor, and submit a proposal. All categories"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /challenges has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /challenges/ch_fabric renders",
+      "detail": "ProjectBridge PK ← All challenges AI/ML Open Posted 10 Nov 2026 AI-based fabric defect detection on the weaving line IW Indus Weave Textiles Verified Textiles ·"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /challenges/ch_fabric has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /ideas renders",
+      "detail": "ProjectBridge PK Project Idea Hub Discover FYP ideas from faculty and students, see what they take, and start a team around one. All categories AI/ML Cloud Comp"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /ideas has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /ideas/i_urdu_ocr renders",
+      "detail": "ProjectBridge PK ← All ideas AI/ML Advanced Supervisor available Urdu Nastaliq OCR for government records SM Dr. Sana Malik Supervisor · 5 Oct 2026 Digitise han"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /ideas/i_urdu_ocr has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /teams renders",
+      "detail": "ProjectBridge PK Project teams Find a team that needs your skills, or start your own and recruit from any university in Pakistan. All categories AI/ML Cloud Com"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /teams has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /teams/t_vision renders",
+      "detail": "ProjectBridge PK ← All teams AI/ML Cross-university · 2 universities Recruiting Team VisionLoom Real-time fabric defect detection Cross-university team applying"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /teams/t_vision has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /marketplace renders",
+      "detail": "ProjectBridge PK Project marketplace Completed, evaluated FYPs ready to be bought, licensed, sponsored, or hired. Every listing has been graded by a faculty sup"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /marketplace has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /marketplace/pr_agri renders",
+      "detail": "ProjectBridge PK ← Marketplace AI/ML AgriLens Offline crop disease diagnosis in Urdu — 91% accuracy in field trials with 60 farmers. Academic grade A Industry r"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /marketplace/pr_agri has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /students renders",
+      "detail": "ProjectBridge PK Students & talent Discover students across Pakistan by university, skills and real project experience. Students Supervisors All universities CO"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /students has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /supervisors renders",
+      "detail": "ProjectBridge PK Supervisors Find faculty whose research matches your project. Team leads can request supervision from a profile or team page. Students Supervis"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /supervisors has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/u_ali renders",
+      "detail": "ProjectBridge PK AR Ali Raza Student Verified BS Computer Science · NUST Islamabad · Semester 7 Final-year CS student into computer vision. Looking for an indus"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/u_ali has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/f_sana renders",
+      "detail": "ProjectBridge PK SM Dr. Sana Malik Supervisor Verified Associate Professor · Computer Science · NUST Islamabad I supervise applied AI projects with industry par"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/f_sana has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/c_indus renders",
+      "detail": "ProjectBridge PK IW Indus Weave Textiles Company Verified Textiles · Faisalabad · 1,000+ employees Vertically integrated denim and home-textile exporter. Websit"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/c_indus has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/uni_nust renders",
+      "detail": "ProjectBridge PK NI NUST Islamabad University Verified Islamabad · HEC-W1-0021 Office of Research, Innovation & Commercialisation (ORIC). Website At a glance 2 "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /u/uni_nust has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /insights renders",
+      "detail": "ProjectBridge PK Insights How universities and industry are using ProjectBridge: which campuses lead on industry projects, which fields companies need, and the "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /insights has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /certificate/pr_agri renders",
+      "detail": "ProjectBridge PK ← Back to AgriLens Hamza Iqbal Maryam Noor Copy verification link Print / save as PDF ProjectBridge Pakistan CERTIFICATE OF COMPLETION This cer"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /certificate/pr_agri has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /login renders",
+      "detail": "ProjectBridge PK Welcome back Log in to your ProjectBridge account. Email Password Log in New here? Create an account Or try a demo account All demo accounts us"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /login has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /signup renders",
+      "detail": "ProjectBridge PK Create your account Choose how you'll use ProjectBridge. Student Find industry FYPs, form teams and request supervisors. Faculty / Supervisor S"
+    },
+    {
+      "suite": "routes × viewports",
+      "ok": true,
+      "name": "mobile /signup has no horizontal scroll",
+      "detail": "0px wider than viewport: "
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "student can open /dashboard",
+      "detail": "http://localhost:3000/dashboard :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K 1 1 AR AR Salaam, Ali NUST Islamabad Verified C"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "student can open /profile",
+      "detail": "http://localhost:3000/profile :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K 1 1 AR Edit profile A complete profile helps te"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "student can open /notifications",
+      "detail": "http://localhost:3000/notifications :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K 1 1 AR Notifications 1 unread Mark all as read "
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "student can open /messages",
+      "detail": "http://localhost:3000/messages :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K 1 AR Messages IW Indus Weave Textiles 18d ago W"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "student can open /saved",
+      "detail": "http://localhost:3000/saved :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K 1 AR Saved Challenges, ideas and marketplace pr"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "student can open /workspace/pr_vision",
+      "detail": "http://localhost:3000/workspace/pr_vision :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K 1 AR FYP workspace Active Real-time fabric defe"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "faculty can open /dashboard",
+      "detail": "http://localhost:3000/dashboard :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K SM SM Salaam, Sana NUST Islamabad Verified Comi"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "faculty can open /profile",
+      "detail": "http://localhost:3000/profile :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K SM Edit profile A complete profile helps teams,"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "faculty can open /notifications",
+      "detail": "http://localhost:3000/notifications :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K SM Notifications You're all caught up. No notif"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "faculty can open /messages",
+      "detail": "http://localhost:3000/messages :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K SM Messages AR Ali Raza 20d ago Will do, Dr. Sa"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "faculty can open /saved",
+      "detail": "http://localhost:3000/saved :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K SM Saved Challenges, ideas and marketplace proj"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "faculty can open /workspace/pr_vision",
+      "detail": "http://localhost:3000/workspace/pr_vision :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K SM FYP workspace Active Viewing as supervisor R"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "company can open /dashboard",
+      "detail": "http://localhost:3000/dashboard :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K IW IW Indus Weave Textiles Textiles Verified Co"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "company can open /profile",
+      "detail": "http://localhost:3000/profile :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K IW Edit profile A complete profile helps teams,"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "company can open /notifications",
+      "detail": "http://localhost:3000/notifications :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K IW Notifications You're all caught up. No notif"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "company can open /messages",
+      "detail": "http://localhost:3000/messages :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K IW Messages AR Ali Raza 18d ago You: Walaikum A"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "company can open /saved",
+      "detail": "http://localhost:3000/saved :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K IW Saved Challenges, ideas and marketplace proj"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "company can open /workspace/pr_vision",
+      "detail": "http://localhost:3000/workspace/pr_vision :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K IW FYP workspace Active Viewing as industry Rea"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "university can open /dashboard",
+      "detail": "http://localhost:3000/dashboard :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K NI NI NUST Islamabad NUST Islamabad Verified 2 "
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "university can open /profile",
+      "detail": "http://localhost:3000/profile :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K NI Edit profile A complete profile helps teams,"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "university can open /notifications",
+      "detail": "http://localhost:3000/notifications :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K NI Notifications You're all caught up. No notif"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "university can open /messages",
+      "detail": "http://localhost:3000/messages :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K NI Messages No conversations yet. Open someone'"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "university can open /saved",
+      "detail": "http://localhost:3000/saved :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K NI Saved Challenges, ideas and marketplace proj"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "admin can open /dashboard",
+      "detail": "http://localhost:3000/dashboard :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K PA PA ProjectBridge Admin Platform administrato"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "admin can open /profile",
+      "detail": "http://localhost:3000/profile :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K PA Edit profile A complete profile helps teams,"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "admin can open /notifications",
+      "detail": "http://localhost:3000/notifications :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K PA Notifications You're all caught up. No notif"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "admin can open /messages",
+      "detail": "http://localhost:3000/messages :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K PA Messages No conversations yet. Open someone'"
+    },
+    {
+      "suite": "roles × private pages",
+      "ok": true,
+      "name": "admin can open /saved",
+      "detail": "http://localhost:3000/saved :: ProjectBridge PK Dashboard Challenges Ideas Teams Marketplace People Insights Search… Ctrl K PA Saved Challenges, ideas and marketplace proj"
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "logged-out user is sent to login from /dashboard",
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "u_ali is blocked from /admin",
+      "detail": ""
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "u_ali is blocked from /challenges/new",
+      "detail": ""
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "c_indus is blocked from /teams/new",
+      "detail": ""
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "c_indus is blocked from /ideas/new",
+      "detail": ""
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "u_hira is blocked from /workspace/pr_vision",
+      "detail": ""
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "f_kamran is blocked from /workspace/pr_vision",
+      "detail": ""
+    },
+    {
+      "suite": "access control",
+      "ok": true,
+      "name": "industry partner cannot review milestones",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "login rejects a wrong password",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "login with the demo password works",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "signup rejects a duplicate email",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "signup blocks a password shorter than 6 characters",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "non .edu.pk email is flagged as unverified",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "university search finds TUF by short form",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "university search matches several words",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "unlisted university is kept as typed",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "password can be shown",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "password can be hidden again",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "challenge form requires a technology",
+      "detail": ""
+    },
+    {
+      "suite": "forms & validation",
+      "ok": true,
+      "name": "empty direct message cannot be sent",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "new .edu.pk student is verified automatically",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "team created",
+      "detail": "http://localhost:3000/teams/t_hqd57p60"
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "supervision request sent",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "supervisor assigned to team",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "proposal submitted",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "company accepted the proposal",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "workspace activated",
+      "detail": "/workspace/pr_sbhkz3it"
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "task added",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "task moved to Done",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "file link shared",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "meeting scheduled",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "workspace message posted",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "all milestones submitted",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "all milestones approved",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "academic evaluation waits for industry evaluation",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "industry evaluation saved",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "project marked complete",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "listing published",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "listing visible on marketplace",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "licence request sent",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "team proposed terms",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "agreement signed by both parties",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "certificate issued to the student",
+      "detail": ""
+    },
+    {
+      "suite": "full lifecycle (signup → certificate)",
+      "ok": true,
+      "name": "student received milestone/supervision notifications",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "challenge category filter narrows the list",
+      "detail": "5 → 1"
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "challenge search empty state",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "idea upvote toggles on",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "idea upvote toggles off",
+      "detail": "ProjectBridge PK Dashboard Challenges Ideas Teams "
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "comment posted",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "join request sent",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "leader accepted join request",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "invite sent from profile",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "Ctrl+K search opens the selected result",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "“/” opens search",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "saved idea listed on Saved page",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "data survives a page reload",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "second tab updates without reload",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "content reported",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "admin sees the report",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "admin resolved the report",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "suspended user cannot log in",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "university verified its student",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "reset demo data restores the seed",
+      "detail": ""
+    },
+    {
+      "suite": "features",
+      "ok": true,
+      "name": "unknown URL shows a 404 page",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/ has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/challenges has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/challenges/ch_fabric has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/ideas has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/teams/t_vision has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/marketplace/pr_agri has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/dashboard has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/workspace/pr_vision has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/messages has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/insights has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/signup has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "accessibility (axe)",
+      "ok": true,
+      "name": "/login has no serious/critical a11y violations",
+      "detail": ""
+    },
+    {
+      "suite": "keyboard",
+      "ok": true,
+      "name": "Tab moves focus to a visible control",
+      "detail": "ProjectBridge PK"
+    },
+    {
+      "suite": "keyboard",
+      "ok": true,
+      "name": "Escape closes a modal",
+      "detail": ""
+    }
+  ]
+}

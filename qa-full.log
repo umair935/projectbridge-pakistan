@@ -1,0 +1,222 @@
+PASS [routes × viewports] desktop / renders
+PASS [routes × viewports] desktop / has no horizontal scroll
+PASS [routes × viewports] desktop /challenges renders
+PASS [routes × viewports] desktop /challenges has no horizontal scroll
+PASS [routes × viewports] desktop /challenges/ch_fabric renders
+PASS [routes × viewports] desktop /challenges/ch_fabric has no horizontal scroll
+PASS [routes × viewports] desktop /ideas renders
+PASS [routes × viewports] desktop /ideas has no horizontal scroll
+PASS [routes × viewports] desktop /ideas/i_urdu_ocr renders
+PASS [routes × viewports] desktop /ideas/i_urdu_ocr has no horizontal scroll
+PASS [routes × viewports] desktop /teams renders
+PASS [routes × viewports] desktop /teams has no horizontal scroll
+PASS [routes × viewports] desktop /teams/t_vision renders
+PASS [routes × viewports] desktop /teams/t_vision has no horizontal scroll
+PASS [routes × viewports] desktop /marketplace renders
+PASS [routes × viewports] desktop /marketplace has no horizontal scroll
+PASS [routes × viewports] desktop /marketplace/pr_agri renders
+PASS [routes × viewports] desktop /marketplace/pr_agri has no horizontal scroll
+PASS [routes × viewports] desktop /students renders
+PASS [routes × viewports] desktop /students has no horizontal scroll
+PASS [routes × viewports] desktop /supervisors renders
+PASS [routes × viewports] desktop /supervisors has no horizontal scroll
+PASS [routes × viewports] desktop /u/u_ali renders
+PASS [routes × viewports] desktop /u/u_ali has no horizontal scroll
+PASS [routes × viewports] desktop /u/f_sana renders
+PASS [routes × viewports] desktop /u/f_sana has no horizontal scroll
+PASS [routes × viewports] desktop /u/c_indus renders
+PASS [routes × viewports] desktop /u/c_indus has no horizontal scroll
+PASS [routes × viewports] desktop /u/uni_nust renders
+PASS [routes × viewports] desktop /u/uni_nust has no horizontal scroll
+PASS [routes × viewports] desktop /insights renders
+PASS [routes × viewports] desktop /insights has no horizontal scroll
+PASS [routes × viewports] desktop /certificate/pr_agri renders
+PASS [routes × viewports] desktop /certificate/pr_agri has no horizontal scroll
+PASS [routes × viewports] desktop /login renders
+PASS [routes × viewports] desktop /login has no horizontal scroll
+PASS [routes × viewports] desktop /signup renders
+PASS [routes × viewports] desktop /signup has no horizontal scroll
+PASS [routes × viewports] tablet / renders
+PASS [routes × viewports] tablet / has no horizontal scroll
+PASS [routes × viewports] tablet /challenges renders
+PASS [routes × viewports] tablet /challenges has no horizontal scroll
+PASS [routes × viewports] tablet /challenges/ch_fabric renders
+PASS [routes × viewports] tablet /challenges/ch_fabric has no horizontal scroll
+PASS [routes × viewports] tablet /ideas renders
+PASS [routes × viewports] tablet /ideas has no horizontal scroll
+PASS [routes × viewports] tablet /ideas/i_urdu_ocr renders
+PASS [routes × viewports] tablet /ideas/i_urdu_ocr has no horizontal scroll
+PASS [routes × viewports] tablet /teams renders
+PASS [routes × viewports] tablet /teams has no horizontal scroll
+PASS [routes × viewports] tablet /teams/t_vision renders
+PASS [routes × viewports] tablet /teams/t_vision has no horizontal scroll
+PASS [routes × viewports] tablet /marketplace renders
+PASS [routes × viewports] tablet /marketplace has no horizontal scroll
+PASS [routes × viewports] tablet /marketplace/pr_agri renders
+PASS [routes × viewports] tablet /marketplace/pr_agri has no horizontal scroll
+PASS [routes × viewports] tablet /students renders
+PASS [routes × viewports] tablet /students has no horizontal scroll
+PASS [routes × viewports] tablet /supervisors renders
+PASS [routes × viewports] tablet /supervisors has no horizontal scroll
+PASS [routes × viewports] tablet /u/u_ali renders
+PASS [routes × viewports] tablet /u/u_ali has no horizontal scroll
+PASS [routes × viewports] tablet /u/f_sana renders
+PASS [routes × viewports] tablet /u/f_sana has no horizontal scroll
+PASS [routes × viewports] tablet /u/c_indus renders
+PASS [routes × viewports] tablet /u/c_indus has no horizontal scroll
+PASS [routes × viewports] tablet /u/uni_nust renders
+PASS [routes × viewports] tablet /u/uni_nust has no horizontal scroll
+PASS [routes × viewports] tablet /insights renders
+PASS [routes × viewports] tablet /insights has no horizontal scroll
+PASS [routes × viewports] tablet /certificate/pr_agri renders
+PASS [routes × viewports] tablet /certificate/pr_agri has no horizontal scroll
+PASS [routes × viewports] tablet /login renders
+PASS [routes × viewports] tablet /login has no horizontal scroll
+PASS [routes × viewports] tablet /signup renders
+PASS [routes × viewports] tablet /signup has no horizontal scroll
+PASS [routes × viewports] mobile / renders
+PASS [routes × viewports] mobile / has no horizontal scroll
+PASS [routes × viewports] mobile /challenges renders
+PASS [routes × viewports] mobile /challenges has no horizontal scroll
+PASS [routes × viewports] mobile /challenges/ch_fabric renders
+PASS [routes × viewports] mobile /challenges/ch_fabric has no horizontal scroll
+PASS [routes × viewports] mobile /ideas renders
+PASS [routes × viewports] mobile /ideas has no horizontal scroll
+PASS [routes × viewports] mobile /ideas/i_urdu_ocr renders
+PASS [routes × viewports] mobile /ideas/i_urdu_ocr has no horizontal scroll
+PASS [routes × viewports] mobile /teams renders
+PASS [routes × viewports] mobile /teams has no horizontal scroll
+PASS [routes × viewports] mobile /teams/t_vision renders
+PASS [routes × viewports] mobile /teams/t_vision has no horizontal scroll
+PASS [routes × viewports] mobile /marketplace renders
+PASS [routes × viewports] mobile /marketplace has no horizontal scroll
+PASS [routes × viewports] mobile /marketplace/pr_agri renders
+PASS [routes × viewports] mobile /marketplace/pr_agri has no horizontal scroll
+PASS [routes × viewports] mobile /students renders
+PASS [routes × viewports] mobile /students has no horizontal scroll
+PASS [routes × viewports] mobile /supervisors renders
+PASS [routes × viewports] mobile /supervisors has no horizontal scroll
+PASS [routes × viewports] mobile /u/u_ali renders
+PASS [routes × viewports] mobile /u/u_ali has no horizontal scroll
+PASS [routes × viewports] mobile /u/f_sana renders
+PASS [routes × viewports] mobile /u/f_sana has no horizontal scroll
+PASS [routes × viewports] mobile /u/c_indus renders
+PASS [routes × viewports] mobile /u/c_indus has no horizontal scroll
+PASS [routes × viewports] mobile /u/uni_nust renders
+PASS [routes × viewports] mobile /u/uni_nust has no horizontal scroll
+PASS [routes × viewports] mobile /insights renders
+PASS [routes × viewports] mobile /insights has no horizontal scroll
+PASS [routes × viewports] mobile /certificate/pr_agri renders
+PASS [routes × viewports] mobile /certificate/pr_agri has no horizontal scroll
+PASS [routes × viewports] mobile /login renders
+PASS [routes × viewports] mobile /login has no horizontal scroll
+PASS [routes × viewports] mobile /signup renders
+PASS [routes × viewports] mobile /signup has no horizontal scroll
+PASS [roles × private pages] student can open /dashboard
+PASS [roles × private pages] student can open /profile
+PASS [roles × private pages] student can open /notifications
+PASS [roles × private pages] student can open /messages
+PASS [roles × private pages] student can open /saved
+PASS [roles × private pages] student can open /workspace/pr_vision
+PASS [roles × private pages] faculty can open /dashboard
+PASS [roles × private pages] faculty can open /profile
+PASS [roles × private pages] faculty can open /notifications
+PASS [roles × private pages] faculty can open /messages
+PASS [roles × private pages] faculty can open /saved
+PASS [roles × private pages] faculty can open /workspace/pr_vision
+PASS [roles × private pages] company can open /dashboard
+PASS [roles × private pages] company can open /profile
+PASS [roles × private pages] company can open /notifications
+PASS [roles × private pages] company can open /messages
+PASS [roles × private pages] company can open /saved
+PASS [roles × private pages] company can open /workspace/pr_vision
+PASS [roles × private pages] university can open /dashboard
+PASS [roles × private pages] university can open /profile
+PASS [roles × private pages] university can open /notifications
+PASS [roles × private pages] university can open /messages
+PASS [roles × private pages] university can open /saved
+PASS [roles × private pages] admin can open /dashboard
+PASS [roles × private pages] admin can open /profile
+PASS [roles × private pages] admin can open /notifications
+PASS [roles × private pages] admin can open /messages
+PASS [roles × private pages] admin can open /saved
+PASS [access control] logged-out user is sent to login from /dashboard
+PASS [access control] u_ali is blocked from /admin
+PASS [access control] u_ali is blocked from /challenges/new
+PASS [access control] c_indus is blocked from /teams/new
+PASS [access control] c_indus is blocked from /ideas/new
+PASS [access control] u_hira is blocked from /workspace/pr_vision
+PASS [access control] f_kamran is blocked from /workspace/pr_vision
+PASS [access control] industry partner cannot review milestones
+PASS [forms & validation] login rejects a wrong password
+PASS [forms & validation] login with the demo password works
+PASS [forms & validation] signup rejects a duplicate email
+PASS [forms & validation] signup blocks a password shorter than 6 characters
+PASS [forms & validation] non .edu.pk email is flagged as unverified
+PASS [forms & validation] university search finds TUF by short form
+PASS [forms & validation] university search matches several words
+PASS [forms & validation] unlisted university is kept as typed
+PASS [forms & validation] password can be shown
+PASS [forms & validation] password can be hidden again
+PASS [forms & validation] challenge form requires a technology
+PASS [forms & validation] empty direct message cannot be sent
+PASS [full lifecycle (signup → certificate)] new .edu.pk student is verified automatically
+PASS [full lifecycle (signup → certificate)] team created
+PASS [full lifecycle (signup → certificate)] supervision request sent
+PASS [full lifecycle (signup → certificate)] supervisor assigned to team
+PASS [full lifecycle (signup → certificate)] proposal submitted
+PASS [full lifecycle (signup → certificate)] company accepted the proposal
+PASS [full lifecycle (signup → certificate)] workspace activated
+PASS [full lifecycle (signup → certificate)] task added
+PASS [full lifecycle (signup → certificate)] task moved to Done
+PASS [full lifecycle (signup → certificate)] file link shared
+PASS [full lifecycle (signup → certificate)] meeting scheduled
+PASS [full lifecycle (signup → certificate)] workspace message posted
+PASS [full lifecycle (signup → certificate)] all milestones submitted
+PASS [full lifecycle (signup → certificate)] all milestones approved
+PASS [full lifecycle (signup → certificate)] academic evaluation waits for industry evaluation
+PASS [full lifecycle (signup → certificate)] industry evaluation saved
+PASS [full lifecycle (signup → certificate)] project marked complete
+PASS [full lifecycle (signup → certificate)] listing published
+PASS [full lifecycle (signup → certificate)] listing visible on marketplace
+PASS [full lifecycle (signup → certificate)] licence request sent
+PASS [full lifecycle (signup → certificate)] team proposed terms
+PASS [full lifecycle (signup → certificate)] agreement signed by both parties
+PASS [full lifecycle (signup → certificate)] certificate issued to the student
+PASS [full lifecycle (signup → certificate)] student received milestone/supervision notifications
+PASS [features] challenge category filter narrows the list
+PASS [features] challenge search empty state
+PASS [features] idea upvote toggles on
+PASS [features] idea upvote toggles off
+PASS [features] comment posted
+PASS [features] join request sent
+PASS [features] leader accepted join request
+PASS [features] invite sent from profile
+PASS [features] Ctrl+K search opens the selected result
+PASS [features] “/” opens search
+PASS [features] saved idea listed on Saved page
+PASS [features] data survives a page reload
+PASS [features] second tab updates without reload
+PASS [features] content reported
+PASS [features] admin sees the report
+PASS [features] admin resolved the report
+PASS [features] suspended user cannot log in
+PASS [features] university verified its student
+PASS [features] reset demo data restores the seed
+PASS [features] unknown URL shows a 404 page
+PASS [accessibility (axe)] / has no serious/critical a11y violations
+PASS [accessibility (axe)] /challenges has no serious/critical a11y violations
+PASS [accessibility (axe)] /challenges/ch_fabric has no serious/critical a11y violations
+PASS [accessibility (axe)] /ideas has no serious/critical a11y violations
+PASS [accessibility (axe)] /teams/t_vision has no serious/critical a11y violations
+PASS [accessibility (axe)] /marketplace/pr_agri has no serious/critical a11y violations
+PASS [accessibility (axe)] /dashboard has no serious/critical a11y violations
+PASS [accessibility (axe)] /workspace/pr_vision has no serious/critical a11y violations
+PASS [accessibility (axe)] /messages has no serious/critical a11y violations
+PASS [accessibility (axe)] /insights has no serious/critical a11y violations
+PASS [accessibility (axe)] /signup has no serious/critical a11y violations
+PASS [accessibility (axe)] /login has no serious/critical a11y violations
+PASS [keyboard] Tab moves focus to a visible control
+PASS [keyboard] Escape closes a modal
+
+220/220 checks passed
