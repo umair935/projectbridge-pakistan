@@ -164,7 +164,7 @@ interface Store {
   resetDemo: () => void;
 }
 
-function buildUser(id: string, input: Omit<SignupInput, "password"> & { password?: string }, email: string): User {
+function buildUser(id: string, input: Omit<SignupInput, "password" | "email"> & { password?: string }, email: string): User {
   const academic = isAcademicEmail(email);
   return {
     id,
